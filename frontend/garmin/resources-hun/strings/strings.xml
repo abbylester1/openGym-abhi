@@ -1,8 +1,8 @@
-<!-- openGym on Garmin, hun. Written by frontend/garmin/garmin-strings.mjs: change that, not this. -->
+<!-- GymOS on Garmin, hun. Written by frontend/garmin/garmin-strings.mjs: change that, not this. -->
 <strings>
     <string id="all_sets_done">Minden sorozat kész</string>
     <string id="all_synced">Minden szinkronizálva</string>
-    <string id="app_name">openGym</string>
+    <string id="app_name">GymOS</string>
     <string id="cancel">Mégse</string>
     <string id="continue_workout">Edzés folytatása</string>
     <string id="discard_q">Elveted az edzést?</string>

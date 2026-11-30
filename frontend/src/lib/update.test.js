@@ -272,7 +272,7 @@ describe('pickApk: Standard and HD APKs', () => {
   })
 
   it('names that only contain the letters hd are not HD', () => {
-    expect(pickApk([a('openGym-shdw-1.4.2.apk')], 'standard').apk.name).toBe('openGym-shdw-1.4.2.apk')
+    expect(pickApk([a('GymOS-shdw-1.4.2.apk')], 'standard').apk.name).toBe('GymOS-shdw-1.4.2.apk')
   })
 
   it('a checksum that belongs to another APK is not used', () => {
@@ -293,7 +293,7 @@ describe('pickApk: Standard, Plus and HD', () => {
     expect(apkKind('openGym-Plus-1.4.2.apk')).toBe('plus')
     expect(apkKind('openGym-HD-1.4.2.apk')).toBe('hd')
     expect(apkKind('openGym-1.5.0-plus.apk')).toBe('plus')
-    expect(apkKind('openGym-surplus-1.4.2.apk')).toBe('standard')
+    expect(apkKind('GymOS-surplus-1.4.2.apk')).toBe('standard')
   })
 
   it('each kind updates only to itself, with its own checksum, in any order', () => {

@@ -1,6 +1,6 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
+  "name": "GymOS",
+  "short_name": "GymOS",
   "description": "Personal gym & body weight tracker",
   "start_url": "./",
   "scope": "./",

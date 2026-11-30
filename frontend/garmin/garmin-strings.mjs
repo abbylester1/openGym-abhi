@@ -48,39 +48,39 @@ const FROM_APP = { next_exercise: 'Next exercise', paused: 'Paused' }
 
 // Only this watch says these.
 const OWN = {
-  // Wear OS says "openGym Beta" while it is one; the Garmin app is plain openGym.
-  app_name: Object.fromEntries(Object.keys(LANGS).map(l => [l, 'openGym'])),
+  // Wear OS says "GymOS Beta" while it is one; the Garmin app is plain GymOS.
+  app_name: Object.fromEntries(Object.keys(LANGS).map(l => [l, 'GymOS'])),
   // The menu's way to the page beside the set on watches without touch.
   metrics: {
     eng: 'Metrics', deu: 'Werte', fre: 'Mesures', spa: 'Métricas', ita: 'Metriche', por: 'Métricas', pol: 'Pomiary',
     hun: 'Adatok', tur: 'Ölçümler', rus: 'Показатели', ukr: 'Показники', ara: 'المقاييس', tha: 'ค่าวัด', kor: '측정값',
     swe: 'Mätvärden', zhs: '数据', zht: '數據', ces: 'Metriky', ind: 'Metrik', lit: 'Rodikliai', vie: 'Chỉ số',
   },
-  // A Garmin that has never heard from the phone. The other watches say "open openGym on your
+  // A Garmin that has never heard from the phone. The other watches say "open GymOS on your
   // phone once"; here that is not enough: the Garmin link starts in Settings → Garmin (Android)
   // or with "Choose watches" there (iPhone), so the watch says where to go.
   open_phone_once: {
-    eng: 'In openGym on your phone, open Settings, then Garmin.',
-    deu: 'Öffne in openGym auf dem Handy die Einstellungen, dann Garmin.',
-    fre: 'Dans openGym sur ton téléphone, ouvre Réglages, puis Garmin.',
-    spa: 'En openGym en tu móvil, abre Ajustes y luego Garmin.',
-    ita: 'In openGym sul telefono, apri Impostazioni, poi Garmin.',
-    por: 'No openGym do telemóvel, abre Definições e depois Garmin.',
-    pol: 'W openGym na telefonie otwórz Ustawienia, potem Garmin.',
+    eng: 'In GymOS on your phone, open Settings, then Garmin.',
+    deu: 'Öffne in GymOS auf dem Handy die Einstellungen, dann Garmin.',
+    fre: 'Dans GymOS sur ton téléphone, ouvre Réglages, puis Garmin.',
+    spa: 'En GymOS en tu móvil, abre Ajustes y luego Garmin.',
+    ita: 'In GymOS sul telefono, apri Impostazioni, poi Garmin.',
+    por: 'No GymOS do telemóvel, abre Definições e depois Garmin.',
+    pol: 'W GymOS na telefonie otwórz Ustawienia, potem Garmin.',
     hun: 'A telefonodon az openGymben nyisd meg a Beállításokat, majd a Garmint.',
-    tur: 'Telefonundaki openGym’de Ayarlar’ı, sonra Garmin’i aç.',
-    rus: 'В openGym на телефоне откройте Настройки, затем Garmin.',
-    ukr: 'В openGym на телефоні відкрий Налаштування, потім Garmin.',
-    ara: 'في openGym على هاتفك، افتح الإعدادات ثم Garmin.',
-    tha: 'ใน openGym บนโทรศัพท์ เปิดตั้งค่า แล้วเลือก Garmin',
-    kor: '휴대폰의 openGym에서 설정, Garmin 순서로 열어 주세요.',
-    swe: 'Öppna Inställningar och sedan Garmin i openGym på telefonen.',
-    zhs: '在手机上的 openGym 里打开设置，再点 Garmin。', zht: '在手機上的 openGym 裡打開設定，再點 Garmin。',
-    ces: 'V openGym na telefonu otevři Nastavení a pak Garmin.',
-    ind: 'Di openGym di ponselmu, buka Pengaturan, lalu Garmin.',
-    lit: 'Telefone atidaryk openGym, tada Nustatymai ir Garmin.',
-    vie: 'Trong openGym trên điện thoại, mở Cài đặt rồi chọn Garmin.',
-    dan: 'Åbn Indstillinger og derefter Garmin i openGym på telefonen.',
+    tur: 'Telefonundaki GymOS’de Ayarlar’ı, sonra Garmin’i aç.',
+    rus: 'В GymOS на телефоне откройте Настройки, затем Garmin.',
+    ukr: 'В GymOS на телефоні відкрий Налаштування, потім Garmin.',
+    ara: 'في GymOS على هاتفك، افتح الإعدادات ثم Garmin.',
+    tha: 'ใน GymOS บนโทรศัพท์ เปิดตั้งค่า แล้วเลือก Garmin',
+    kor: '휴대폰의 GymOS에서 설정, Garmin 순서로 열어 주세요.',
+    swe: 'Öppna Inställningar och sedan Garmin i GymOS på telefonen.',
+    zhs: '在手机上的 GymOS 里打开设置，再点 Garmin。', zht: '在手機上的 GymOS 裡打開設定，再點 Garmin。',
+    ces: 'V GymOS na telefonu otevři Nastavení a pak Garmin.',
+    ind: 'Di GymOS di ponselmu, buka Pengaturan, lalu Garmin.',
+    lit: 'Telefone atidaryk GymOS, tada Nustatymai ir Garmin.',
+    vie: 'Trong GymOS trên điện thoại, mở Cài đặt rồi chọn Garmin.',
+    dan: 'Åbn Indstillinger og derefter Garmin i GymOS på telefonen.',
   },
   next_on_phone: {
     eng: 'Next exercise is on its way from your phone.', deu: 'Die nächste Übung kommt gleich vom Handy.',
@@ -95,24 +95,24 @@ const OWN = {
     lit: 'Kitas pratimas jau keliauja iš telefono.', vie: 'Bài tập tiếp theo đang đến từ điện thoại.',
   },
   waiting_phone: {
-    eng: 'Waiting for your phone. Open openGym there if it takes a while.',
-    deu: 'Warte aufs Handy. Öffne dort openGym, falls es dauert.',
-    fre: 'On attend ton téléphone. Ouvre openGym dessus si ça traîne.',
-    spa: 'Esperando a tu móvil. Abre openGym allí si tarda.',
-    ita: 'In attesa del telefono. Apri openGym lì se ci mette tanto.',
-    por: 'À espera do telemóvel. Abre lá o openGym se demorar.',
-    pol: 'Czekam na telefon. Otwórz tam openGym, jeśli to potrwa.',
+    eng: 'Waiting for your phone. Open GymOS there if it takes a while.',
+    deu: 'Warte aufs Handy. Öffne dort GymOS, falls es dauert.',
+    fre: 'On attend ton téléphone. Ouvre GymOS dessus si ça traîne.',
+    spa: 'Esperando a tu móvil. Abre GymOS allí si tarda.',
+    ita: 'In attesa del telefono. Apri GymOS lì se ci mette tanto.',
+    por: 'À espera do telemóvel. Abre lá o GymOS se demorar.',
+    pol: 'Czekam na telefon. Otwórz tam GymOS, jeśli to potrwa.',
     hun: 'Várok a telefonra. Ha sokáig tart, nyisd meg ott az openGymet.',
-    tur: 'Telefonun bekleniyor. Uzun sürerse orada openGym’i aç.',
-    rus: 'Ждём телефон. Если долго, откройте там openGym.',
-    ukr: 'Чекаю на телефон. Якщо довго, відкрий там openGym.',
-    ara: 'بانتظار هاتفك. افتح openGym عليه إذا تأخر.',
-    tha: 'กำลังรอโทรศัพท์ ถ้านานไป ให้เปิด openGym บนโทรศัพท์',
-    kor: '휴대폰을 기다리는 중이에요. 오래 걸리면 거기서 openGym을 열어 주세요.',
-    swe: 'Väntar på telefonen. Öppna openGym där om det dröjer.',
-    zhs: '正在等手机。太久的话，在手机上打开 openGym。', zht: '正在等手機。太久的話，在手機上打開 openGym。',
-    ces: 'Čekám na telefon. Když to trvá, otevři tam openGym.', ind: 'Menunggu ponselmu. Buka openGym di sana kalau lama.',
-    lit: 'Laukiu telefono. Jei ilgai, atidaryk ten openGym.', vie: 'Đang chờ điện thoại. Mở openGym trên đó nếu lâu quá.',
+    tur: 'Telefonun bekleniyor. Uzun sürerse orada GymOS’i aç.',
+    rus: 'Ждём телефон. Если долго, откройте там GymOS.',
+    ukr: 'Чекаю на телефон. Якщо довго, відкрий там GymOS.',
+    ara: 'بانتظار هاتفك. افتح GymOS عليه إذا تأخر.',
+    tha: 'กำลังรอโทรศัพท์ ถ้านานไป ให้เปิด GymOS บนโทรศัพท์',
+    kor: '휴대폰을 기다리는 중이에요. 오래 걸리면 거기서 GymOS을 열어 주세요.',
+    swe: 'Väntar på telefonen. Öppna GymOS där om det dröjer.',
+    zhs: '正在等手机。太久的话，在手机上打开 GymOS。', zht: '正在等手機。太久的話，在手機上打開 GymOS。',
+    ces: 'Čekám na telefon. Když to trvá, otevři tam GymOS.', ind: 'Menunggu ponselmu. Buka GymOS di sana kalau lama.',
+    lit: 'Laukiu telefono. Jei ilgai, atidaryk ten GymOS.', vie: 'Đang chờ điện thoại. Mở GymOS trên đó nếu lâu quá.',
   },
   record_gc: {
     eng: 'Also save to Garmin Connect', deu: 'Auch in Garmin Connect speichern', fre: 'Enregistrer aussi dans Garmin Connect',
@@ -127,7 +127,7 @@ const OWN = {
 }
 
 // Danish (#1039).
-for (const [k, v] of Object.entries({"metrics": "Målinger", "next_on_phone": "Næste øvelse er på vej fra telefonen.", "waiting_phone": "Venter på telefonen. Åbn openGym der, hvis det tager lidt tid.", "record_gc": "Gem også i Garmin Connect"})) OWN[k].dan = v
+for (const [k, v] of Object.entries({"metrics": "Målinger", "next_on_phone": "Næste øvelse er på vej fra telefonen.", "waiting_phone": "Venter på telefonen. Åbn GymOS der, hvis det tager lidt tid.", "record_gc": "Gem også i Garmin Connect"})) OWN[k].dan = v
 
 /* ---------- reading the sources ---------- */
 
@@ -166,7 +166,7 @@ for (const [lang, [folder, pack]] of Object.entries(LANGS)) {
   const dir = join(here, lang === 'eng' ? 'resources' : `resources-${lang}`, 'strings')
   mkdirSync(dir, { recursive: true })
   const body = Object.keys(strings).sort().map(k => `    <string id="${k}">${strings[k]}</string>`).join('\n')
-  writeFileSync(join(dir, 'strings.xml'), `<!-- openGym on Garmin, ${lang}. Written by frontend/garmin/garmin-strings.mjs: change that, not this. -->
+  writeFileSync(join(dir, 'strings.xml'), `<!-- GymOS on Garmin, ${lang}. Written by frontend/garmin/garmin-strings.mjs: change that, not this. -->
 <strings>
 ${body}
 </strings>
