@@ -80,7 +80,7 @@ const OWN = {
     pt: 'Abre o GymOS uma vez no telemóvel e as tuas rotinas aparecem aqui.',
     'pt-BR': 'Abra o GymOS uma vez no celular e suas rotinas aparecem aqui.',
     pl: 'Otwórz raz GymOS na telefonie, a twoje plany pojawią się tutaj.',
-    hu: 'Nyisd meg egyszer az openGymet a telefonon, és itt lesznek a rutinjaid.',
+    hu: 'Nyisd meg egyszer az GymOSet a telefonon, és itt lesznek a rutinjaid.',
     tr: 'GymOS’i telefonunda bir kez aç, rutinlerin burada görünür.',
     ru: 'Откройте GymOS на телефоне один раз, и ваши программы появятся здесь.',
     uk: 'Відкрий GymOS на телефоні один раз, і твої програми з’являться тут.',

@@ -108,7 +108,7 @@ const OWN = {
     'pt-PT': 'Abre o GymOS uma vez no iPhone e as tuas rotinas aparecem aqui.',
     'pt-BR': 'Abra o GymOS uma vez no iPhone e suas rotinas aparecem aqui.',
     pl: 'Otwórz raz GymOS na iPhonie, a twoje plany pojawią się tutaj.',
-    hu: 'Nyisd meg egyszer az openGymet az iPhone-on, és itt lesznek a rutinjaid.',
+    hu: 'Nyisd meg egyszer az GymOSet az iPhone-on, és itt lesznek a rutinjaid.',
     tr: 'GymOS’i iPhone’unda bir kez aç, rutinlerin burada görünür.',
     ru: 'Откройте GymOS на iPhone один раз, и ваши программы появятся здесь.',
     uk: 'Відкрий GymOS на iPhone один раз, і твої програми з’являться тут.',
@@ -226,7 +226,7 @@ const OWN = {
     cs: 'Tvoje pauza, další série nebo dnešní trénink.', fa: 'استراحت شما، ست بعدی یا تمرین امروز.', id: 'Istirahatmu, set berikutnya, atau latihan hari ini.', lt: 'Jūsų poilsis, kita serija arba šiandienos treniruotė.', sv: 'Din vila, ditt nästa set eller dagens pass.', vi: 'Thời gian nghỉ, hiệp tiếp theo hoặc buổi tập hôm nay.',
   },
   'Opens GymOS.': {
-    de: 'Öffnet GymOS.', fr: 'Ouvre GymOS.', es: 'Abre GymOS.', it: 'Apre GymOS.', 'pt-PT': 'Abre o GymOS.', 'pt-BR': 'Abre o GymOS.', pl: 'Otwiera GymOS.', hu: 'Megnyitja az openGymet.', tr: 'GymOS’i açar.', ru: 'Открывает GymOS.', uk: 'Відкриває GymOS.', ar: 'يفتح GymOS.', hi: 'GymOS खोलता है।', bn: 'GymOS খোলে।', th: 'เปิด GymOS', ko: 'GymOS을 열어요.', 'zh-Hans': '打开 GymOS。', 'zh-Hant': '打開 GymOS。',
+    de: 'Öffnet GymOS.', fr: 'Ouvre GymOS.', es: 'Abre GymOS.', it: 'Apre GymOS.', 'pt-PT': 'Abre o GymOS.', 'pt-BR': 'Abre o GymOS.', pl: 'Otwiera GymOS.', hu: 'Megnyitja az GymOSet.', tr: 'GymOS’i açar.', ru: 'Открывает GymOS.', uk: 'Відкриває GymOS.', ar: 'يفتح GymOS.', hi: 'GymOS खोलता है।', bn: 'GymOS খোলে।', th: 'เปิด GymOS', ko: 'GymOS을 열어요.', 'zh-Hans': '打开 GymOS。', 'zh-Hant': '打開 GymOS。',
     cs: 'Otevře GymOS.', fa: 'GymOS را باز می‌کند.', id: 'Membuka GymOS.', lt: 'Atidaro „GymOS“.', sv: 'Öppnar GymOS.', vi: 'Mở GymOS.',
   },
   'Hold to finish': {

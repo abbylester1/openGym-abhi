@@ -498,7 +498,7 @@ export const STRINGS = {
   "no_workout": "Nincs folyamatban edzés",
   "not_now": "Most nem",
   "not_synced": "Még nincs szinkronizálva",
-  "open_phone_once": "Nyisd meg egyszer az openGymet a telefonon, és itt lesznek a rutinjaid.",
+  "open_phone_once": "Nyisd meg egyszer az GymOSet a telefonon, és itt lesznek a rutinjaid.",
   "phone_away": "A telefon hatótávon kívül. A sorozataid itt várnak.",
   "prs": "Rekordok",
   "quick_start": "Gyors indítás",

@@ -1,4 +1,4 @@
-/* opengym-api — passkey (WebAuthn) auth + per-user state storage for GymOS
+/* gymos-api — passkey (WebAuthn) auth + per-user state storage for GymOS
    No framework, JSON-file storage, signed session cookies.               */
 import http from 'node:http';
 import crypto from 'node:crypto';
@@ -2257,7 +2257,7 @@ async function sendMediaFile(res, f, hash) {
 // GHSA-699c-6p5r-q574: a device sends the account it means a media request for. A sync started
 // under A that is still sending after this browser signed in as B (another tab) must not land in
 // B's folder. Without the header (an older app) the session alone decides, as before.
-const ACCOUNT_HEADER = 'x-opengym-account';
+const ACCOUNT_HEADER = 'x-gymos-account';
 const wrongAccount = (req, user) => {
   const want = req.headers[ACCOUNT_HEADER];
   return typeof want === 'string' && want !== '' && want !== String(user.id);
@@ -3055,7 +3055,7 @@ const routes = {
       const state = readStateStrict(user.id);
       if (state === UNREADABLE) return json(res, 503, { error: 'state unreadable' });
       const ics = buildIcs(state ? scopedState(state, row.scopes) : {}, { uid: user.id, done: row.scopes?.workouts === 'view', tz: state?.reminder?.tz, name: user.name || '' });
-      res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'private, max-age=900', 'Content-Disposition': 'inline; filename="opengym.ics"', 'X-Content-Type-Options': 'nosniff' });
+      res.writeHead(200, { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'private, max-age=900', 'Content-Disposition': 'inline; filename="gymos.ics"', 'X-Content-Type-Options': 'nosniff' });
       res.end(ics);
     },
 
@@ -3693,9 +3693,9 @@ const server = http.createServer(async (req, res) => {
       'Access-Control-Allow-Methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
       // The CF-Access-* pair: a phone's Cloudflare Access service token (frontend lib/cf-access.js),
       // for an Access application that passes OPTIONS through to the origin.
-      // X-OpenGym-Account: the account a media upload is meant for (GHSA-699c-6p5r-q574).
+      // X-GymOS-Account: the account a media upload is meant for (GHSA-699c-6p5r-q574).
       // PATCH and If-Match: a new version of a shared item (library/routes.js).
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization, CF-Access-Client-Id, CF-Access-Client-Secret, X-OpenGym-Account, If-Match',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization, CF-Access-Client-Id, CF-Access-Client-Secret, X-GymOS-Account, If-Match',
       'Access-Control-Max-Age': '86400',
       ...(pna ? { 'Access-Control-Allow-Private-Network': 'true' } : {})
     });

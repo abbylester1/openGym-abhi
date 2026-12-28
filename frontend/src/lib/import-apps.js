@@ -605,7 +605,7 @@ function parseJefit(text, opts) {
 /**
  * Read any supported file: the apps above, else what lib/import-csv.js reads (Strong, Hevy,
  * FitNotes, Gravl, GymMane, our own CSV, Apple Health). Errors: 'empty', 'unrecognised',
- * 'opengym' (our own backup or plan file, which have imports of their own) and
+ * 'gymos' (our own backup or plan file, which have imports of their own) and
  * { error: 'format', app } for a file that looks like an app's export but does not read as one.
  * A workouts result may carry `routines` (lib/import-apps.js mergeImportedRoutines).
  */
@@ -641,7 +641,7 @@ function parseJson(s, opts) {
     const presets = [...o.presetsWithoutFolder, ...o.folders.flatMap(f => (Array.isArray(f?.presets) ? f.presets : []))].filter(isLiftoffPreset)
     return routinesOnly(parseLiftoffRoutines(presets, opts))
   }
-  if (isObj(o) && (o.opengym_plan || (Array.isArray(o.workouts) && Array.isArray(o.routines)))) return { error: 'opengym' }
+  if (isObj(o) && (o.gymos_plan || o.opengym_plan || (Array.isArray(o.workouts) && Array.isArray(o.routines)))) return { error: 'gymos' }
   return { error: 'unrecognised' }
 }
 

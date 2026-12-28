@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The routines service behind opengym.ch/routines/api/: takes routine submissions, sends each to
 // Telegram for a person to approve or reject, commits approved ones to the routines-inbox branch on
-// GitHub, and counts "Copy to openGym" clicks. Plain node:http, no dependencies; the photo is
+// GitHub, and counts "Copy to GymOS" clicks. Plain node:http, no dependencies; the photo is
 // re-encoded by cwebp (libwebp-tools), which also drops every bit of metadata.
 //
 // Privacy: no cookies, nothing about a visitor is written to disk. Rate limits key on a hash of
@@ -205,7 +205,7 @@ export function telegramClient(token, fetchImpl = fetch) {
 export function githubClient({ token, repo, branch, base }, fetchImpl = fetch) {
   const api = p => `https://api.github.com/repos/${repo}${p}`
   const call = async (method, p, body) => {
-    const r = await fetchImpl(api(p), { method, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'opengym-routines', ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000) })
+    const r = await fetchImpl(api(p), { method, headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'gymos-routines', ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(20000) })
     const j = r.status === 204 ? {} : await r.json().catch(() => ({}))
     return { status: r.status, j }
   }
@@ -219,7 +219,7 @@ export function githubClient({ token, repo, branch, base }, fetchImpl = fetch) {
   }
   const exists = async p => (await call('GET', `/contents/${p}?ref=${encodeURIComponent(branch)}`)).status === 200
   async function put(p, buf, message) {
-    const r = await call('PUT', `/contents/${p}`, { message, content: buf.toString('base64'), branch, committer: { name: 'openGym routines', email: 'contact@duarte-santos.ch' } })
+    const r = await call('PUT', `/contents/${p}`, { message, content: buf.toString('base64'), branch, committer: { name: 'GymOS routines', email: 'contact@duarte-santos.ch' } })
     if (r.status !== 201 && r.status !== 200) throw new Error(`GitHub: can't write ${p} (${r.status} ${r.j.message || ''})`)
     return r.j.commit?.html_url
   }
@@ -244,7 +244,7 @@ export function planFromRequest(body, cat) {
   let data
   if (typeof body.link === 'string' && body.link.trim()) {
     const p = payloadFromLink(body.link)
-    if (!p) throw new Error('That is not an openGym routine link. It starts with https://opengym.ch/r#')
+    if (!p) throw new Error('That is not a GymOS routine link. It starts with https://opengym.ch/r#')
     data = decodePayload(p)
   } else if (body.plan && typeof body.plan === 'object') data = body.plan
   else throw new Error('Paste a routine link or pick a plan file first.')

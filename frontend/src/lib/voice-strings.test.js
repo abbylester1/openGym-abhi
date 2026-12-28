@@ -77,7 +77,7 @@ describe('the Android shortcuts', () => {
     const links = [...shortcuts.matchAll(/android:data="([^"]+)"/g)].map(m => m[1])
     expect(links).toHaveLength(3)
     for (const url of links) expect(parseWidgetLink(url), url).not.toBeNull()
-    expect(parseWidgetLink('opengym://weigh-in?w=78.2')).toMatchObject({ w: 78.2 })
+    expect(parseWidgetLink('gymos://weigh-in?w=78.2')).toMatchObject({ w: 78.2 })
   }, 30000)
 
   it('is on every launcher icon (a new alias needs it too)', () => {

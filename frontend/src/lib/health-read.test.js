@@ -17,10 +17,10 @@ const rec = (d, h, kg, extra = {}) => ({ t: at(d, h), kg, id: `r${d}${h}`, origi
 
 describe('isOwnRecord', () => {
   it('knows GymOS by client id and by origin', () => {
-    expect(isOwnRecord({ clientId: 'opengym-bw-2026-10-15', origin: 'x' })).toBe(true)
-    expect(isOwnRecord({ origin: 'ch.duartesantos.opengym' })).toBe(true)
-    expect(isOwnRecord({ origin: 'ch.duartesantos.opengym.test' })).toBe(true)
-    expect(isOwnRecord({ origin: 'ch.duartesantos.opengymx' })).toBe(false)
+    expect(isOwnRecord({ clientId: 'gymos-bw-2026-10-15', origin: 'x' })).toBe(true)
+    expect(isOwnRecord({ origin: 'com.abbylester.gymos' })).toBe(true)
+    expect(isOwnRecord({ origin: 'com.abbylester.gymos.test' })).toBe(true)
+    expect(isOwnRecord({ origin: 'com.abbylester.gymosx' })).toBe(false)
     expect(isOwnRecord({ origin: 'com.garmin.android.apps.connectmobile', clientId: 'abc' })).toBe(false)
   })
 })
@@ -93,7 +93,7 @@ describe('mergeWeighIns', () => {
 
   it('skips GymOS’s own records and implausible weights', () => {
     const S = { unit: 'kg', bodyweight: [] }
-    mergeWeighIns(S, [rec(14, 7, 80, { clientId: 'opengym-bw-2026-10-14' }), rec(15, 7, 80, { origin: 'ch.duartesantos.opengym' }), rec(16, 7, 5), rec(17, 7, 900)], { src: 'hc' })
+    mergeWeighIns(S, [rec(14, 7, 80, { clientId: 'gymos-bw-2026-10-14' }), rec(15, 7, 80, { origin: 'com.abbylester.gymos' }), rec(16, 7, 5), rec(17, 7, 900)], { src: 'hc' })
     expect(S.bodyweight).toEqual([])
   })
 
@@ -147,8 +147,8 @@ describe('mergeWeighIns', () => {
     const S = { unit: 'kg', workouts: [], bodyweight: [{ d: '2026-10-14', w: 81, t: at(14, 7) }] }
     mergeWeighIns(S, [rec(15, 7, 80)], { src: 'hc' })
     const recs = healthRecords(S, { nameOf: e => e.id })
-    expect(recs.weights.map(w => w.id)).toEqual(['opengym-bw-2026-10-14'])
-    expect(planSync(recs, {}).weights.map(w => w.id)).toEqual(['opengym-bw-2026-10-14'])
+    expect(recs.weights.map(w => w.id)).toEqual(['gymos-bw-2026-10-14'])
+    expect(planSync(recs, {}).weights.map(w => w.id)).toEqual(['gymos-bw-2026-10-14'])
   })
 })
 

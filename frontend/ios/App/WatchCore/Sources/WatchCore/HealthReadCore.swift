@@ -11,7 +11,7 @@ public enum HealthReadCore {
     /// A workout of a few hours at one sample a second is well under this.
     public static let maxSamples = 50_000
     /// The bundle ids that are GymOS: the iPhone app, its Apple Watch app and widgets.
-    public static let ownPrefix = "ch.duartesantos.opengym"
+    public static let ownPrefix = "com.abbylester.gymos"
 
     public struct HeartSample: Equatable {
         public let ms: Double
@@ -41,7 +41,7 @@ public enum HealthReadCore {
 
     /// Whether GymOS wrote this one itself (by its sync identifier or its source).
     public static func isOwn(source: String, syncId: String?) -> Bool {
-        if let id = syncId, id.hasPrefix("opengym-") { return true }
+        if let id = syncId, id.hasPrefix("gymos-") { return true }
         return source == ownPrefix || source.hasPrefix(ownPrefix + ".")
     }
 

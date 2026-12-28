@@ -1,5 +1,5 @@
-/* The profile read through the api instead of the data folder (#880): with OPENGYM_URL and
-   OPENGYM_TOKEN and no OPENGYM_DATA on stdio, and always over HTTP (http.js). The MCP server then
+/* The profile read through the api instead of the data folder (#880): with GYMOS_URL and
+   GYMOS_TOKEN and no GYMOS_DATA on stdio, and always over HTTP (http.js). The MCP server then
    needs no access to ./data, which holds every profile on the instance, and can run anywhere.
 
    A scoped token (ogt_…, Settings → API tokens) reads /api/token/*, which hands it only its

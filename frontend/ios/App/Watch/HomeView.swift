@@ -114,8 +114,8 @@ struct TodayCard: View {
 /// with nothing else to show.
 struct LogoMark: View {
     var body: some View {
-        OpenGymLogo()
-            .fill(OpenGymLogo.green)
+        GymOSLogo()
+            .fill(GymOSLogo.green)
             .frame(width: 60, height: 30)
             .accessibilityHidden(true)
     }

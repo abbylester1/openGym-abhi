@@ -174,10 +174,10 @@ export function activityStimuli(S, now = Date.now(), windowMs = 30 * 86400e3) {
 export const NOT_ACTIVITY = new Set(['strength', 'gym', 'walk'])
 
 // GymOS's own records in the hub, and the watch app's: never read back as activities.
-const OWN_ORIGIN = /^(ch\.duartesantos\.opengym|ch\.opengym\.app)(\.|$)/
+const OWN_ORIGIN = /^com\.abbylester\.gymos(\.|$)/
 
 /** Whether a health-store workout record is one GymOS (or its watch) wrote itself. */
-export const isOwnRecord = rec => /^opengym-/.test(String(rec?.clientId || '')) || OWN_ORIGIN.test(String(rec?.origin || ''))
+export const isOwnRecord = rec => /^gymos-/.test(String(rec?.clientId || '')) || OWN_ORIGIN.test(String(rec?.origin || ''))
 
 /** The id an activity read from the store gets: the same record always the same id. */
 export const healthActivityId = (rec, src) => src + hashId(String(rec?.id || `${rec?.start}|${rec?.sport}`))
@@ -299,7 +299,7 @@ export function activitiesFromHealthExport(text) {
   let m
   while ((m = re.exec(s))) {
     const tag = m[0]
-    if (/opengym|gymos/i.test(attr(tag, 'sourceName') || '')) continue
+    if (/gymos/i.test(attr(tag, 'sourceName') || '')) continue
     const sport = hkSportName(attr(tag, 'workoutActivityType'))
     if (NOT_ACTIVITY.has(sport)) continue
     const start = Date.parse(String(attr(tag, 'startDate') || '').replace(' ', 'T').replace(/ ([+-]\d{2})(\d{2})$/, '$1:$2'))

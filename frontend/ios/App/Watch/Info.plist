@@ -32,17 +32,17 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>ch.opengym.app.watchkitapp</string>
+			<string>com.abbylester.gymos.watchkitapp</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>opengym-watch</string>
+				<string>gymos-watch</string>
 			</array>
 		</dict>
 	</array>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>
-	<string>ch.opengym.app</string>
+	<string>com.abbylester.gymos</string>
 	<key>WKRunsIndependentlyOfCompanionApp</key>
 	<false/>
 </dict>

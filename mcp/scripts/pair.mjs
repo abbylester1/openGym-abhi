@@ -43,5 +43,5 @@ if (!res.ok || !data?.token) {
   console.error(res.status === 400 ? 'that code is wrong or has expired (they last five minutes): make a new one in the app' : `the server answered ${res.status}`)
   process.exit(1)
 }
-console.error(`paired with ${data.user?.name || 'your profile'} (${data.user?.id}). Put this in the MCP config as OPENGYM_TOKEN, with OPENGYM_URL=${base}:`)
+console.error(`paired with ${data.user?.name || 'your profile'} (${data.user?.id}). Put this in the MCP config as GYMOS_TOKEN, with GYMOS_URL=${base}:`)
 console.log(data.token)

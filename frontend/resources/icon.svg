@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- App-icon source == the PWA icon (public/icon-512.png), geometry traced 1:1 so the
-       native app, the home-screen PWA and the website favicon all show the same icon.
-       Generate platform icons + splash via `npx @capacitor/assets generate` — docs/MOBILE.md. -->
-  <rect width="512" height="512" fill="#0c0e12"/>
-  <g fill="#a3e635">
-    <rect x="80" y="242" width="352" height="28"/>
-    <rect x="80" y="199" width="36" height="114"/>
-    <rect x="131" y="169" width="47" height="174"/>
-    <rect x="334" y="169" width="47" height="174"/>
-    <rect x="396" y="199" width="36" height="114"/>
+  <!-- App-icon source == the PWA icon (public/icon-512.png): the "Rising Plates" mark.
+       scripts/app-icons.mjs reads the three rects for the alternate icons. -->
+  <rect width="512" height="512" fill="#1d63ed"/>
+  <g fill="#ffffff">
+    <rect x="117" y="277" width="75" height="128" rx="21"/>
+    <rect x="219" y="203" width="74" height="202" rx="21"/>
+    <rect x="320" y="107" width="75" height="298" rx="21" fill="#ff5e3a"/>
   </g>
 </svg>

@@ -1038,7 +1038,7 @@ export function healthGoneFor (S, max = HEALTH_GONE_MAX) {
     .filter(([, at]) => Number(at) > 0)
     .sort((a, b) => Number(b[1]) - Number(a[1]))
     .slice(0, max)
-    .map(([id]) => 'opengym-w-' + id)
+    .map(([id]) => 'gymos-w-' + id)
 }
 
 // Workouts discarded on the phone (#776), newest last: the snapshot names them for a while, so a
@@ -1241,7 +1241,7 @@ async function runLink (p, { useStore, useUI }, { health = true, clips: withClip
       // discarded ones too: a copy saved before the watch heard (it was away, or ended the workout
       // itself as forgotten) is taken out once it does.
       if (hOn) {
-        const gone = [...healthGoneFor(S), ...discarded.map(id => 'opengym-w-' + id).reverse()]
+        const gone = [...healthGoneFor(S), ...discarded.map(id => 'gymos-w-' + id).reverse()]
         if (gone.length) snap.healthGone = [...new Set(gone)]
       }
       const json = JSON.stringify(fitSnapshot(snap))

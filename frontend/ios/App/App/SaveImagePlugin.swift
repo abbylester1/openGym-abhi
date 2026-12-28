@@ -7,7 +7,7 @@ import Photos
  * into Photos. Add-only access: GymOS can put pictures in, never read the library.
  *
  *   const SaveImage = registerPlugin('SaveImage')
- *   await SaveImage.save({ path: 'file:///…/Caches/opengym-workout.png' })   // { saved: true }
+ *   await SaveImage.save({ path: 'file:///…/Caches/gymos-workout.png' })   // { saved: true }
  * Rejects with code "denied" when the person said no, so the page can point to Settings.
  */
 @objc(SaveImagePlugin)

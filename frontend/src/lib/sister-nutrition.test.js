@@ -75,7 +75,7 @@ describe('sister-nutrition: linking', () => {
     const l = await link('nutrition.example.com', 'gym1-2345', { fetchFn: m.fetchFn, now: NOW })
     expect(l.url).toBe('https://nutrition.example.com')
     expect(m.asked[0].url).toBe('https://nutrition.example.com/api/v1/integration/pair/redeem')
-    expect(JSON.parse(m.asked[0].init.body)).toEqual({ code: 'GYM12345', app: 'opengym', scopes: ['summary:read'] })
+    expect(JSON.parse(m.asked[0].init.body)).toEqual({ code: 'GYM12345', app: 'gymos', scopes: ['summary:read'] })
     expect(m.asked[1].url).toBe('https://nutrition.example.com/api/v1/integration/summary?from=2026-10-22&to=2026-11-04')
     expect(localStorage.getItem(NUTRITION_KEY)).not.toContain(m.token)
     expect(loadLink().hint).toBe(m.token.slice(-4))

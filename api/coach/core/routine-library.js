@@ -9,7 +9,7 @@
 import { LIB_BY_ID } from './library.js';
 import { STARTER_PLANS } from './starter-plans.js';
 
-export const FORMAT = 'opengym-routines';
+export const FORMAT = 'gymos-routines';
 export const FORMAT_VERSION = 1;
 export const DEFAULT_INDEX_URL = 'https://opengym.ch/routines/index.json';
 export const MAX_ENTRIES = 500;
@@ -73,7 +73,8 @@ export function cleanEntry(raw) {
 
 /** A whole index, normalised: { entries } with the broken ones left out, or { entries: [], error }. */
 export function normalizeIndex(raw) {
-  if (!isMap(raw) || raw.format !== FORMAT) return { entries: [], error: 'not a GymOS routines index' };
+  // opengym.ch's index still uses the old name
+  if (!isMap(raw) || (raw.format !== FORMAT && raw.format !== 'opengym-routines')) return { entries: [], error: 'not a GymOS routines index' };
   if (raw.version !== FORMAT_VERSION) return { entries: [], error: `index version ${raw.version} is not ${FORMAT_VERSION}` };
   const seen = new Set();
   const entries = [];

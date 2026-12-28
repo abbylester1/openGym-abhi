@@ -286,7 +286,7 @@ export function buildPlanBundle(S, name) {
   // The plan's exercises that are shown in a weight unit of their own (#657), so a shared lb
   // machine arrives as one. The numbers stay in the file's `unit`; an older app skips the map.
   const exUnit = Object.fromEntries([...usedIds].map(id => [id, exUnitPin(S, id)]).filter(([, u]) => u))
-  return { opengym_plan: PLAN_FMT, exported: todayISO(), name: name || '', unit, week, routines, customEx,
+  return { gymos_plan: PLAN_FMT, exported: todayISO(), name: name || '', unit, week, routines, customEx,
     ...(Object.keys(exUnit).length ? { exUnit } : {}),
     ...(programmes.length ? { programme_fmt: PROGRAMME_FMT, programmes } : {}) }
 }
@@ -317,7 +317,8 @@ export function parsePlan(raw, destinationUnit = 'kg') {
   let data = raw
   if (typeof raw === 'string') { try { data = JSON.parse(raw) } catch { throw notPlan() } }
   const destination = planUnit(destinationUnit)
-  if (!data || typeof data !== 'object' || Array.isArray(data) || !data.opengym_plan || !Array.isArray(data.routines) || !destination) {
+  data = readLegacyPlan(data)
+  if (!data || typeof data !== 'object' || Array.isArray(data) || !data.gymos_plan || !Array.isArray(data.routines) || !destination) {
     throw notPlan()
   }
   const sourceUnit = declaredPlanUnit(data)
@@ -737,4 +738,9 @@ export async function printPlan(S, owner, { withPictures = false, name, beforePr
   const html = planPrintHTML(S, owner, { ...opts, pictures })
   if (beforePrint && beforePrint() === false) return
   return printDocument(html, job)
+}
+
+/** A plan written by openGym (opengym.ch's library, older files and links) read as one of ours. */
+export function readLegacyPlan(data) {
+  return data?.opengym_plan && !data.gymos_plan ? { ...data, gymos_plan: data.opengym_plan } : data
 }

@@ -33,13 +33,13 @@ Without the container `/mcp` answers a JSON 503 saying MCP is not running.
 For a client configured by file, for example Claude Code:
 
 ```bash
-claude mcp add --transport http opengym https://gym.example.com/mcp --header "Authorization: Bearer ogt_…"
+claude mcp add --transport http gymos https://gym.example.com/mcp --header "Authorization: Bearer ogt_…"
 ```
 
 or in a JSON config:
 
 ```json
-{ "mcpServers": { "opengym": { "type": "http", "url": "https://gym.example.com/mcp",
+{ "mcpServers": { "gymos": { "type": "http", "url": "https://gym.example.com/mcp",
   "headers": { "Authorization": "Bearer ogt_…" } } } }
 ```
 
@@ -151,7 +151,7 @@ comes back as a conflict to read again, never a retry against data nobody looked
 | Variable | Default | |
 |---|---|---|
 | `MCP_PORT` | 3100 | port inside the container |
-| `OPENGYM_API_URL` | `http://api:3000` | the api inside the compose network |
+| `GYMOS_API_URL` | `http://api:3000` | the api inside the compose network |
 | `MCP_PATH` | `/mcp` | path it answers on |
 | `MCP_ALLOWED_ORIGINS` | `ORIGIN` | browser origins allowed, comma separated |
 | `BASE_PATH` | empty | the subpath prefix, for the sign-in pointer of the 401 |

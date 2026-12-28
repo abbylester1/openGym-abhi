@@ -4,12 +4,12 @@
    itself lives in localStorage. `CACHE` carries the build hash (vite.config.js rewrites it), so
    every deploy is a new worker with its own cache and the previous build's files are dropped on
    activate; the media cache (`MEDIA`) is kept across builds. */
-const CACHE = 'opengym-rt-__BUILD__'
+const CACHE = 'gymos-rt-__BUILD__'
 // Where the page leaves this browser's push device id (lib/push.js shareDeviceId) for the
 // pushsubscriptionchange handler below, which has no localStorage to read it from. Not a build
 // cache, so activate's sweep leaves it alone.
-const DEVICE_CACHE = 'opengym-device'
-const DEVICE_URL = '/opengym-device-id'
+const DEVICE_CACHE = 'gymos-device'
+const DEVICE_URL = '/gymos-device-id'
 
 /* Exercise media (img/, gif/) lives in a cache of its own that outlives builds (#281). It used to
    share the build's cache, so every update swept every animation along with the old bundle, and
@@ -25,7 +25,7 @@ const DEVICE_URL = '/opengym-device-id'
    installed on the home screen only; a browser tab gets what it has shown and nothing more — and
    names it too, so a new name has to change there as well (sw-media.test.js pins the two
    together). */
-const MEDIA = 'opengym-media-v1'
+const MEDIA = 'gymos-media-v1'
 const MEDIA_MAX_BYTES = 150 * 1024 * 1024
 const MEDIA_MAX_ITEMS = 3000
 // What an entry without a Content-Length is counted as: a little above the catalogue's average.
@@ -209,7 +209,7 @@ self.addEventListener('push', e => {
     // One alert per kind: a new rest-timer push replaces the last one instead of stacking
     // up in the tray (issue #172). `tag` alone should do that, but iOS keeps every one, so
     // the previous notification with the same tag is closed by hand first.
-    const tag = data.tag || 'opengym'
+    const tag = data.tag || 'gymos'
     try { for (const n of await self.registration.getNotifications({ tag })) n.close() } catch {}
     await self.registration.showNotification(data.title || 'GymOS', {
       body: data.body || '',

@@ -1,6 +1,6 @@
 // The running workout on the iPhone's Lock Screen and in the Dynamic Island (a Live Activity), the
 // page's side (native: ios/App/App/LiveActivityPlugin.swift and WorkoutActivity.swift, the views in
-// ios/App/OpenGymWidgets). An Apple Watch shows the same activity in its Smart Stack.
+// ios/App/GymOSWidgets). An Apple Watch shows the same activity in its Smart Stack.
 //
 // Page → activity: while a workout runs, its state as the Lock Screen shows it (the set to do now
 // and the few after it, the rest's end, how far along the session is) whenever that changes. The

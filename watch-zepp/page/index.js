@@ -73,7 +73,7 @@ function button (text, y, onClick, { w = null, h = u(TAP + 16), x = null, primar
   return add(widget.BUTTON, props)
 }
 
-// The GymOS lockup (assets/logo/opengym-logo-dark.svg): the official mark as its five plain
+// The GymOS lockup (assets/logo/gymos-logo-dark.svg): the official mark as its five plain
 // rectangles (352 x 174 grid, square corners), then "open" in light ink and "Gym" in brand green.
 // The mark is 1.07x the type, 0.2x away from it, as in the SVG and card-draw.js drawBrand. Drawn
 // from FILL_RECTs and two TEXTs, so no image asset and next to no memory.

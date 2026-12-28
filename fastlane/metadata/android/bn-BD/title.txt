@@ -1,1 +1,1 @@
-openGym
+GymOS

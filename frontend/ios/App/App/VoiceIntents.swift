@@ -6,7 +6,7 @@ import UIKit
 /*
  * Siri, the Shortcuts app and Spotlight (v1.4.4, lib/voice.js). Four App Shortcuts, iOS 16 and up:
  *
- *   Start my workout     opens the app at opengym://start?today=1: today's plan through the same
+ *   Start my workout     opens the app at gymos://start?today=1: today's plan through the same
  *                        path as the widget's Start, or the workout already running (never a second).
  *   Log my weight        asks for the number, in the profile's unit, and leaves it in the App Group
  *                        without opening the app. The page brings it in when it next starts or comes
@@ -56,14 +56,14 @@ enum VoicePending {
     }
 
     private static func read() -> [[String: Any]] {
-        guard let data = OpenGymGroup.defaults.data(forKey: key),
+        guard let data = GymOSGroup.defaults.data(forKey: key),
               let list = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [] }
         return list
     }
 
     private static func write(_ list: [[String: Any]]) {
         if let data = SafeJSON.data(list) {
-            OpenGymGroup.defaults.set(data, forKey: key)
+            GymOSGroup.defaults.set(data, forKey: key)
         }
     }
 }
@@ -107,7 +107,7 @@ struct VoiceSnapshot: Decodable {
     var streakInfo: Streak?
 
     static func load() -> VoiceSnapshot? {
-        guard let url = OpenGymGroup.container?.appendingPathComponent(WidgetBridgePlugin.fileName),
+        guard let url = GymOSGroup.container?.appendingPathComponent(WidgetBridgePlugin.fileName),
               let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(VoiceSnapshot.self, from: data)
     }
@@ -183,9 +183,9 @@ struct StartWorkoutIntent: AppIntent {
     @MainActor
     func perform() async throws -> some IntentResult {
         // The widget's Start, with today's plan as the app has it: a running workout wins there
-        // (lib/widget-links.js). Handed on as any opengym:// link is, so a cold start finds it as
+        // (lib/widget-links.js). Handed on as any gymos:// link is, so a cold start finds it as
         // the launch URL and a running app gets appUrlOpen.
-        if let url = URL(string: "opengym://start?today=1") {
+        if let url = URL(string: "gymos://start?today=1") {
             _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, open: url, options: [:])
         }
         return .result()
@@ -244,7 +244,7 @@ struct StreakIntent: AppIntent {
 /// What Siri, Spotlight and the Shortcuts app offer without any setup. The phrases in other
 /// languages: <lang>.lproj/AppShortcuts.strings (ios/ci/voice-strings.mjs).
 @available(iOS 16.0, *)
-struct OpenGymShortcuts: AppShortcutsProvider {
+struct GymOSShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: StartWorkoutIntent(), phrases: [
             "Start my workout in \(.applicationName)",

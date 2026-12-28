@@ -56,7 +56,7 @@ test('a good routine passes and comes back normalised', () => {
 
 test('an exercise the catalogue does not hold is refused', () => {
   const r = good(); r.sessions[0].exercises[0].id = '99999'
-  assert.match(check(r).problems.join('\n'), /not in the openGym catalogue/)
+  assert.match(check(r).problems.join('\n'), /not in the GymOS catalogue/)
 })
 
 test('silly numbers are refused', () => {
@@ -91,7 +91,7 @@ test('required fields, licence, credit and words', () => {
 test('em dashes are only refused in our own copy', () => {
   const r = { ...good(), description: 'Short sessions — for a doorway bar and the floor.' }
   assert.deepEqual(check(r).problems, [])
-  assert.match(check(r, { source: 'opengym' }).problems.join(), /em dash/)
+  assert.match(check(r, { source: 'gymos' }).problems.join(), /em dash/)
 })
 
 test('file names and covers', () => {
@@ -128,7 +128,7 @@ test('kit, volume and focus are read off the exercises', () => {
 
 test('the index entry is one the app reads', () => {
   const r = check(good()).routine
-  const idx = { format: 'opengym-routines', version: 1, routines: [indexEntry(r, cat, 'https://opengym.ch/routines/pullup-test/')] }
+  const idx = { format: 'gymos-routines', version: 1, routines: [indexEntry(r, cat, 'https://opengym.ch/routines/pullup-test/')] }
   const { entries } = normalizeIndex(idx)
   assert.equal(entries.length, 1)
   assert.deepEqual(entries[0].equipment, ['pull-up bar'])
@@ -138,7 +138,7 @@ test('the index entry is one the app reads', () => {
 
 test('the plan file is the app\'s format, with the week', () => {
   const p = planFile(check(good()).routine, cat)
-  assert.equal(p.opengym_plan, 1)
+  assert.equal(p.gymos_plan, 1)
   assert.deepEqual(p.week, { 1: ['r0'], 3: ['r1'], 5: ['r0'] })
   assert.deepEqual(p.routines[0].ex[0], { id: '0652', sets: 3, reps: 6, restSec: 120 })
   assert.deepEqual(p.routines[0].ex[1], { id: '0463', sets: 3, mode: 'time', sec: 40 })
@@ -169,9 +169,9 @@ test('reading a plan file or link people submit', () => {
   assert.deepEqual(got.schedule, [[1, 0], [3, 1], [5, 0]])
   assert.deepEqual(got.sessions[0].exercises[0], { id: '0652', sets: 3, reps: 6, rest: 120 })
   assert.throws(() => sessionsFromPlan({ ...plan, customEx: [{ id: 'c1', n: 'My thing' }], routines: [{ id: 'r0', name: 'X', ex: [{ id: 'c1', sets: 3, reps: 5 }] }] }, cat), /custom exercise/)
-  assert.throws(() => sessionsFromPlan({ hello: 1 }, cat), /not an openGym plan/)
+  assert.throws(() => sessionsFromPlan({ hello: 1 }, cat), /not a GymOS plan/)
   assert.equal(payloadFromLink('https://evil.example/r#1.d.abc'), null)
-  assert.equal(payloadFromLink('opengym://r#1.j.e30'), '1.j.e30')
+  assert.equal(payloadFromLink('gymos://r#1.j.e30'), '1.j.e30')
   assert.throws(() => decodePayload('1.d.' + Buffer.from(zlib.deflateRawSync(Buffer.alloc(400000, 32))).toString('base64url')), /cut off|garbled/)
   assert.equal(slugify('Pull-up bar basics!'), 'pull-up-bar-basics')
   assert.equal(slugify('Ganzkörper zu Hause'), 'ganzkorper-zu-hause')
@@ -190,7 +190,7 @@ test('the build writes pages, the app index, plan files and only the stills it s
   assert.ok(index.routines.every(x => x.url.startsWith('https://opengym.ch/routines/')))
   for (const x of r.routines) {
     assert.ok(fs.existsSync(path.join(out, x.slug, 'index.html')))
-    assert.ok(fs.existsSync(path.join(out, 'plans', x.slug + '.opengym-plan.json')))
+    assert.ok(fs.existsSync(path.join(out, 'plans', x.slug + '.gymos-plan.json')))
   }
   const media = fs.readdirSync(path.join(out, 'media')).filter(f => f.endsWith('.webp'))
   assert.equal(media.length, r.media)
@@ -459,7 +459,7 @@ test('header: one line at every width, and the panels hang from the bar', () => 
 function startApp(over = {}) {
   const dataDir = fs.mkdtempSync(path.join(tmp, 'svc-'))
   const routinesFile = path.join(dataDir, 'routines.json')
-  fs.writeFileSync(routinesFile, JSON.stringify([{ id: 'opengym/pullup-bar-basics', slug: 'pullup-bar-basics' }]))
+  fs.writeFileSync(routinesFile, JSON.stringify([{ id: 'gymos/pullup-bar-basics', slug: 'pullup-bar-basics' }]))
   const sent = []
   const committed = []
   let t = Date.parse('2026-11-08T12:00:00Z')
@@ -586,16 +586,16 @@ test('service: without a GitHub token ✅ keeps the routine on disk and says so'
 test('service: copies count once per visitor a day, stats, unknown ids', async () => {
   const s = await startApp()
   try {
-    const one = { id: 'opengym/pullup-bar-basics', kind: 'day' }
+    const one = { id: 'gymos/pullup-bar-basics', kind: 'day' }
     assert.equal((await s.post('copy', one)).status, 204)
     assert.equal((await s.post('copy', one)).status, 204)
     assert.equal((await s.post('copy', one, { 'cf-connecting-ip': '198.51.100.7' })).status, 204)
-    assert.equal((await s.post('copy', { id: 'opengym/nope' })).status, 400)
+    assert.equal((await s.post('copy', { id: 'gymos/nope' })).status, 400)
     const stats = await (await fetch(s.base + 'stats')).json()
-    assert.equal(stats.copies['opengym/pullup-bar-basics'], 2)
+    assert.equal(stats.copies['gymos/pullup-bar-basics'], 2)
     s.tick(86400e3)
     await s.post('copy', one)
-    assert.equal(s.app.counts()['opengym/pullup-bar-basics'], 3)
+    assert.equal(s.app.counts()['gymos/pullup-bar-basics'], 3)
     s.app.flush()
     const disk = fs.readFileSync(path.join(s.dataDir, 'counts.json'), 'utf8')
     assert.doesNotMatch(disk, /203\.0\.113|198\.51/, 'no addresses on disk')

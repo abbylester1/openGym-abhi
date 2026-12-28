@@ -46,6 +46,7 @@ import Settings from './Settings.jsx'
 import { FLOWS } from '../lib/tour.js'
 import { bindUI } from '../components/ui.jsx'
 import { useUI } from '../store/useUI.js'
+import { adventOpenable } from '../lib/advent.js'
 
 globalThis.__APP_VERSION__ ??= 'test'
 
@@ -251,6 +252,12 @@ describe('the search lands on a row', () => {
     expect(searchSettings('look', guestWeb, s => s).map(h => h.title)).not.toContain('Use your subscription')
   })
 
+  it('finds the Advent calendar only while its row shows', () => {
+    const titles = advent => searchSettings('advent doors', { ...guestWeb, advent }, s => s).map(h => h.title)
+    expect(titles(true)).toContain('Advent calendar')
+    expect(titles(false)).not.toContain('Advent calendar')
+  })
+
   // CodeRabbit on #1120: a hit must lead to a row that is there, and say it once.
   it('offers no row the page will not show, and no hit twice', () => {
     const titles = (q, c) => searchSettings(q, c, s => s).map(h => h.title)
@@ -272,7 +279,7 @@ describe('the search lands on a row', () => {
     'phone paired with a server': () => { mocks.MOBILE = true; mocks.user = { id: 'u1', name: 'Dana' }; mocks.sync = { status: 'ok', server: 'https://gym.example' } },
   }
   const ctxNow = () => ({
-    ...guestWeb, user: mocks.user, mobile: mocks.MOBILE, pushOK: !mocks.MOBILE && mocks.push,
+    ...guestWeb, advent: adventOpenable(), user: mocks.user, mobile: mocks.MOBILE, pushOK: !mocks.MOBILE && mocks.push,
     reminderOn: !!mocks.S.reminder?.on, nudge: !!mocks.S.reminder?.nudge, autoBackup: !!mocks.S.autoBackup,
     synced: !!mocks.sync, installTip: !mocks.MOBILE, hasMedia: false, wakeOK: true,
   })

@@ -128,7 +128,7 @@ cd watch-zepp
 npm ci                    # the Zepp toolchain (zeus-cli), locally, nothing global
 npm test                  # session logic, the store, the page on five screen sizes
 npm run strings           # lib/strings.js and the .po files, from the Wear OS strings + its own
-npx zeus build            # dist/<appId>-openGym-<version>-<time>.zab, every Zepp OS 3+ screen
+npx zeus build            # dist/<appId>-GymOS-<version>-<time>.zab, every Zepp OS 3+ screen
 npx zeus preview          # a QR code for the Zepp app (needs a Zepp developer account login)
 ```
 

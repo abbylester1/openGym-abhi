@@ -6,7 +6,7 @@ describe('routing a scanned code', () => {
   it('sends a friend’s routine link to its preview', () => {
     expect(routeScannedText('https://opengym.ch/r#1.j.e30')).toEqual({ kind: 'routine-link', payload: '1.j.e30' })
     expect(routeScannedText('  opengym.ch/r#1.d.abc  ')).toEqual({ kind: 'routine-link', payload: '1.d.abc' })
-    expect(routeScannedText('opengym://r#1.j.e30')).toEqual({ kind: 'routine-link', payload: '1.j.e30' })
+    expect(routeScannedText('gymos://r#1.j.e30')).toEqual({ kind: 'routine-link', payload: '1.j.e30' })
   })
 
   it('sends a library page to the library', () => {
@@ -19,7 +19,7 @@ describe('routing a scanned code', () => {
   it('sends sticker links to the sticker handler', () => {
     expect(routeScannedText('https://opengym.ch/nfc?do=checkin&card=c1')).toEqual({ kind: 'tag', url: 'https://opengym.ch/nfc?do=checkin&card=c1' })
     expect(routeScannedText('opengym.ch/nfc?ex=0025')).toEqual({ kind: 'tag', url: 'https://opengym.ch/nfc?ex=0025' })
-    expect(routeScannedText('opengym://start')).toEqual({ kind: 'tag', url: 'opengym://start' })
+    expect(routeScannedText('gymos://start')).toEqual({ kind: 'tag', url: 'gymos://start' })
   })
 
   it('shows anything else back as it was read', () => {

@@ -42,7 +42,7 @@ export const WRAPPED_COPY = {
     "body": "वर्कआउट, रिकॉर्ड और एक बहुत ईमानदार पर्सनैलिटी टेस्ट। अपना साल देखने के लिए टैप करें।"
   },
   "hu": {
-    "title": "Elkészült az éved az openGymben: {0} 🎉",
+    "title": "Elkészült az éved az GymOSben: {0} 🎉",
     "body": "Edzések, rekordok és egy nagyon őszinte személyiségteszt. Koppints, és nézd meg az évedet."
   },
   "id": {

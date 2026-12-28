@@ -263,7 +263,7 @@ const hostOfBase = base => {
   try { const u = new URL(base); return u.host + u.pathname.replace(/\/$/, '') } catch { return base || '' }
 }
 // What /api/health says when it can be read (the app's native fetch reads it past CORS):
-// 'opengym', 'front' when something in front of GymOS answered in its place (a redirect, a
+// 'gymos', 'front' when something in front of GymOS answered in its place (a redirect, a
 // 401/403 or an HTML page: an SSO login, forward-auth, a proxy rule), 'other' for an answer that
 // is just not GymOS's (another app's JSON, a proxy's plain "404 page not found"), and null
 // when nothing readable came back.
@@ -278,7 +278,7 @@ async function healthAnswer(base, ms) {
     const text = await res.text()
     let body = null
     try { body = JSON.parse(text) } catch { body = null }
-    if (res.ok && body && typeof body === 'object' && body.ok === true) return 'opengym'
+    if (res.ok && body && typeof body === 'object' && body.ok === true) return 'gymos'
     const type = (res.headers && typeof res.headers.get === 'function' && res.headers.get('content-type')) || ''
     const html = /html/i.test(type) || /^\s*</.test(text || '')
     if ((res.status >= 300 && res.status < 400) || res.status === 401 || res.status === 403 || res.status === 407 || html) return 'front'
@@ -308,7 +308,7 @@ async function whyUnreachable(base, ms) {
     return failure(t('That address answers, but a login page or proxy rule replied instead of GymOS. Let /api/ through to GymOS unchanged. See “Phone app and CORS” in docs/SELF_HOSTING.md.'), 'proxy-answered')
   }
   if (answer === 'other') {
-    return failure(t('That address answers, but it isn’t a GymOS server. Check the URL.'), 'not-opengym')
+    return failure(t('That address answers, but it isn’t a GymOS server. Check the URL.'), 'not-gymos')
   }
   if (reached) {
     const origin = globalThis.location?.origin || 'https://localhost'
@@ -365,7 +365,7 @@ export async function pairRedeem(serverBase, code, { probeMs = PROBE_MS } = {}) 
   return data
 }
 
-// The phone app's provider sign-in (lib/oidc-app.js): the one-time code from opengym://oidc and
+// The phone app's provider sign-in (lib/oidc-app.js): the one-time code from gymos://oidc and
 // the verifier only this app holds, traded for the same token a pairing gives. Straight to the
 // server typed in, like pairRedeem.
 export async function oidcRedeem(serverBase, code, verifier) {

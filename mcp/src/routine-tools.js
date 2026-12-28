@@ -35,7 +35,7 @@ async function writePlan({ change, exact = null, dryRun = false, env, fetchImpl,
   if (typeof uid !== 'string' || !uid) throw fail('EAPI', `the GymOS server did not say which profile the token belongs to (GET ${paths.me}); nothing was saved`)
   const local = localUid()
   if (local && local !== uid) {
-    console.error(`[opengym-mcp] the token is for profile ${uid}, this server reads ${local}`)
+    console.error(`[gymos-mcp] the token is for profile ${uid}, this server reads ${local}`)
     throw fail('EPROFILE', 'the token belongs to another profile than the one this server reads: nothing was saved (the ids are on the server\'s stderr)')
   }
   let got = await apiFetch(cfg, paths.data, opts)
@@ -55,7 +55,7 @@ async function writePlan({ change, exact = null, dryRun = false, env, fetchImpl,
     if (put.status !== 409) {
       invalidate()
       saves.push(now)
-      console.error(`[opengym-mcp] plan saved (${out.what}), rev ${put.body?.rev ?? '?'}`)
+      console.error(`[gymos-mcp] plan saved (${out.what}), rev ${put.body?.rev ?? '?'}`)
       return { saved: true, ...shown, revision: put.body?.rev ?? null }
     }
     if (exact != null) {

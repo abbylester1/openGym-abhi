@@ -141,7 +141,7 @@ export function sessionRecord(w, { unit, nameOf, speedUnit, kg = null, segments 
   if (!w?.id || !healthTime(start, now) || !healthTime(end, now) || !(end > start) || end - start > MAX_SESSION_MS) return null
   const long = end - start > ENERGY_SPAN_MS
   const rec = {
-    id: 'opengym-w-' + w.id,
+    id: 'gymos-w-' + w.id,
     start, end,
     type: sessionType(w),
     title: clip(String(w.name || '').trim()),
@@ -182,7 +182,7 @@ export function weightRecord(b, unit, r = null, now = Date.now()) {
 }
 
 /** The hub's id of one weigh-in GymOS wrote: its day, and its reading unless that is '0'. */
-export const weightRecordId = (d, rid) => 'opengym-bw-' + d + (rid != null && String(rid) !== '0' ? '-' + rid : '')
+export const weightRecordId = (d, rid) => 'gymos-bw-' + d + (rid != null && String(rid) !== '0' ? '-' + rid : '')
 
 function localMorning(iso) {
   const [y, m, d] = String(iso).split('-').map(Number)
@@ -240,21 +240,21 @@ export function recordKey(rec) {
 export function goneIds(S) {
   const out = new Set()
   const del = S?.deleted && typeof S.deleted === 'object' ? S.deleted : {}
-  for (const [k, at] of Object.entries(del.workouts || {})) if (Number(at) > 0) out.add('opengym-w-' + k)
+  for (const [k, at] of Object.entries(del.workouts || {})) if (Number(at) > 0) out.add('gymos-w-' + k)
   // The copies of imported workouts written before #881: GymOS's own, so they go again (the
   // other app's copy, the original, stays).
-  for (const w of S?.workouts || []) if (isImportedWorkout(w)) out.add('opengym-w-' + w.id)
+  for (const w of S?.workouts || []) if (isImportedWorkout(w)) out.add('gymos-w-' + w.id)
   // A removed day takes all its weigh-ins with it (planSync matches the `*`); one weigh-in
   // removed from a day that keeps others is on record in that day's `gone`.
-  for (const [k, at] of Object.entries(del.bodyweight || {})) if (Number(at) > 0) { out.add('opengym-bw-' + k); out.add('opengym-bw-' + k + '-*') }
+  for (const [k, at] of Object.entries(del.bodyweight || {})) if (Number(at) > 0) { out.add('gymos-bw-' + k); out.add('gymos-bw-' + k + '-*') }
   for (const b of S?.bodyweight || []) {
     if (!b?.d || !b.gone || typeof b.gone !== 'object') continue
     for (const [rid, at] of Object.entries(b.gone)) if (Number(at) > 0) out.add(weightRecordId(b.d, rid))
   }
   const reset = S?.resetIds && typeof S.resetIds === 'object' ? S.resetIds : {}
-  for (const k of Array.isArray(reset.workouts) ? reset.workouts : []) out.add('opengym-w-' + k)
+  for (const k of Array.isArray(reset.workouts) ? reset.workouts : []) out.add('gymos-w-' + k)
   // A weigh-in is named by its day and time there ("2026-09-17|1758…"); Health knows it by day.
-  for (const k of Array.isArray(reset.bodyweight) ? reset.bodyweight : []) { const d = String(k).split('|')[0]; out.add('opengym-bw-' + d); out.add('opengym-bw-' + d + '-*') }
+  for (const k of Array.isArray(reset.bodyweight) ? reset.bodyweight : []) { const d = String(k).split('|')[0]; out.add('gymos-bw-' + d); out.add('gymos-bw-' + d + '-*') }
   return out
 }
 
@@ -291,8 +291,8 @@ export function planSync({ sessions, weights }, written = {}, gone = null) {
 }
 
 // Whether a written record is on record as deleted: by its own id, or as a weigh-in of a removed
-// day ('opengym-bw-<day>-<reading>' under that day's 'opengym-bw-<day>-*').
-const isGone = (gone, id) => gone.has(id) || (/^opengym-bw-\d{4}-\d{2}-\d{2}-/.test(id) && gone.has(id.slice(0, 21) + '-*'))
+// day ('gymos-bw-<day>-<reading>' under that day's 'gymos-bw-<day>-*').
+const isGone = (gone, id) => gone.has(id) || (/^gymos-bw-\d{4}-\d{2}-\d{2}-/.test(id) && gone.has(id.slice(0, 'gymos-bw-YYYY-MM-DD'.length) + '-*'))
 
 /** Every record this phone wrote, by type — what "remove what GymOS wrote" takes away. */
 export function writtenIds(written = {}) {

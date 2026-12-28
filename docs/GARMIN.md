@@ -20,7 +20,7 @@ behind the same `WatchBridge` plugin as the other watches, with Settings → Gar
 status. Both compile in CI; none of it has met a real Garmin yet. The watch app is in the
 [Connect IQ Store](https://apps.garmin.com/apps/62e66310-66de-4bdd-8e40-5d2c0d853a08) since
 November 2026; each release's `GymOS.iq` goes up there by hand, together with the phone release
-(see "What the owner does" and `/root/uploads/opengym-146/garmin-store/`). It needs GymOS 1.4.5
+(see "What the owner does" and `/root/uploads/gymos-146/garmin-store/`). It needs GymOS 1.4.5
 or later on the phone, and the F-Droid build has no Garmin link at all.
 
 ## What it does
@@ -263,7 +263,7 @@ Android: the link only starts once that page was opened).
 1. **Android** (`android/app/src/ciq/.../GarminLink.java`, pure parts in `main/.../GarminMessages.java`
    with `GarminMessagesTest`): `com.garmin.connectiq:ciq-companion-app-sdk:2.4.0` (Maven Central),
    in the `sideload` and `play` flavours only. One `GarminLink` per process. Nothing of Garmin's
-   runs until the user opens Settings → Garmin once (remembered in the `opengym-garmin` prefs; the
+   runs until the user opens Settings → Garmin once (remembered in the `gymos-garmin` prefs; the
    iPhone waits for "Choose watches" the same way), and only with Garmin Connect Mobile installed
    (else `state: "no-gcm"` without touching the SDK). Then: `ConnectIQ.getInstance(ctx, WIRELESS)`, `initialize` (no SDK dialogs),
    then for each `getKnownDevices()` `registerForDeviceEvents`, `registerForAppEvents` for
@@ -284,14 +284,14 @@ Android: the link only starts once that page was opened).
    restarted, and Settings → Garmin stood on "Checking…"). A start that does not come up within
    15 s is tried three times, then the state is `error` and "Look again" starts over
    (`GarminUse`, with JVM tests). `onApplicationNotInstalled` only counts from a connected watch,
-   the watches that have the app are remembered (`has` in the `opengym-garmin` prefs) so the page
+   the watches that have the app are remembered (`has` in the `gymos-garmin` prefs) so the page
    makes the Garmin snapshot from its first send, and a snapshot lost in transfer goes once more.
 2. **iPhone** (`ios/App/App/GarminLink.swift`): the Swift package
    `github.com/garmin/connectiq-companion-app-sdk-ios` 1.8.0 (a binary `ConnectIQ.xcframework`),
    added to the App target at build time by `ios/ci/add-garmin.rb` (ios.yml runs it in all three
    jobs, so the App Store archive has it; `-ObjC` as Garmin asks). The file compiles either way:
    without the package `canImport(ConnectIQ)` is false and it answers "no Garmin" (`state: build`).
-   Info.plist: the URL scheme `opengym-ciq` (Garmin Connect returns the picked watches there;
+   Info.plist: the URL scheme `gymos-ciq` (Garmin Connect returns the picked watches there;
    SceneDelegate and AppDelegate hand it to `GarminLink.handle`), `LSApplicationQueriesSchemes`
    `gcm-ciq`, the Bluetooth usage strings and the `bluetooth-central` background mode (a set from
    the wrist reaches the phone in the pocket). The SDK starts only once a Garmin was picked (it
@@ -378,21 +378,21 @@ You need the Connect IQ SDK and the device files:
    openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
    ```
 
-   Keep it next to the Android keystore (`/root/.config/opengym` on the release machine), never in
+   Keep it next to the Android keystore (`/root/.config/gymos` on the release machine), never in
    the repository.
 3. Build and run (`SDK=…/connectiq-sdk-lin-<version>`):
 
    ```bash
    cd frontend/garmin
    node check.mjs "$SDK"                                    # quick, no device files needed
-   "$SDK/bin/monkeyc" -f monkey.jungle -d fr265 -y developer_key.der -o bin/opengym-fr265.prg -w
+   "$SDK/bin/monkeyc" -f monkey.jungle -d fr265 -y developer_key.der -o bin/gymos-fr265.prg -w
    "$SDK/bin/connectiq" &                                   # the simulator (needs a display)
-   "$SDK/bin/monkeydo" bin/opengym-fr265.prg fr265
+   "$SDK/bin/monkeydo" bin/gymos-fr265.prg fr265
    # unit tests (source/CoreTest.mc)
    "$SDK/bin/monkeyc" -f monkey.jungle -d fr265 -y developer_key.der -o bin/test.prg -t
    "$SDK/bin/monkeydo" bin/test.prg fr265 -t
    # the store package, every watch in manifest.xml
-   "$SDK/bin/monkeyc" -f monkey.jungle -y developer_key.der -o bin/openGym.iq -e -r -w
+   "$SDK/bin/monkeyc" -f monkey.jungle -y developer_key.der -o bin/GymOS.iq -e -r -w
    ```
 
    The compiler parses with gradual type checking on: a few hundred "Cannot determine if container
@@ -478,7 +478,7 @@ Hindi, Bengali or Persian, and one Portuguese (pt).
    stays the same forever.
    Its store id (62e66310-66de-4bdd-8e40-5d2c0d853a08, https://apps.garmin.com/apps/62e66310-66de-4bdd-8e40-5d2c0d853a08)
    is in `GarminLink.STORE_ID` (Android) and `GarminLink.storeId` (iPhone), so "Get GymOS for Garmin" opens its store page. The listing text and a checklist are in
-   `/root/uploads/opengym-146/garmin-store/` on the release machine.
+   `/root/uploads/gymos-146/garmin-store/` on the release machine.
 7. Each release after that: `monkeyc … -e` with the same key and the new `version` in
    `manifest.xml`, uploaded as a new version of the same app.
 

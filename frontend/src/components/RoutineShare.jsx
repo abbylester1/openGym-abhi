@@ -45,7 +45,7 @@ async function shareLink(url, text, title) {
 async function shareAsPlanFile(st, routine) {
   const bundle = buildPlanBundle({ ...st, routines: [routine], week: {}, programmes: {} }, routine.name || '')
   const json = JSON.stringify(bundle, null, 2)
-  const name = 'opengym-routine-' + todayISO() + '.json'
+  const name = 'gymos-routine-' + todayISO() + '.json'
   if (MOBILE) { try { await shareExport(json, name) } catch (e) { /* dismissed */ } return }
   const blob = new Blob([json], { type: 'application/json' })
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href)
@@ -192,7 +192,7 @@ const openIncoming = item => (item.payload ? openRoutinePayload(item.payload) : 
 
 /**
  * Listens for routine links for the whole app: the one the web app opened with, a later
- * #/r/... in the address bar, and in the phone apps opengym://r#... and https://opengym.ch/r#...
+ * #/r/... in the address bar, and in the phone apps gymos://r#... and https://opengym.ch/r#...
  * plus a whole library routine, https://opengym.ch/routines/<slug>/ (lib/library-link.js).
  * One that arrives before the app is set up waits until it is.
  */

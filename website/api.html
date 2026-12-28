@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <!-- GENERATED FILE - do not edit by hand.
-     Built by scripts/build-api-docs.mjs from api/openapi.yaml (openGym API v1.4.5).
+     Built by scripts/build-api-docs.mjs from api/openapi.yaml (GymOS API v1.4.5).
      Regenerate with: node scripts/build-api-docs.mjs -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>openGym: API</title>
-<meta name="description" content="The complete openGym HTTP API, documented as an OpenAPI spec: passkey auth, state sync, push notifications, pairing and admin routes.">
+<title>GymOS: API</title>
+<meta name="description" content="The complete GymOS HTTP API, documented as an OpenAPI spec: passkey auth, state sync, push notifications, pairing and admin routes.">
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://stats.duarte-santos.ch">
-<meta property="og:title" content="openGym API reference">
-<meta property="og:description" content="The complete openGym HTTP API as an OpenAPI spec: passkey auth, state sync, push notifications, pairing and admin routes.">
+<meta property="og:title" content="GymOS API reference">
+<meta property="og:description" content="The complete GymOS HTTP API as an OpenAPI spec: passkey auth, state sync, push notifications, pairing and admin routes.">
 <meta property="og:image" content="https://opengym.ch/img/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="openGym: your training, your data, your server. Two phones showing the home and workout screens.">
+<meta property="og:image:alt" content="GymOS: your training, your data, your server. Two phones showing the home and workout screens.">
 <meta property="og:url" content="https://opengym.ch/api.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="openGym">
+<meta property="og:site_name" content="GymOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="openGym API reference">
+<meta name="twitter:title" content="GymOS API reference">
 <meta name="twitter:image" content="https://opengym.ch/img/social.jpg">
 <link rel="canonical" href="https://opengym.ch/api.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -159,7 +159,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
 <a class="skip" href="#main">Skip to content</a>
 
 <nav><div class="wrap nav-in">
-  <a class="brand" href="/" aria-label="openGym">
+  <a class="brand" href="/" aria-label="GymOS">
     <svg class="brand-mark" viewBox="80 169 352 174" aria-hidden="true"><path d="M80 242h352v28H80zM80 199h36v114H80zM131 169h47v174h-47zM334 169h47v174h-47zM396 199h36v114h-36z"/></svg><span class="brand-word">open<span>Gym</span></span>
   </a>
   <div class="nav-quick">
@@ -315,7 +315,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
 </nav>
 <article class="ref-doc api-main">
   <h1>API</h1>
-  <p class="lead">Every route the openGym backend serves (passkey auth, state sync,
+  <p class="lead">Every route the GymOS backend serves (passkey auth, state sync,
      push, pairing, admin) as one hand-written
      OpenAPI&nbsp;spec. The same file lives
      <a href="https://github.com/DuarteSantos8/openGym/blob/main/api/openapi.yaml" rel="noopener">in the repository</a>
@@ -327,7 +327,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   </div>
   <p class="api-facts">
     <span>OpenAPI 3.1.0</span>
-    <span>openGym v1.4.5</span>
+    <span>GymOS v1.4.5</span>
     <span>177 endpoints</span>
     <span>AGPL-3.0-or-later</span>
   </p>
@@ -338,7 +338,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
        storage, HMAC-signed session cookies.</p>
     <div class="srv">
   <div class="srv-row"><code>/</code><span>Same origin as the GymOS web app (the normal deployment)</span></div>
-  <div class="srv-row"><code>https://opengym.example.com</code><span>Your self-hosted instance</span></div>
+  <div class="srv-row"><code>https://gymos.example.com</code><span>Your self-hosted instance</span></div>
     </div>
     <div class="ov-grid">
   <div class="ov">
@@ -818,7 +818,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   </summary>
   <div class="ep-body">
 <p>A browser navigation, not a fetch. Answers 302 to the provider's authorization endpoint with the authorization code flow, PKCE (S256), a fresh <code>state</code> and <code>nonce</code>, and sets a 10-minute <code>gymoidc</code> cookie (<code>__Host-gymoidc</code> over https) that ties the callback to this browser. <code>mode</code>: <code>web</code> (default), <code>app</code> (the phone app, see below), <code>link</code> (Settings, with the <code>ticket</code> from POST /api/oidc/link, in the browser signed in as that profile), or <code>reauth</code> (sign in at the provider again, <code>prompt=login</code>, so the next change to a way in may use <code>provider: true</code> as its proof).</p>
-<p>For <code>mode=app</code>, <code>return</code> must be exactly <code>opengym://oidc</code>, <code>challenge</code> the base64url SHA-256 of a verifier only the app holds (43 characters), and <code>astate</code> the app's own state, which comes back unchanged. Anything else is a 400, never a redirect.</p>
+<p>For <code>mode=app</code>, <code>return</code> must be exactly <code>gymos://oidc</code>, <code>challenge</code> the base64url SHA-256 of a verifier only the app holds (43 characters), and <code>astate</code> the app's own state, which comes back unchanged. Anything else is a 400, never a redirect.</p>
     <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Public: no authentication required.</span></p>
 <p class="ep-h">Query parameters</p><div class="ptab">
   <div class="prow">
@@ -833,7 +833,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   </div>
   <div class="prow">
     <span class="p-name">return</span>
-    <span class="p-type">&quot;opengym://oidc&quot;</span>
+    <span class="p-type">&quot;gymos://oidc&quot;</span>
     <span class="p-desc"></span>
   </div>
   <div class="prow">
@@ -871,7 +871,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   </summary>
   <div class="ep-body">
 <p>The redirect URI to register at the provider: <code>&lt;ORIGIN&gt;/api/oidc/callback</code> (or OIDC_REDIRECT_URI). Checks the <code>state</code> and the flow cookie, trades the code at the token endpoint with the PKCE verifier, and verifies the ID token: the signature against the provider's JWKS (RS*, PS*, ES*, EdDSA; never <code>none</code> or HS*), <code>iss</code>, <code>aud</code>/<code>azp</code>, <code>exp</code>, <code>iat</code>, <code>nbf</code> and the <code>nonce</code>. Groups and the e-mail are read from userinfo when the ID token has none.</p>
-<p>Then: a profile linked to this identity signs in; otherwise, with OIDC_EMAIL_LINKING=1, a profile whose sign-in e-mail matches a <code>email_verified: true</code> address is linked; otherwise a new profile is made, if the groups let this person in (OIDC_ALLOWED_GROUPS, or an <code>access=</code> rule in OIDC_ROLE_MAP) and FIRST_USER_ADMIN applies as for any sign-up. Answers 302 to the app with <code>?oidc=signed-in|linked|confirmed</code> and a session cookie, or <code>?oidc-error=&lt;code&gt;</code>: <code>state</code>, <code>token</code>, <code>provider</code>, <code>cancelled</code>, <code>group</code>, <code>link-needed</code>, <code>invite</code>, <code>disabled</code>, <code>taken</code>, <code>already-linked</code>, <code>wrong-account</code>, <code>link-expired</code>, <code>throttled</code>. In app mode, 302 to <code>opengym://oidc?code=…&amp;astate=…</code> (or <code>error=</code>) and no cookie. Rate-limited per address; wrong states and tokens count toward the address pause.</p>
+<p>Then: a profile linked to this identity signs in; otherwise, with OIDC_EMAIL_LINKING=1, a profile whose sign-in e-mail matches a <code>email_verified: true</code> address is linked; otherwise a new profile is made, if the groups let this person in (OIDC_ALLOWED_GROUPS, or an <code>access=</code> rule in OIDC_ROLE_MAP) and FIRST_USER_ADMIN applies as for any sign-up. Answers 302 to the app with <code>?oidc=signed-in|linked|confirmed</code> and a session cookie, or <code>?oidc-error=&lt;code&gt;</code>: <code>state</code>, <code>token</code>, <code>provider</code>, <code>cancelled</code>, <code>group</code>, <code>link-needed</code>, <code>invite</code>, <code>disabled</code>, <code>taken</code>, <code>already-linked</code>, <code>wrong-account</code>, <code>link-expired</code>, <code>throttled</code>. In app mode, 302 to <code>gymos://oidc?code=…&amp;astate=…</code> (or <code>error=</code>) and no cookie. Rate-limited per address; wrong states and tokens count toward the address pause.</p>
     <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Public: no authentication required.</span></p>
 <p class="ep-h">Query parameters</p><div class="ptab">
   <div class="prow">
@@ -909,7 +909,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
     <span class="ep-sum">Trade the phone app's one-time code for a Bearer token</span>
   </summary>
   <div class="ep-body">
-<p>The code from <code>opengym://oidc?code=…</code> and the verifier whose SHA-256 the app sent as <code>challenge</code>. One try per code, 2 minutes. Returns the same token POST /api/pair/redeem does. CSRF-exempt, like pair/redeem: the credential is in the body, and nothing comes back as a cookie.</p>
+<p>The code from <code>gymos://oidc?code=…</code> and the verifier whose SHA-256 the app sent as <code>challenge</code>. One try per code, 2 minutes. Returns the same token POST /api/pair/redeem does. CSRF-exempt, like pair/redeem: the credential is in the body, and nothing comes back as a cookie.</p>
     <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Public: no authentication required.</span></p>
 
 <p class="ep-h">Request body <span class="p-hint">(JSON)</span></p><div class="ptab">
@@ -2623,7 +2623,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   </summary>
   <div class="ep-body">
 <p>The body is the raw file; <code>Content-Type</code> must be one of the eight types below and <code>Content-Length</code> is optional (chunked uploads are capped while they stream). The path names the SHA-256 of the bytes, and the file is stored only if they hash to it. Idempotent: uploading a file the server already has answers 200 with <code>existed: true</code>.</p>
-<p>Optional header <code>X-OpenGym-Account</code>: the account id the upload is meant for. When it is not the session's account (the browser signed in as someone else meanwhile) the upload is refused with 409 <code>account-mismatch</code> and nothing is stored.</p>
+<p>Optional header <code>X-GymOS-Account</code>: the account id the upload is meant for. When it is not the session's account (the browser signed in as someone else meanwhile) the upload is refused with 409 <code>account-mismatch</code> and nothing is stored.</p>
 <p>What is stored is decided by the file's first bytes, not by the declared type. The declared type only has to be in the same category, a still (JPEG, PNG, WebP, GIF) or a video (MP4, MOV, WebM), or a sound (a 16-bit PCM WAV, <code>audio/wav</code>): a JPEG declared as a GIF is stored as the JPEG it is, a video declared as an image is refused. The cap of the kind the bytes turned out to be applies (<code>MEDIA_IMAGE_MAX_MB</code>, <code>MEDIA_GIF_MAX_MB</code>, <code>MEDIA_VIDEO_MAX_MB</code>, <code>MEDIA_AUDIO_MAX_MB</code>), and an MP4 or MOV must be a well-formed file no longer than <code>MEDIA_VIDEO_MAX_SEC</code> (+1 s), read from its headers. HEIC/AVIF, SVG, HTML and every other type are refused; the app converts HEIC photos before uploading. The server never decodes or alters a file: the app has already re-encoded photos and removed video metadata on the device.</p>
 <p>Checked in this order: session (401), the hourly budget and at most two uploads at once per profile (429), the declared type (415), a declared length over the cap (413 before a byte is read), already stored (200), the quota (413 <code>media-quota</code>; files the profile already dropped get one hour instead of the grace to make room), free disk (507), then while and after streaming: size (413), hash (400), sniffed type (415), sniffed cap (413), video checks (415/413). No bytes for 60 s ends the upload with 408. A refused upload is read and discarded up to twice its cap, so the answer reaches the client.</p>
 <p>A new file that the profile's state does not reference yet starts its grace period at once, so a state push that never comes does not keep it forever.</p>
@@ -2685,7 +2685,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   </summary>
   <div class="ep-body">
 <p>The app sends every hash its state references and uploads only what comes back, so the same call moves a guest's files into a new account, a phone's into its pairing, a backup's into the server, and re-sends a file the sweep removed while a device still had it. Answered from the caller's own folder only.</p>
-<p>Takes the same optional <code>X-OpenGym-Account</code> header as the upload: another account than the session's answers 409 <code>account-mismatch</code>.</p>
+<p>Takes the same optional <code>X-GymOS-Account</code> header as the upload: another account than the session's answers 409 <code>account-mismatch</code>.</p>
     <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Requires a session: the cookie set at sign-in, or <code>Authorization: Bearer &lt;token&gt;</code> from mobile-app pairing.</span></p>
 
 <p class="ep-h">Request body <span class="p-hint">(JSON)</span></p><div class="ptab">
@@ -9571,7 +9571,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
     <span class="p-desc">A whole plan, from a <code>create</code> job (routines, week and any custom exercises).</span>
   </div>
   <div class="prow">
-    <span class="p-name">bundle.opengym_plan</span>
+    <span class="p-name">bundle.gymos_plan</span>
     <span class="p-type">always 1</span>
     <span class="p-desc"></span>
   </div>

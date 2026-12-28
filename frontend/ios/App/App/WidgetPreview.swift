@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 /**
- * For CI only (.github/workflows/ios.yml): started with -OpenGymWidgetPreview, the app draws the
+ * For CI only (.github/workflows/ios.yml): started with -GymOSWidgetPreview, the app draws the
  * widgets and the Live Activity (WidgetViews.swift, the same views the widget extension shows)
  * with made-up data into PNG files in Documents/widget-preview, light and dark, and writes
  * done.txt when it is through. Nobody without a Mac can put a widget on a simulator's Home
@@ -10,7 +10,7 @@ import UIKit
  * passes the argument.
  */
 enum WidgetPreview {
-    static let argument = "-OpenGymWidgetPreview"
+    static let argument = "-GymOSWidgetPreview"
 
     static func runIfAsked() {
         guard ProcessInfo.processInfo.arguments.contains(argument) else { return }
@@ -202,7 +202,7 @@ enum WidgetPreview {
         if case let (a, s)? = live(rest: true) {
             save("island-compact", CGSize(width: 250, height: 37), dark: true, radius: 18.5, padding: 8) {
                 HStack {
-                    OpenGymMark()
+                    GymOSMark()
                     Spacer()
                     LiveCompactTrailing(attributes: a, state: s)
                 }

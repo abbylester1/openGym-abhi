@@ -5,9 +5,9 @@ library; the pages themselves are static files from `node scripts/routines/build
 
 | Route | What it does |
 |---|---|
-| `POST api/preview` | `{ link }` or `{ plan }`: reads an openGym routine link or plan file and returns the days with exercise names, or the problems |
+| `POST api/preview` | `{ link }` or `{ plan }`: reads a GymOS routine link or plan file and returns the days with exercise names, or the problems |
 | `POST api/submit` | the submit form: plan + title, description, credit, language, tags, optional cover photo (base64). Checked with `checkRoutine` (the CI validator), stored in `pending/`, sent to Telegram |
-| `POST api/copy` | `{ id }`: one "Copy to openGym" (counted once per visitor per routine per day) |
+| `POST api/copy` | `{ id }`: one "Copy to GymOS" (counted once per visitor per routine per day) |
 | `GET api/stats` | `{ copies: { id: n } }`, what "Most copied" sorts by |
 | `GET api/health` | `{ ok: true }` |
 
@@ -47,7 +47,7 @@ the staging container before production polls the same bot, or give production i
 
 1. github.com → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
    Generate new token.
-2. Name `opengym-routines-inbox`, expiration up to a year, resource owner **DuarteSantos8**.
+2. Name `gymos-routines-inbox`, expiration up to a year, resource owner **DuarteSantos8**.
 3. Repository access: **Only select repositories** → `DuarteSantos8/openGym`.
 4. Repository permissions: **Contents: Read and write** (Metadata: Read-only is added by itself).
    Nothing else.
@@ -101,8 +101,8 @@ live site and its nginx are never touched.
 ### Going live
 
 1. Merge the routines branch, build with `--base /routines/` (no `--staging`) into
-   `docker-apps/sites/opengym/dist/routines/` (targeted rsync/tar of that folder only).
-2. Add to `config/nginx/opengym.conf` (then `docker exec docker-apps-opengym-1 nginx -s reload`):
+   `docker-apps/sites/gymos/dist/routines/` (targeted rsync/tar of that folder only).
+2. Add to `config/nginx/gymos.conf` (then `docker exec docker-apps-gymos-1 nginx -s reload`):
    ```nginx
    location /routines/ { try_files $uri $uri/ =404; }
    # The pages load ES modules (filter.mjs, qr.mjs): nginx must send them as JavaScript, or browsers refuse them.

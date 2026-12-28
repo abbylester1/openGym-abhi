@@ -30,7 +30,7 @@ versions by @cubetes): one design on every wrist. The rules live in `WatchLogic.
     heading, "Waiting to sync 3" or "All synced", **Finish as a 1 s hold**, Discard with its own
     question. It comes up by itself after the last set. Wrist down there: back to the set.
     Each row leads with the exercise's still, as on the Apple Watch: the phone sends the running
-    workout's 180 px stills from its own app package (`/opengym/still/<exId>`, ~5 KB each, never
+    workout's 180 px stills from its own app package (`/gymos/still/<exId>`, ~5 KB each, never
     fetched), greyed when done, the state on its corner, none in Always On or with the phone's
     animations off; the watch deletes them when the workout ends.
   - Set: the exercise, "Set 2 of 4" with warm-up / left / right, the superset partner, the numbers
@@ -99,7 +99,7 @@ Debug builds show any screen with a demo workout (`src/debug/assets/demo-snapsho
 and numbers only):
 
 ```bash
-adb shell am start -n ch.duartesantos.opengym.test/ch.duartesantos.opengym.wear.MainActivity --es demo rest
+adb shell am start -n com.abbylester.gymos.test/com.abbylester.gymos.wear.MainActivity --es demo rest
 # start, rest, overview, metrics, media, fix, hold, summary, weighin, countdown, go, idle; --es ambient 1 for Always On
 ```
 
@@ -147,19 +147,19 @@ path: it only lets Android in as a platform with a watch link.
 
 | Path | Kind | Direction | Content |
 | --- | --- | --- | --- |
-| `/opengym/snapshot` | data item | phone → watch | `snapshot` (buildSnapshot's JSON, plus `streak`), `at` |
-| `/opengym/event/<id>` | data item | watch → phone | `event` (one event's JSON), `seq` (order) |
-| `/opengym/open` | message | phone → watch | a workout started on the phone: show it |
+| `/gymos/snapshot` | data item | phone → watch | `snapshot` (buildSnapshot's JSON, plus `streak`), `at` |
+| `/gymos/event/<id>` | data item | watch → phone | `event` (one event's JSON), `seq` (order) |
+| `/gymos/open` | message | phone → watch | a workout started on the phone: show it |
 
 Events are data items, so the Data Layer keeps them while the phone is asleep or away, the way
 `transferUserInfo` does on the Apple Watch. The phone deleting an item is the watch's sign that it
-was stored (`WearListener` listens on `/opengym/event/` for exactly that); until then the watch puts
+was stored (`WearListener` listens on `/gymos/event/` for exactly that); until then the watch puts
 it again, each time waiting twice as long (20 s up to 10 min, `OutboxCore.wait`), and looks after
 the link every 30 s while a workout runs. The watch also checks in (`watchStatus`, at most every six
 hours and after an update), which is what "Last heard from the watch" in the phone's Settings shows. `WatchListenerService` on the phone writes each to a
 queue file (even with the app closed), then deletes the item; the page drains the queue, applies
 each event once by its id and acknowledges it (`WatchEventQueue.java`). Capabilities:
-`opengym_phone` (phone app) and `opengym_wear` (watch app) let each side find the other.
+`gymos_phone` (phone app) and `gymos_wear` (watch app) let each side find the other.
 
 Without Google Play services or without the watch app, `status()` says "no watch" and the page
 sends nothing: the phone behaves as before.
@@ -175,7 +175,7 @@ session logic (`SessionCore.kt`) is a port of `ios/App/WatchCore` with its cases
 
 ```bash
 cd frontend/android
-./gradlew :wear:assembleDebug          # debug APK, ch.duartesantos.opengym.test (pairs with the phone's debug build)
+./gradlew :wear:assembleDebug          # debug APK, com.abbylester.gymos.test (pairs with the phone's debug build)
 ./gradlew :wear:testDebugUnitTest      # SessionCore, the codec, the offline scenarios (OfflineSyncTest)
 node wear/wear-strings.mjs             # the strings, from the app's and the Apple Watch's translations
 scripts/android/build-wear.sh <keystore> <password-file> <alias-file> [out]   # release AAB + APK

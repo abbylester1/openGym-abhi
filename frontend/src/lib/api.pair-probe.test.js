@@ -59,7 +59,7 @@ describe('pairRedeem when the request never gets an answer', () => {
   ])('a server that answers with %s: says it is not a GymOS server', async (_, page) => {
     vi.stubGlobal('fetch', vi.fn((url, init) => (url.endsWith('/api/pair/redeem') ? failed() : init && init.mode === 'no-cors' ? opaque() : Promise.resolve(page()))))
     const e = await pairRedeem('https://gym.example.com', 'ABCD2345').catch(x => x)
-    expect(e.code).toBe('not-opengym')
+    expect(e.code).toBe('not-gymos')
     expect(e.message).toBe('That address answers, but it isn’t a GymOS server. Check the URL.')
   })
 

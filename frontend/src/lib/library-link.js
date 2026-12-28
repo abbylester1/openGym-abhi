@@ -1,7 +1,7 @@
 // A whole routine from the routines library (docs/ROUTINES_LIBRARY.md), "like Spotify": the page
 // https://opengym.ch/routines/<slug>/ opens the app when it is installed (the AASA components and
 // the Android intent filter claim it) and the website when it is not. The app fetches the page's
-// plan file, `<library>/plans/<slug>.opengym-plan.json` (scripts/routines/build.mjs), reads it
+// plan file, `<library>/plans/<slug>.gymos-plan.json` (scripts/routines/build.mjs), reads it
 // with the same parsePlan as Plan > Import a plan file, and shows the usual import sheet.
 //
 // The library is opengym.ch's, or the one this instance points the Coach at (coach.routinesUrl,
@@ -67,7 +67,8 @@ export function libraryLinkFromUrl(raw, indexAddress = null) {
       kind: 'routine',
       slug,
       pageUrl: `${base}${slug}/`,
-      planUrl: `${base}plans/${slug}.opengym-plan.json`,
+      // opengym.ch still names its files the old way
+      planUrl: `${base}plans/${slug}.${b.hostname.endsWith('opengym.ch') ? 'opengym' : 'gymos'}-plan.json`,
       browserUrl: `${base}${slug}/index.html`
     }
   }

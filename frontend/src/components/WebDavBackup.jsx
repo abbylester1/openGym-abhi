@@ -14,7 +14,7 @@ import Icon from './Icon.jsx'
    the name and password, a daily backup on this device, Back up now and Restore. The rules and
    the client are lib/webdav.js; the runs lib/webdav-run.js. */
 
-export const WEBDAV_DOCS = 'https://github.com/DuarteSantos8/openGym/blob/main/docs/WEBDAV_BACKUP.md'
+export const WEBDAV_DOCS = 'https://github.com/abbylester1/openGym-abhi/blob/main/docs/WEBDAV_BACKUP.md'
 
 /** This device's WebDAV settings, with `foreign` while another account than the one active set them up. */
 export function useWebdavConfig() {
@@ -102,7 +102,7 @@ export function WebDavSetup({ close, cfg = null }) {
     <p className="intg-lead">{t('A copy of everything, once a day, in a folder of your own: Nextcloud, ownCloud, a NAS, anything that speaks WebDAV. Your server, nobody else’s.')}</p>
     <label className="intg-label" htmlFor="dav-url">{t('Folder address')}</label>
     <TextField id="dav-url" type="url" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-      placeholder="https://cloud.example.com/remote.php/dav/files/me/openGym/" value={url} onChange={e => setUrl(e.target.value)} />
+      placeholder="https://cloud.example.com/remote.php/dav/files/me/GymOS/" value={url} onChange={e => setUrl(e.target.value)} />
     {problem && <div className="small" style={{ color: 'var(--red)', marginTop: 4 }}>{t(problem)}</div>}
     <label className="intg-label" htmlFor="dav-user">{t('User name')}</label>
     <TextField id="dav-user" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoComplete="username" value={user} onChange={e => setUser(e.target.value)} />
@@ -184,7 +184,7 @@ function RestoreList({ list, close }) {
     <div className="muted small" style={{ marginBottom: 12 }}>{t('Pick one. You choose whether it replaces what is here or merges with it.')}</div>
     <Section>
       {list.map(b => <Row key={b.name} icon="clock" iconTint="var(--blue)" accessory="chevron"
-        title={b.name.slice('opengym-backup-'.length, -'.json'.length)}
+        title={b.name.slice('gymos-backup-'.length, -'.json'.length)}
         subtitle={[b.workouts != null ? tn('{0} workout', '{0} workouts', b.workouts) : null, b.size ? Math.max(1, Math.round(b.size / 1024)) + ' KB' : null].filter(Boolean).join(' · ') || null}
         value={busy === b.name ? t('Loading…') : null} onClick={busy ? undefined : () => pick(b)} />)}
     </Section>

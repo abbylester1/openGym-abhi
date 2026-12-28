@@ -63,20 +63,25 @@ export function cardPalette(style, acc = BRAND.green) {
     : { bg: '#000000', surface: '#1c1c1e', tile: '#2c2c2e', label: '#ffffff', label2: '#98989f', acc: a, accText: a, sep: '#38383a', light: false }
 }
 
-// The brand mark (assets/logo/opengym-mark.svg) on its own 352×174 grid, centred on 0,0. Square
-// corners and these exact proportions: the logo is not ours to restyle per card.
-const MARK = [[-176, -14, 352, 28], [-176, -57, 36, 114], [-125, -87, 47, 174], [78, -87, 47, 174], [140, -57, 36, 114]]
-export const MARK_ASPECT = 352 / 174
-export const BRAND = { green: '#a3e635', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
+// The "Rising Plates" mark on a 96x96 grid: three bars on a cobalt tile, the tallest coral.
+const MARK = [[22, 52, 14, 24, '#ffffff'], [41, 38, 14, 38, '#ffffff'], [60, 20, 14, 56, '#ff5e3a']]
+export const MARK_ASPECT = 1
+export const BRAND = { green: '#a3e635', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b', cobalt: '#1d63ed', cobaltOnDark: '#4c8dff' }
 
 /** The logo mark, `h` high, its left edge at x, centred on y. */
-export function drawMark(ctx, x, y, h, color = BRAND.green) {
-  const s = h / 174
+export function drawMark(ctx, x, y, h) {
+  const s = h / 96
   ctx.save()
-  ctx.translate(x + 176 * s, y)
+  ctx.translate(x, y - h / 2)
   ctx.scale(s, s)
-  ctx.fillStyle = color
-  for (const [rx, ry, rw, rh] of MARK) ctx.fillRect(rx, ry, rw, rh)
+  ctx.fillStyle = BRAND.cobalt
+  roundRect(ctx, 0, 0, 96, 96, 22)
+  ctx.fill()
+  for (const [rx, ry, rw, rh, fill] of MARK) {
+    ctx.fillStyle = fill
+    roundRect(ctx, rx, ry, rw, rh, 4)
+    ctx.fill()
+  }
   ctx.restore()
 }
 
@@ -105,15 +110,15 @@ export function brandNeedsBadge(bg) {
 }
 
 /**
- * The footer every card ends with: the official lockup (brand-green mark, "open" plus "Gym" in
- * brand green, as in assets/logo) and the site at the other end. `y` is the text's baseline.
+ * The footer every card ends with: the official lockup (the mark, "Gym" plus "OS" in
+ * cobalt) and the site at the other end. `y` is the text's baseline.
  * Drawn left to right whatever the language: it is a logo, and a logo does not mirror.
  */
 // `badge`: the lockup on its dark badge whatever the paper, for a card that has no paper of its
 // own: a photo behind it, or a see-through PNG laid over one later (TestFlight 11-08: the logo
 // on a photo read as see-through). The badge is solid BRAND.ink, never a tint.
 export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: forceBadge = false }) {
-  // Proportions of assets/logo/opengym-logo-dark.svg: the mark 1.07× the type, a gap of 0.2×.
+  // Proportions of assets/logo/gymos-logo-dark.svg: the mark 1.07× the type, a gap of 0.2×.
   const markH = size * 1.07
   const gap = size * 0.2
   const badge = forceBadge || !colors.bg || brandNeedsBadge(colors.bg)
@@ -132,12 +137,12 @@ export function drawBrand(ctx, { x, y, width, colors, family, size = 40, badge: 
     ctx.fill()
     lx = x + padX
   }
-  drawMark(ctx, lx, y - size * 0.36, markH, BRAND.green)
+  drawMark(ctx, lx, y - size * 0.36, markH)
   let tx = lx + markH * MARK_ASPECT + gap
   ctx.fillStyle = onDark ? BRAND.light : BRAND.dark
   ctx.fillText('Gym', tx, y)
   tx += ctx.measureText('Gym').width
-  ctx.fillStyle = BRAND.green
+  ctx.fillStyle = onDark ? BRAND.cobaltOnDark : BRAND.cobalt
   ctx.fillText('OS', tx, y)
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'
   ctx.font = `600 ${Math.round(size * 0.72)}px ${family}`

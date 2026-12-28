@@ -375,8 +375,8 @@ describe('telling files apart', () => {
     expect(parseImportFile('[{"a":1}]')).toEqual({ error: 'unrecognised' })
     expect(parseImportFile('{ not json')).toEqual({ error: 'unrecognised' })
     expect(parseImportFile('[]')).toEqual({ error: 'empty' })
-    expect(parseImportFile(JSON.stringify({ workouts: [], routines: [], bodyweight: [] }))).toEqual({ error: 'opengym' })
-    expect(parseImportFile(JSON.stringify({ opengym_plan: 1, routines: [] }))).toEqual({ error: 'opengym' })
+    expect(parseImportFile(JSON.stringify({ workouts: [], routines: [], bodyweight: [] }))).toEqual({ error: 'gymos' })
+    expect(parseImportFile(JSON.stringify({ gymos_plan: 1, routines: [] }))).toEqual({ error: 'gymos' })
   })
 
   it('points every alias at an exercise that exists', () => {

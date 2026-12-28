@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the widget extension's own strings (ios/App/OpenGymWidgets/<lang>.lproj/
+// Writes the widget extension's own strings (ios/App/GymOSWidgets/<lang>.lproj/
 // Localizable.strings) in every language the app speaks: the names and descriptions iOS shows in
 // its widget gallery, and the line a widget shows before the app ever wrote anything. Everything
 // else a widget says comes from the app, in the app's language (lib/widgets.js). Run it after
@@ -10,7 +10,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'App', 'OpenGymWidgets')
+const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'App', 'GymOSWidgets')
 const LPROJ = ['de', 'fr', 'es', 'it', 'pt-PT', 'pt-BR', 'pl', 'hu', 'tr', 'ru', 'uk', 'ar', 'hi', 'bn', 'th', 'ko', 'zh-Hans', 'zh-Hant']
 
 // The Swift source's key → its words per .lproj.
@@ -47,7 +47,7 @@ export const STRINGS = {
     de: 'Öffne GymOS einmal, dann siehst du hier deinen Plan.', fr: 'Ouvre GymOS une fois pour voir ton programme ici.',
     es: 'Abre GymOS una vez para ver aquí tu plan.', it: 'Apri GymOS una volta per vedere qui il tuo piano.',
     'pt-PT': 'Abre o GymOS uma vez para veres aqui o teu plano.', 'pt-BR': 'Abra o GymOS uma vez para ver seu plano aqui.',
-    pl: 'Otwórz GymOS raz, a zobaczysz tu swój plan.', hu: 'Nyisd meg egyszer az openGymet, és itt látod a terved.',
+    pl: 'Otwórz GymOS raz, a zobaczysz tu swój plan.', hu: 'Nyisd meg egyszer az GymOSet, és itt látod a terved.',
     tr: 'Planını burada görmek için GymOS’i bir kez aç.', ru: 'Откройте GymOS один раз, и здесь появится ваш план.',
     uk: 'Відкрий GymOS один раз, і тут з’явиться твій план.', ar: 'افتح GymOS مرة واحدة لترى خطتك هنا.',
     hi: 'अपना प्लान यहाँ देखने के लिए GymOS एक बार खोलें।', bn: 'আপনার প্ল্যান এখানে দেখতে GymOS একবার খুলুন।',

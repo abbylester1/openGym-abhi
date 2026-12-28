@@ -2,7 +2,7 @@
    GymOS — non-black brand & UI system
    ----------------------------------------------------------------------------
    Drop this AFTER frontend/src/index.css (or import it at the end of index.css).
-   It remaps the existing openGym tokens to the Cool Alabaster / Electric Cobalt
+   It remaps the existing GymOS tokens to the Cool Alabaster / Electric Cobalt
    system and makes light the default. Dark remains available via data-theme="dark"
    but is no longer the starting point.
 

@@ -23,13 +23,13 @@
 
 export const CONFIG_KEY = 'gym_webdav_v1'
 export const SECRET_KEY = 'webdav.password'
-export const INDEX_NAME = 'opengym-backups.json'
+export const INDEX_NAME = 'gymos-backups.json'
 export const KEEP = 14
 export const DAY_MS = 86400000
 // A daily backup is due once the last good one is this old (a little under a day, so one taken at
 // 08:10 is due again at 08:00 the next morning).
 export const DUE_MS = 20 * 3600000
-export const NAME_RE = /^opengym-backup-\d{4}-\d{2}-\d{2}\.json$/
+export const NAME_RE = /^gymos-backup-\d{4}-\d{2}-\d{2}\.json$/
 
 const store = () => { try { return typeof localStorage === 'undefined' ? null : localStorage } catch { return null } }
 
@@ -113,7 +113,7 @@ export function basicAuth(user, pass) {
 export const backupName = (day = new Date()) => {
   const d = day instanceof Date ? day : new Date(day)
   const p = n => String(n).padStart(2, '0')
-  return `opengym-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`
+  return `gymos-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`
 }
 
 /** An index as stored: our file names only, newest first, no repeats. */

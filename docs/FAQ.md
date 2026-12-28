@@ -29,7 +29,7 @@ offline), or build the app onto your own phone with Xcode; both are in [MOBILE.m
 
 In closed testing since November 2026: Google wants 12 testers for 14 days before it lets everyone
 in. Join the [tester group](https://groups.google.com/g/opengym-testers/about), then
-[opt in](https://play.google.com/apps/testing/ch.duartesantos.opengym). Until it is public the signed
+[opt in](https://play.google.com/apps/testing/com.abbylester.gymos). Until it is public the signed
 APK is the way to go. It's published with a `.sha256` next to every release, comes in three sizes
 (Standard, Plus, HD) and updates itself, plus GymOS Offline, a build with no internet permission at
 all. Get it from the [latest release](https://github.com/DuarteSantos8/openGym/releases/latest) or
@@ -63,7 +63,7 @@ what. Push notifications go through your browser's push service, as all web push
 It's developed with [Claude Code](https://claude.com/claude-code), Anthropic's coding agent, and a
 large share of the code, tests and docs is drafted that way. The maintainer decides what goes in,
 reviews it, and tests every release on a staging instance and on real phones. The longer answer is in
-the [README](../README.md#how-opengym-is-built).
+the [README](../README.md#how-gymos-is-built).
 
 ### Does the app itself use AI?
 
@@ -115,7 +115,7 @@ an exercise and something measured. See [DATA_IMPORTS.md](DATA_IMPORTS.md).
 No. They are © Aliaksandr Makatserchyk, Gym visual, licensed for use in openGym only and not covered
 by GymOS's license. Anything outside GymOS needs your own licence from
 [gymvisual.com](https://gymvisual.com/). Details in [NOTICE.md](../NOTICE.md). The exercise text in
-[catalogue/](../catalogue/README.md) is a different story: that's openGym's, and fixes are welcome.
+[catalogue/](../catalogue/README.md) is a different story: that's GymOS's, and fixes are welcome.
 
 ### Where do I ask something that isn't here?
 

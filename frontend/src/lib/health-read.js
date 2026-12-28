@@ -23,12 +23,12 @@ export const LB_PER_KG = 2.2046226218
 const KG_MIN = 20
 const KG_MAX = 400
 // Packages and bundle ids that are GymOS: the app, its test build, the Apple Watch app.
-const OWN = /^ch\.duartesantos\.opengym(\.|$)/
+const OWN = /^com\.abbylester\.gymos(\.|$)/
 
 /** Whether a record in the hub is one GymOS wrote itself (by its client id or by its origin). */
 export function isOwnRecord(rec) {
   if (!rec || typeof rec !== 'object') return false
-  if (/^opengym-/.test(String(rec.clientId || ''))) return true
+  if (/^gymos-/.test(String(rec.clientId || ''))) return true
   return OWN.test(String(rec.origin || ''))
 }
 

@@ -164,7 +164,7 @@ export const STRINGS = {
   'Open GymOS once, then ask me again.': {
     de: 'Öffne GymOS einmal, dann frag mich noch mal.', fr: 'Ouvre GymOS une fois, puis redemande-moi.', es: 'Abre GymOS una vez y vuelve a preguntarme.',
     it: 'Apri GymOS una volta, poi chiedimelo di nuovo.', 'pt-PT': 'Abre o GymOS uma vez e pergunta-me outra vez.', 'pt-BR': 'Abra o GymOS uma vez e me pergunte de novo.',
-    pl: 'Otwórz GymOS raz, a potem zapytaj mnie jeszcze raz.', hu: 'Nyisd meg egyszer az openGymet, aztán kérdezz újra.', tr: 'GymOS’i bir kez aç, sonra bana yine sor.',
+    pl: 'Otwórz GymOS raz, a potem zapytaj mnie jeszcze raz.', hu: 'Nyisd meg egyszer az GymOSet, aztán kérdezz újra.', tr: 'GymOS’i bir kez aç, sonra bana yine sor.',
     ru: 'Откройте GymOS один раз, а потом спросите снова.', uk: 'Відкрий GymOS один раз, а тоді спитай знову.', ar: 'افتح GymOS مرة واحدة، ثم اسألني من جديد.',
     hi: 'GymOS एक बार खोलें, फिर मुझसे दोबारा पूछें।', bn: 'GymOS একবার খুলুন, তারপর আবার জিজ্ঞেস করুন।', th: 'เปิด GymOS สักครั้ง แล้วถามฉันอีกครั้ง',
     ko: 'GymOS을 한 번 연 다음 다시 물어봐 주세요.', 'zh-Hans': '先打开一次 GymOS，再来问我。', 'zh-Hant': '先打開一次 GymOS，再來問我。', sv: 'Öppna GymOS en gång och fråga mig sedan igen.',

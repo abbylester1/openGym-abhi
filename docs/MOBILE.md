@@ -32,7 +32,7 @@ GymOS ships in two flavors from the same codebase:
 | Exercise media | served by your server (`exercise-media/`) | packed into the app (`exercise-media/`) |
 
 The mobile flavor never talks to a backend by default: no sign-in screen, no sync, no
-telemetry. State is mirrored from `localStorage` into `opengym-state.json` in the app's
+telemetry. State is mirrored from `localStorage` into `gymos-state.json` in the app's
 private data directory on every change (iOS is allowed to evict WebView storage under
 pressure; the file mirror is the durable copy and is restored on launch). Backups go out
 through the OS share sheet instead of a browser download.
@@ -136,13 +136,13 @@ account's unsent changes aside on the phone until that account comes back.
 
 Where the phone keeps things, in case you ever need them by hand:
 
-- `opengym-state.json` in the app's private data directory: the durable copy of everything
+- `gymos-state.json` in the app's private data directory: the durable copy of everything
   on the phone, written after every change (not reachable without a rooted phone or `adb`
-  on a debug build). `opengym-state-owner.json` beside it says which account that copy
+  on a debug build). `gymos-state-owner.json` beside it says which account that copy
   belongs to: a paired phone only ever takes the file back for that account.
-- `opengym-stash.json`, same directory: changes kept by "Disconnect anyway" or by another
+- `gymos-stash.json`, same directory: changes kept by "Disconnect anyway" or by another
   account pairing, waiting for their server and account.
-- `Documents/openGym/opengym-backup-YYYY-MM-DD.json`: only with Settings → Data & backup → **Auto-backup on
+- `Documents/GymOS/gymos-backup-YYYY-MM-DD.json`: only with Settings → Data & backup → **Auto-backup on
   changes** switched on: a dated copy after every finished workout or edited routine, in a
   folder of its own under the phone's Documents folder, where a file manager or a sync app
   (Syncthing, a cloud folder) can reach it without taking the rest of Documents along. One
@@ -154,7 +154,7 @@ Where the phone keeps things, in case you ever need them by hand:
   system folder picker (a sync app's folder, an SD card) and the copies go there instead,
   pruned to the same 14. The choice belongs to this phone and does not sync. If the folder
   stops accepting copies (the permission revoked, the folder deleted), they go to
-  `Documents/openGym` again and Settings says so until you choose the folder again or tap
+  `Documents/GymOS` again and Settings says so until you choose the folder again or tap
   **Use default folder**.
 
 ### Photos and videos of your own exercises
@@ -166,7 +166,7 @@ survive), a GIF loses its comment and metadata blocks, and an MP4/MOV keeps its 
 sound while its metadata and any GPS or sensor track are zeroed. The original file name is
 never stored.
 
-- **Where it lives:** `Library/opengym-media/` in the app's own storage (iOS's Library folder,
+- **Where it lives:** `Library/gymos-media/` in the app's own storage (iOS's Library folder,
   Android's files directory), one file per photo or video named by its SHA-256, plus a small
   `index.json`. The state keeps only a reference of a few hundred bytes. A MOV is stored with
   an `.mp4` name so the WebView plays it.
@@ -177,7 +177,7 @@ never stored.
   with the phone's token into the same folder, so they show offline too. A file that has not
   reached the server yet is owed like an unsynced change: **Disconnect** says so and keeps it.
   Big files wait for Wi-Fi unless you tap Settings → Data & backup → **Photos & videos**.
-- **Backups:** Android's cloud backup leaves `opengym-media/` out
+- **Backups:** Android's cloud backup leaves `gymos-media/` out
   (`res/xml/backup_rules.xml`, `res/xml/data_extraction_rules.xml`): Auto Backup drops an
   app's whole backup past 25 MB, and a few videos would take the state file down with them. A
   device-to-device transfer keeps it. iOS includes Library in iCloud and computer backups.
@@ -209,7 +209,7 @@ uses the same file input, ingest, folder and sync as the photos above; what is p
   everywhere. A clip that cannot be shrunk (no recorder, no length) is kept as filmed, and one
   still over the cap after shrinking is refused with a line saying a shorter clip will fit.
 - **Where it lives:** on the set, `set.media = [ref]`, one per set and at most 24 per workout. In
-  local mode only in `opengym-media/`. Paired, it goes up with the workout once it is saved,
+  local mode only in `gymos-media/`. Paired, it goes up with the workout once it is saved,
   unless **Keep videos on this phone only** was on when it was filmed (the ref then says
   `local: true`): the sync never sends it, Settings counts it as kept on this phone, and other
   devices show "On the phone that filmed it". A sign-out still treats it as owed and keeps it
@@ -237,7 +237,7 @@ that.
   (strength training as soon as one exercise is not cardio; walking, running, stationary bike,
   elliptical or stair machine for a cardio-only workout on a catalogue machine; "other" otherwise).
   Each weigh-in as a weight record, in kilograms, at its own time: a day from before (one weigh-in,
-  no time) keeps the id `opengym-bw-<day>`, every other weigh-in is `opengym-bw-<day>-<id>`. Removing
+  no time) keeps the id `gymos-bw-<day>`, every other weigh-in is `gymos-bw-<day>-<id>`. Removing
   one weigh-in removes its record; removing a day removes all of them. A workout without a real start and end is left
   out rather than given made-up times. `src/lib/health-connect.js` works this out; its tests
   pin it.
@@ -247,18 +247,18 @@ that.
 - **Permissions.** The manifest declares `WRITE_EXERCISE`, `WRITE_WEIGHT` and, since v1.4.3,
   `READ_HEART_RATE` and `READ_WEIGHT` (see "Reading back" below), and since v1.4.5 `READ_BODY_FAT`,
   `READ_LEAN_BODY_MASS`, `READ_BONE_MASS`, `READ_BODY_WATER_MASS` (#1014) and `READ_BASAL_METABOLIC_RATE` for the body-composition
-  switch, shown under Body measurements and kept in `opengym-health.json` only (on the iPhone: body
+  switch, shown under Body measurements and kept in `gymos-health.json` only (on the iPhone: body
   fat and lean body mass from Apple Health). Also since v1.4.5 `READ_SLEEP`, `READ_RESTING_HEART_RATE`,
   `READ_HEART_RATE_VARIABILITY` and `READ_STEPS` for the vitals switch (`readVitals`, lib/vitals.js:
-  the Daily form card in Stats and the check-in's sleep), kept in `opengym-health.json` only; on the
+  the Daily form card in Stats and the check-in's sleep), kept in `gymos-health.json` only; on the
   iPhone sleep analysis, resting heart rate, HRV (SDNN) and step count from Apple Health. Each is
   asked for only when its switch is turned on, after an explanation in the app.
   No background permission.
 - **No duplicates.** Every record carries GymOS's own id as its `clientRecordId`
-  (`opengym-w-<workout id>`, `opengym-bw-<day>`), so writing it again replaces it. An edited workout
+  (`gymos-w-<workout id>`, `gymos-bw-<day>`), so writing it again replaces it. An edited workout
   or weigh-in is written again; a deleted one is removed from Health Connect.
 - **This phone only.** Whether it is on, and a fingerprint of each record already written, live in
-  `opengym-health.json` in the app's data directory, never in the synced state: it does not travel
+  `gymos-health.json` in the app's data directory, never in the synced state: it does not travel
   to a server, into a backup export, or to a second phone. It works the same in local mode and
   paired with a server, because the writing happens on the phone.
 - **When it writes:** after each save (finishing a workout, a weigh-in, an edit), when the app comes
@@ -303,14 +303,14 @@ default, each independent of writing and of the other:
   permission), afterwards from the newest seen minus two days. `lib/health-read.js` `mergeWeighIns`
   keeps every sample with its time as a weigh-in of its day (#859, `lib/weigh-ins.js`), under an id
   made from the hub's own record id, so two phones reading the same sample add it once. It skips
-  GymOS's own records (`clientRecordId` `opengym-*`, origin `ch.duartesantos.opengym*`), a sample
+  GymOS's own records (`clientRecordId` `gymos-*`, origin `com.abbylester.gymos*`), a sample
   at a minute the day already has a weigh-in for (typed in, or read before), one removed in GymOS
   (the day's `gone`), and a whole day deleted in GymOS after it was measured, and converts to lb
   for an lb profile. Imported weigh-ins carry `src` and are never written back (`healthRecords`
   leaves them out); typed ones stand beside them, and the daily-value setting picks the day's number.
 - **Foreground only.** Reads run at launch, on resume and after saves, never in the background.
   No `READ_HEALTH_DATA_IN_BACKGROUND`, no `READ_HEALTH_DATA_HISTORY`; old workouts are not filled in.
-- **Device-local state** in `opengym-health.json`: `readHr`, `readWeight`, `wCursor`, `seen` (what
+- **Device-local state** in `gymos-health.json`: `readHr`, `readWeight`, `wCursor`, `seen` (what
   was imported, per hub sample), `hrTried` (when each recent workout was last read), `readError`.
 - **iPhone:** `AppleHealthPlugin.swift` `readHeartRate` / `readWeights` through `HKSampleQuery`;
   the plain-value conversion is `WatchCore/Sources/WatchCore/HealthReadCore.swift` (compiled into
@@ -343,8 +343,8 @@ iPhone runs one, the same `HKWorkoutSession` + `HKLiveWorkoutBuilder` the Apple 
   only into sets without a reading, so merge and display are unchanged. The page may sleep in
   between; the sets are worked out when it wakes.
 - **Live readout:** a small "♥ 128" in the workout header while a reading is under a minute old.
-- **Apple Health:** finishing saves the live workout (`finishWorkout`, sync id `opengym-w-<id>`,
-  version 1, the workout's name as `OpenGymTitle`). `AppleHealthPlugin.saveSession` asks
+- **Apple Health:** finishing saves the live workout (`finishWorkout`, sync id `gymos-w-<id>`,
+  version 1, the workout's name as `GymOSTitle`). `AppleHealthPlugin.saveSession` asks
   `PhoneWorkoutLedger` and skips its post-hoc write for it, as it does for the watch's copy (it waits
   up to 20 s for a save still in flight). Discarding drops it (`discardWorkout`).
 - **AirPods out:** readings stop, the session keeps going, they resume when the buds go back in.
@@ -404,12 +404,12 @@ and **Delete**.
   `ios/App/AnimationPacksDownloader` (a `StoreDownloaderExtension`), added and embedded by
   `ios/ci/add-asset-downloader.rb` (run once and commit the project; CI runs it until then), the
   Info.plist keys `BAAppGroupID`, `BAHasManagedAssetPacks`, `BAUsesAppleHosting`, and the App
-  Group `group.ch.opengym.app` on the app and the extension. `scripts/ios/finish-ipa.sh` signs the
+  Group `group.com.abbylester.gymos` on the app and the extension. `scripts/ios/finish-ipa.sh` signs the
   extension with its own profile (`EXT_PROFILE`).
 - **Android:** in the `play` flavour the same interface goes through Play Asset Delivery (status,
   download with progress, Wi-Fi only with Play's own prompt for mobile data, remove) for the packs
   its `assets/anim-packs.json` lists, and serves their files to the page at
-  `https://localhost/_opengym_pack/<packId>/<drawing>.webp`, never a file path. Nothing downloads
+  `https://localhost/_gymos_pack/<packId>/<drawing>.webp`, never a file path. Nothing downloads
   unasked there: at the first start on an unmetered network with the pack's size plus 1 GB free
   (the plugin's `network()`), a one-time sheet offers the quality Auto picks, with Later; a pick in
   Settings is a yes too (`lib/anim-packs.js` offerFor, needsConsent). The pack modules
@@ -418,9 +418,9 @@ and **Delete**.
   built-in animations: 180 px in the Standard APK, 240 px in Plus, 360 px in HD. Each APK's updater
   stays with its own kind (`pickApk` in `lib/update.js`, told by `VITE_APK_VARIANT`).
 
-App Store Connect, once: the App Group `group.ch.opengym.app`; the bundle id
-`ch.opengym.app.AnimationPacksDownloader` (an app extension); the App Groups capability on
-`ch.opengym.app` and on the extension, both with that group; an App Store provisioning profile
+App Store Connect, once: the App Group `group.com.abbylester.gymos`; the bundle id
+`com.abbylester.gymos.AnimationPacksDownloader` (an app extension); the App Groups capability on
+`com.abbylester.gymos` and on the extension, both with that group; an App Store provisioning profile
 for each; then the ten packs uploaded as Apple-hosted background assets for the app.
 
 Worth checking on a device: picking 720 px starts a download that shows its progress; the
@@ -486,7 +486,7 @@ opens the Start screen (or the running workout).
   with `GymReminder.server` (`lib/gym-reminder.js` `pushGymServer`); Android keeps them encrypted
   with the app's Keystore key (`NudgeCheck.seal`), iOS in the Keychain (this device only).
 - **Locations stay on the phone.** The gyms live only in the native side's own storage: Android
-  `shared_prefs/opengym_gym_reminder.xml`, left out of cloud backup and device transfer
+  `shared_prefs/gymos_gym_reminder.xml`, left out of cloud backup and device transfer
   (`res/xml/*_rules.xml`); iOS `Application Support/gym-reminder.json`, excluded from backups. The
   WebView's storage keeps only an on/off flag (it is part of phone backups), the synced profile
   and backup files never see any of it.
@@ -550,7 +550,7 @@ A routine (Plan → a routine → **Share with a friend**) or a past workout (Hi
 Workout options → **Share with a friend**, sent as the routine Save as routine would make) goes out
 as `https://opengym.ch/r#<payload>` through the share sheet (`components/RoutineShare.jsx`,
 `src/lib/routine-link.js`). The payload is `1.d.<base64url>`: link format 1, a plan file holding
-that one routine (same `opengym_plan` version, read by the same `parsePlan`/`mergePlan` as an
+that one routine (same `gymos_plan` version, read by the same `parsePlan`/`mergePlan` as an
 imported file), deflate-raw through `CompressionStream` (`j` = plain JSON where there is none).
 It sits in the URL **fragment**, which browsers never send, so opengym.ch only serves the page. The
 sender's weights ride along only with **Include my weights**, their name only with **Your name**
@@ -564,7 +564,7 @@ created like a plan file's. A newer link format than the app reads asks for an u
 | --- | --- | --- |
 | Website | `https://opengym.ch/r#P` | `website/r/index.html` (served at /r/): the routine by name and sets, Open in GymOS, Get the app, Open in the web app (your server or the demo) |
 | Android | same link | VIEW filter on `MainActivity` (https, opengym.ch, path `/r` and `/r/`, `autoVerify`), so it opens the app directly once opengym.ch serves `/.well-known/assetlinks.json` with the app's signing certificates (Play and sideload). Until then Android may show the page or ask |
-| App | `opengym://r#P` | the website's Open in GymOS; the `opengym` scheme is already registered (CFBundleURLTypes, the VIEW filter for `opengym:`). Read through `@capacitor/app`'s `appUrlOpen` and `getLaunchUrl` (`useRoutineLinks`, waits until the app is set up) |
+| App | `gymos://r#P` | the website's Open in GymOS; the `gymos` scheme is already registered (CFBundleURLTypes, the VIEW filter for `gymos:`). Read through `@capacitor/app`'s `appUrlOpen` and `getLaunchUrl` (`useRoutineLinks`, waits until the app is set up) |
 | Web app | `<server>/#/r/P` | read before the router sends the unknown route to /home, then the address goes back to `#/plan` |
 
 iPhone: without associated domains the https link opens the page in Safari, one more tap to the
@@ -574,7 +574,7 @@ app. Adding `applinks:opengym.ch` (see the NFC notes below) would cover `/r*` to
 
 A whole routine from the library (docs/ROUTINES_LIBRARY.md) opens the app like a Spotify link:
 `https://opengym.ch/routines/<slug>/`, tapped or scanned with the phone camera, starts GymOS,
-which fetches `/routines/plans/<slug>.opengym-plan.json` natively (`nativeFetch`, so no CORS in the
+which fetches `/routines/plans/<slug>.gymos-plan.json` natively (`nativeFetch`, so no CORS in the
 apps), reads it with `parsePlan` and shows the Plan import sheet with **From <author>** (the plan
 file's `from`, or the index entry for older files). Offline, a missing routine or a broken file:
 a sheet with **Open in browser**, which opens `.../<slug>/index.html`, a path neither phone
@@ -591,7 +591,7 @@ claims, so it cannot bounce back into the app (`src/lib/library-link.js`,
 the Play/sideload and iPhone apps, `CameraScan.jsx` with jsQR (or the browser's
 `BarcodeDetector`) on the web and in the F-Droid build, which has no ML Kit (`webScanner()`).
 What it read goes where a tap would (`src/lib/scan-route.js`): `opengym.ch/r#…` to the routine
-preview, a library page to the import sheet, a sticker link (`opengym.ch/nfc?…`, `opengym://…`)
+preview, a library page to the import sheet, a sticker link (`opengym.ch/nfc?…`, `gymos://…`)
 to the sticker's action, anything else is shown back in a toast ("That's not a GymOS code").
 `src/lib/app-links.test.js` matches the manifest's filters (a port of Android's simple glob) and
 the AASA components against the paths the app handles.
@@ -610,7 +610,7 @@ the link is under 110 bytes) with one NDEF URI record. Two kinds, chosen in the 
 
 The same tap within 4 s, or any tap within 1.2 s of the last, is dropped (`tagDebouncer`). A link
 that opens the app before it is set up (cold start, sign-in) waits until it is (`useNfcTagLinks`).
-`opengym://nfc?...`, `opengym://checkin`, `opengym://start` and `opengym://exercise/<id>` are read
+`gymos://nfc?...`, `gymos://checkin`, `gymos://start` and `gymos://exercise/<id>` are read
 too. Machine stickers come from an exercise's details → **Write NFC sticker for this exercise**.
 
 - **Why an https link:** that is what a phone reads with the app closed. Android routes it to the
@@ -619,7 +619,7 @@ too. Machine stickers come from an exercise's details → **Write NFC sticker fo
   event (kept until the page listens). iOS background tag reading (iPhone XS and newer) only routes
   web links and universal links, never custom schemes. The app has **no associated domains yet**,
   so on an iPhone the tap shows a banner that opens `opengym.ch/nfc` in Safari, and that page
-  (`website/nfc/index.html`, served at /nfc) hands the query to the app as `opengym://nfc?...` (CFBundleURLTypes in
+  (`website/nfc/index.html`, served at /nfc) hands the query to the app as `gymos://nfc?...` (CFBundleURLTypes in
   Info.plist, delivered through `@capacitor/app`'s `appUrlOpen`). A phone without GymOS lands on
   the same page. To make it one tap on iPhone later: enable Associated Domains on the app id, add
   `applinks:opengym.ch` to `App.entitlements`, and serve `/.well-known/apple-app-site-association`
@@ -653,7 +653,7 @@ show up in Siri, Spotlight and the Shortcuts app with no setup:
 
 | Phrase | Intent | What happens |
 | --- | --- | --- |
-| "Start my workout in GymOS" | `StartWorkoutIntent` (opens the app) | hands `opengym://start?today=1` to Capacitor like any link: today's plan through the widget's Start path (`lib/widget-links.js`, weigh-in step included), the running workout if there is one, Home on a rest day |
+| "Start my workout in GymOS" | `StartWorkoutIntent` (opens the app) | hands `gymos://start?today=1` to Capacitor like any link: today's plan through the widget's Start path (`lib/widget-links.js`, weigh-in step included), the running workout if there is one, Home on a rest day |
 | "Log my weight in GymOS" | `LogWeightIntent` (stays closed) | asks for the number, in the profile's unit from the widget snapshot, 20 to 700 kg or 44 to 1500 lb; writes `{ id, w, unit, at, d }` to `voice.pendingWeighIns` in the App Group's defaults and says "Logged 78.2 kg" |
 | "What's my workout today in GymOS" | `TodayWorkoutIntent` (stays closed) | answers from `widget.json` (the widget snapshot, `lib/widgets.js`): the running workout, today's plan, done, or the rest day and what's next |
 | "How's my streak in GymOS" | `StreakIntent` (stays closed) | the week streak and whether this week counts yet, from the same snapshot |
@@ -678,14 +678,14 @@ same phrases appear in Settings from `src/locales`; `src/lib/voice-strings.test.
 Swift source, the generated files and the page's packs in step.
 
 **Android** (`res/xml/shortcuts.xml`, labels in `values*/voice_strings.xml` from the same script).
-Touch and hold the icon: **Start workout** (`opengym://start?today=1`), **Log weight**
-(`opengym://weigh-in`) and **Stats** (`opengym://stats`), plain VIEW intents the app already
+Touch and hold the icon: **Start workout** (`gymos://start?today=1`), **Log weight**
+(`gymos://weigh-in`) and **Stats** (`gymos://stats`), plain VIEW intents the app already
 follows. The file is declared with `android.app.shortcuts` on every launcher alias in
 `AndroidManifest.xml` (the launcher reads the enabled one); **a new app icon alias needs that
 meta-data too** (the test checks). The same file holds Google Assistant App Actions:
 `actions.intent.START_EXERCISE` opens today's plan, and the custom
 `custom.actions.intent.LOG_WEIGHT` (English query patterns in `values/voice_actions.xml`) opens
-`opengym://weigh-in?w=<number>`: the weigh-in sheet with the number in, saved by a tap. Assistant
+`gymos://weigh-in?w=<number>`: the weigh-in sheet with the number in, saved by a tap. Assistant
 never logs anything by itself. App Actions only reach users after the app is published on Play
 with them; until then the long-press shortcuts are what Android users get.
 
@@ -755,9 +755,9 @@ Google Play build come from the same code; how they are built and uploaded is in
 Every release has three signed APKs on [the GitHub release](https://github.com/DuarteSantos8/openGym/releases),
 each with its `.sha256` beside it, and [opengym.ch](https://opengym.ch) links to all three:
 
-- **`openGym-X.Y.Z.apk` (Standard):** the exercise animations built in at 180 px, about 315 MB.
-- **`openGym-Plus-X.Y.Z.apk` (Plus):** the same app with 240 px animations, about 424 MB.
-- **`openGym-HD-X.Y.Z.apk` (HD):** the same app with 360 px animations, about 760 MB.
+- **`GymOS-X.Y.Z.apk` (Standard):** the exercise animations built in at 180 px, about 315 MB.
+- **`GymOS-Plus-X.Y.Z.apk` (Plus):** the same app with 240 px animations, about 424 MB.
+- **`GymOS-HD-X.Y.Z.apk` (HD):** the same app with 360 px animations, about 760 MB.
 
 Same app id, same key: install one over another and the data stays. The in-app updater keeps
 each on its own kind. Android asks you to allow installs from the browser the first time; that's
@@ -783,11 +783,11 @@ cd android && ./gradlew assembleSideloadRelease    # → app/build/outputs/apk/s
 
 # one-time: create a keystore. KEEP IT: updates must be signed with the same key,
 # or Android refuses to install the new version over the old one.
-keytool -genkeypair -keystore my.keystore -alias opengym -keyalg RSA -validity 10950
+keytool -genkeypair -keystore my.keystore -alias gymos -keyalg RSA -validity 10950
 
 # align + sign (zipalign/apksigner ship with the Android SDK build-tools)
 zipalign -f -p 4 app-sideload-release-unsigned.apk aligned.apk
-apksigner sign --ks my.keystore --ks-key-alias opengym --out openGym.apk aligned.apk
+apksigner sign --ks my.keystore --ks-key-alias gymos --out GymOS.apk aligned.apk
 ```
 
 ### iPhone: build it yourself

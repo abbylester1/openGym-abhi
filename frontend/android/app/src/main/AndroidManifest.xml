@@ -53,13 +53,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="opengym.ch" android:pathPattern="/routines/.*/" />
             </intent-filter>
-            <!-- opengym://nfc?... from opengym.ch/nfc, the page a sticker opens in a browser, and
-                 opengym://r#<routine> from opengym.ch/r. -->
+            <!-- gymos://nfc?... from opengym.ch/nfc, the page a sticker opens in a browser, and
+                 gymos://r#<routine> from opengym.ch/r. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opengym" />
+                <data android:scheme="gymos" />
             </intent-filter>
         </activity>
 
@@ -254,7 +254,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/opengym/event/" />
+                <data android:scheme="wear" android:host="*" android:pathPrefix="/gymos/event/" />
             </intent-filter>
         </service>
         <service
@@ -314,7 +314,7 @@
              a tap opens the app at that screen. The configure screen picks what it shows; it
              only ever writes this app's own widget settings. -->
         <receiver
-            android:name=".OpenGymWidgetProvider"
+            android:name=".GymOSWidgetProvider"
             android:exported="true"
             android:label="@string/widget_name">
             <intent-filter>
@@ -322,10 +322,10 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/opengym_widget_info" />
+                android:resource="@xml/gymos_widget_info" />
         </receiver>
         <activity
-            android:name=".OpenGymWidgetConfigure"
+            android:name=".GymOSWidgetConfigure"
             android:exported="true"
             android:excludeFromRecents="true"
             android:theme="@style/WidgetConfigTheme">

@@ -63,7 +63,7 @@ webhook are sent, so restoring a backup or importing from another app does not r
 
 **Home Assistant.** Create an automation with a *Webhook* trigger (allowed methods: POST, local
 only off if GymOS reaches Home Assistant over the internet). Its URL looks like
-`https://ha.example.com/api/webhook/opengym-workout-7f3a`. Use the payload in the action, for
+`https://ha.example.com/api/webhook/gymos-workout-7f3a`. Use the payload in the action, for
 example a notification with `{{ trigger.json.data.workout.name }}` and
 `{{ trigger.json.data.workout.durationMin }}` minutes. Home Assistant on your home network, at
 `http://192.168.1.20:8123`, needs your server admin to set `INTEGRATIONS_ALLOW_LAN=1` (below).
@@ -95,7 +95,7 @@ Every delivery has the same envelope:
 - `test: true` is added to a test event.
 
 Headers: `Content-Type: application/json`, `User-Agent: GymOS-Webhook/1`,
-`X-OpenGym-Event` (the type), `X-OpenGym-Delivery` (the id) and `X-OpenGym-Signature`.
+`X-GymOS-Event` (the type), `X-GymOS-Delivery` (the id) and `X-GymOS-Signature`.
 
 **`workout.finished`**
 
@@ -152,7 +152,7 @@ Weigh-ins read in from Apple Health or Health Connect count too.
 
 ### Checking the signature
 
-`X-OpenGym-Signature` is `t=<unix seconds>,v1=<hex>`, where the hex is HMAC-SHA256 of
+`X-GymOS-Signature` is `t=<unix seconds>,v1=<hex>`, where the hex is HMAC-SHA256 of
 `<t>.<raw body>` with your webhook's secret. Check it against the raw body, before parsing, and
 refuse a timestamp more than five minutes off:
 

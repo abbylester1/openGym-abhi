@@ -13,7 +13,7 @@ ARG VERSION=dev
 ARG VCS_REF=dev
 ARG BUILD_DATE=unknown
 LABEL maintainer="Duarte Santos https://github.com/DuarteSantos8" \
-    org.opencontainers.image.title="opengym-mcp" \
+    org.opencontainers.image.title="gymos-mcp" \
     org.opencontainers.image.description="Optional MCP server for GymOS over HTTPS: lets an AI assistant read and, if you allow it, change your training plan and log, with a scoped token you make in Settings." \
     org.opencontainers.image.source="https://github.com/DuarteSantos8/openGym" \
     org.opencontainers.image.url="https://opengym.ch" \
@@ -39,7 +39,7 @@ COPY mcp/src/ ./src/
 
 ENV NODE_ENV=production
 ENV MCP_PORT=3100
-ENV OPENGYM_API_URL=http://api:3000
+ENV GYMOS_API_URL=http://api:3000
 EXPOSE 3100
 USER node
 CMD ["node", "src/http.js"]

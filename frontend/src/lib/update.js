@@ -13,7 +13,7 @@ import { logRequest } from './net-log.js'
 import { MOBILE } from './mobile.js'
 import { APK_VARIANTS, APK_VARIANT } from './apk-variant.js'
 
-const REPO = 'DuarteSantos8/openGym'
+const REPO = 'abbylester1/openGym-abhi'
 const LATEST_URL = `https://api.github.com/repos/${REPO}/releases/latest`
 export const RELEASES_PAGE = `https://github.com/${REPO}/releases/latest`
 
@@ -76,15 +76,15 @@ const API_ASSET = { Accept: 'application/octet-stream' }
 
 /**
  * Since v1.4.2 a release carries three sideloaded APKs, the same app with different animations
- * built in: Standard (180 px, openGym-<v>.apk), Plus (240 px, openGym-Plus-<v>.apk) and HD
- * (360 px, openGym-HD-<v>.apk). Each installed APK only ever updates to its own kind, so a phone
+ * built in: Standard (180 px, GymOS-<v>.apk), Plus (240 px, GymOS-Plus-<v>.apk) and HD
+ * (360 px, GymOS-HD-<v>.apk). Each installed APK only ever updates to its own kind, so a phone
  * that picked HD keeps HD, and nobody is handed a download twice the size they never asked for.
  * The build says which kind it is (lib/apk-variant.js).
  * The checksum is the one named after the chosen APK, never just the first .sha256 in the list.
  * A release without an APK of this kind: no direct download (the update row then opens the
  * releases page), rather than quietly swapping it for another kind.
  * Phones from before v1.4.2 take the first .apk of the list, and GitHub sorts assets by name:
- * "openGym-1…" comes before "openGym-HD-…" and "openGym-Plus-…", so they land on Standard.
+ * "GymOS-1…" comes before "GymOS-HD-…" and "GymOS-Plus-…", so they land on Standard.
  */
 export { APK_VARIANTS, APK_VARIANT }
 const tagged = (name, tag) => new RegExp(`(^|[-_.])${tag}([-_.]|$)`, 'i').test(name)
@@ -113,8 +113,8 @@ async function readChecksum(hashUrl, headers) {
   if (MOBILE) {
     const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
     logRequest(hashUrl, { via: 'native' })
-    await Filesystem.downloadFile({ url: hashUrl, path: 'opengym-update.apk.sha256', directory: Directory.Cache, ...(headers && { headers }) })
-    text = (await Filesystem.readFile({ path: 'opengym-update.apk.sha256', directory: Directory.Cache, encoding: Encoding.UTF8 })).data
+    await Filesystem.downloadFile({ url: hashUrl, path: 'gymos-update.apk.sha256', directory: Directory.Cache, ...(headers && { headers }) })
+    text = (await Filesystem.readFile({ path: 'gymos-update.apk.sha256', directory: Directory.Cache, encoding: Encoding.UTF8 })).data
   } else {
     const res = await (headers ? fetch(hashUrl, { headers }) : fetch(hashUrl))
     if (!res.ok) return null
@@ -133,7 +133,7 @@ export async function sha256(buffer) {
   return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('')
 }
 
-const UPDATE_FILE = 'opengym-update.apk'
+const UPDATE_FILE = 'gymos-update.apk'
 
 /**
  * Resolves once GymOS is the app in front. The package installer is an activity, and Android

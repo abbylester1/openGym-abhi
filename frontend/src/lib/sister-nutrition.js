@@ -192,7 +192,7 @@ export async function link(rawUrl, secret, { fetchFn = doFetch, now = Date.now()
     try {
       res = await call(`${url}/api/v1/integration/pair/redeem`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ code, app: 'opengym', scopes: ['summary:read'] }),
+        body: JSON.stringify({ code, app: 'gymos', scopes: ['summary:read'] }),
       }, fetchFn)
     } catch (e) { throw e.code === 'revoked' ? new LinkError('code') : e }
     if (!isObj(res) || typeof res.token !== 'string' || !res.token) throw new LinkError('notnutrition')

@@ -4,7 +4,7 @@
  * reference to its file and never the file. "Export with photos & videos" writes a store-only zip
  * (lib/zip.js) instead:
  *
- *   opengym-backup.json      the very same JSON
+ *   gymos-backup.json      the very same JSON
  *   media/<sha256>.<ext>     every photo, GIF, video and poster the state refers to
  *   README.txt               what this is and how to bring it back
  *
@@ -31,14 +31,14 @@ import { sanitizeAvatar } from './avatar.js'
 // The server's default cap for a sound of one's own (api/media.js MEDIA_AUDIO_MAX_MB).
 const AUDIO_MB = 2
 
-export const BACKUP_JSON = 'opengym-backup.json'
+export const BACKUP_JSON = 'gymos-backup.json'
 // .wav: a sound of one's own (lib/user-sounds.js), exported since v1.4.5 but read back only now.
 const MEDIA_ENTRY = /^media\/([0-9a-f]{64})\.(jpg|png|webp|gif|mp4|mov|webm|wav)$/
 
 const README = `GymOS backup with photos and videos
 =====================================
 
-opengym-backup.json  your data - the same file "Export backup (JSON)" writes.
+gymos-backup.json  your data - the same file "Export backup (JSON)" writes.
 media/               the photos, GIFs and videos of your own exercises and of your
                      workouts, each named by its SHA-256, plus the small previews
                      shown in lists.

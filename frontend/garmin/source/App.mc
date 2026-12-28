@@ -103,7 +103,7 @@ module G {
     }
 }
 
-class OpenGymApp extends Application.AppBase {
+class GymOSApp extends Application.AppBase {
     private var _timer = null;
 
     function initialize() {

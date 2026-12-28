@@ -1,5 +1,5 @@
 {
-  "name": "opengym-zepp",
+  "name": "gymos-zepp",
   "version": "1.4.5",
   "private": true,
   "description": "GymOS for Zepp OS (Amazfit) watches",

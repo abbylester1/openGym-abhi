@@ -367,7 +367,7 @@ test('a create job produces a bundle the client can merge unchanged', async () =
 
   assert.equal(lastOutcome(uid).outcome, 'ready');
   assert.equal(s.pending.unvalidated, undefined);
-  assert.equal(s.pending.bundle.opengym_plan, 1);
+  assert.equal(s.pending.bundle.gymos_plan, 1);
   assert.ok(s.pending.bundle.routines.length);
   // FR-16, end to end: every id in the bundle resolves against the real catalogue.
   const ids = s.pending.bundle.routines.flatMap(r => r.ex.map(e => e.id));

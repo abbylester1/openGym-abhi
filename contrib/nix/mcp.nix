@@ -8,7 +8,7 @@
 }:
 
 buildNpmPackage rec {
-  pname = "opengym-mcp";
+  pname = "gymos-mcp";
   inherit version;
 
   src = ./../../mcp;
@@ -27,24 +27,24 @@ buildNpmPackage rec {
 
   installPhase = ''
     runHook preInstall
-    mkdir -p $out/lib/opengym-mcp
-    cp -r node_modules $out/lib/opengym-mcp/
-    cp -r src $out/lib/opengym-mcp/
+    mkdir -p $out/lib/gymos-mcp
+    cp -r node_modules $out/lib/gymos-mcp/
+    cp -r src $out/lib/gymos-mcp/
 
     # The MCP server imports shared training/domain helpers from ../../frontend/src/lib
     # (history, exercises, muscles, onerm, progression, workout-model, format, …). They are
-    # resolved relative to $out/lib/opengym-mcp/src, so they must sit at $out/lib/frontend/src/lib.
+    # resolved relative to $out/lib/gymos-mcp/src, so they must sit at $out/lib/frontend/src/lib.
     mkdir -p $out/lib/frontend/src
     cp -r $frontendSrc/src/lib $out/lib/frontend/src/lib
 
     mkdir -p $out/bin
-    makeWrapper ${nodejs_26}/bin/node $out/bin/opengym-mcp \
-      --add-flags "$out/lib/opengym-mcp/src/index.js"
+    makeWrapper ${nodejs_26}/bin/node $out/bin/gymos-mcp \
+      --add-flags "$out/lib/gymos-mcp/src/index.js"
     runHook postInstall
   '';
 
   meta = with lib; {
-    description = "openGym MCP server — read-only stdio bridge for LLM clients";
+    description = "GymOS MCP server — read-only stdio bridge for LLM clients";
     homepage = "https://gitlab.com/DuarteSantos8/opengym";
     license = licenses.agpl3Plus;
     platforms = nodejs.meta.platforms;

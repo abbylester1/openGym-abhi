@@ -29,10 +29,10 @@ function fail(code, message, extra) {
 export function apiBase(raw) {
   let u
   try { u = new URL(String(raw || '').trim()) } catch {
-    throw fail('ENOCONFIG', 'OPENGYM_URL is not a URL: the address you open GymOS at, e.g. https://gym.example.com')
+    throw fail('ENOCONFIG', 'GYMOS_URL is not a URL: the address you open GymOS at, e.g. https://gym.example.com')
   }
   if (u.protocol !== 'https:' && !(u.protocol === 'http:' && LOOPBACK.has(u.hostname))) {
-    throw fail('ENOCONFIG', 'OPENGYM_URL must be https:// (plain http only for localhost): the token it carries is a full sign-in to your profile')
+    throw fail('ENOCONFIG', 'GYMOS_URL must be https:// (plain http only for localhost): the token it carries is a full sign-in to your profile')
   }
   // A subpath install (/gym) keeps its path; the routes hang off it.
   return u.origin + u.pathname.replace(/\/+$/, '')
@@ -52,13 +52,13 @@ export const profilePaths = cfg => isScoped(cfg.token)
 export function apiConfig(env = process.env) {
   const ctx = currentProfile()
   if (ctx?.api) return ctx.api
-  const url = (env.OPENGYM_URL || '').trim()
-  const token = (env.OPENGYM_TOKEN || '').trim()
+  const url = (env.GYMOS_URL || '').trim()
+  const token = (env.GYMOS_TOKEN || '').trim()
   if (!url || !token) {
-    throw fail('ENOCONFIG', 'logging workouts writes through your GymOS server: set OPENGYM_URL and OPENGYM_TOKEN in this MCP server\'s config (mcp/README.md, "Logging workouts")')
+    throw fail('ENOCONFIG', 'logging workouts writes through your GymOS server: set GYMOS_URL and GYMOS_TOKEN in this MCP server\'s config (mcp/README.md, "Logging workouts")')
   }
   if (!TOKEN_CHARS.test(token)) {
-    throw fail('ENOCONFIG', 'OPENGYM_TOKEN has characters a token never has (a line break or space from copying it?): paste it again as one line')
+    throw fail('ENOCONFIG', 'GYMOS_TOKEN has characters a token never has (a line break or space from copying it?): paste it again as one line')
   }
   return { base: apiBase(url), token }
 }
@@ -76,7 +76,7 @@ export async function apiFetch(cfg, path, { method = 'GET', body, timeoutMs = TI
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: AbortSignal.timeout(timeoutMs),
       // Never followed: a redirect to http:// or to another host would replay the profile (or,
-      // pairing, the code) there, whatever OPENGYM_URL promised.
+      // pairing, the code) there, whatever GYMOS_URL promised.
       redirect: 'manual',
     })
   } catch (e) {
@@ -85,7 +85,7 @@ export async function apiFetch(cfg, path, { method = 'GET', body, timeoutMs = TI
     throw fail('EAPI', `could not reach the GymOS server at ${cfg.base} (${why})`)
   }
   if (res.status >= 300 && res.status < 400) {
-    throw fail('EAPI', `the GymOS server at ${cfg.base} redirects (${res.status}); set OPENGYM_URL to the https address GymOS is actually served at`, { status: res.status })
+    throw fail('EAPI', `the GymOS server at ${cfg.base} redirects (${res.status}); set GYMOS_URL to the https address GymOS is actually served at`, { status: res.status })
   }
   let data = null
   try { data = await res.json() } catch { /* an HTML error page from a proxy: the status says enough */ }
@@ -93,7 +93,7 @@ export async function apiFetch(cfg, path, { method = 'GET', body, timeoutMs = TI
   if (res.status === 401) {
     throw fail('EAUTH', isScoped(cfg.token)
       ? 'the GymOS server did not accept this token: it was revoked, it expired, or the profile signed out everywhere. Make a new one in Settings → API tokens.'
-      : 'the GymOS server did not accept OPENGYM_TOKEN: it expired or was signed out everywhere. Pair again (node mcp/scripts/pair.mjs) and update the config.')
+      : 'the GymOS server did not accept GYMOS_TOKEN: it expired or was signed out everywhere. Pair again (node mcp/scripts/pair.mjs) and update the config.')
   }
   if (res.status === 403 && data?.code === 'scope') {
     throw fail('ESCOPE', 'this token may not make that change: give it "Change directly" for that category in Settings → API tokens (a new token), or make the change in the app. Nothing was saved.', { status: 403 })

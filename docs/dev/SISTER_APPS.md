@@ -69,7 +69,7 @@ server side. The other direction works the same way, with the roles swapped and 
    POST /api/v1/integration/pair/redeem
    Content-Type: application/json
 
-   { "code": "GYM12345", "app": "opengym", "scopes": ["summary:read"] }
+   { "code": "GYM12345", "app": "gymos", "scopes": ["summary:read"] }
    ```
 
    ```json
@@ -93,7 +93,7 @@ Authorization: Bearer on_…
 ```
 
 The schema `opennutrition.summary.v1` as openNutrition serves it today
-(`docs/integration-opengym.md` in openNutrition): `days[]` with `date`, `energy`, `protein`,
+(`docs/integration-gymos.md` in openNutrition): `days[]` with `date`, `energy`, `protein`,
 `carbohydrate`, `fat`, `complete`, `targets: { energy, protein }`. GymOS uses energy, protein
 and the targets, and says so in the report when a day was `complete: false`.
 
@@ -136,7 +136,7 @@ Vary: Origin
 
 for `OPTIONS` and the real request on `/api/v1/integration/summary` and
 `/api/v1/integration/pair/redeem`, with the allow-list from openNutrition's environment
-(`INTEGRATION_ORIGINS`, defaulting to its own `OPENGYM_URL`).
+(`INTEGRATION_ORIGINS`, defaulting to its own `GYMOS_URL`).
 
 ### Errors GymOS tells apart
 
@@ -172,7 +172,7 @@ phone without one.
 
 The same as openNutrition, scope `activities:read`:
 
-- `POST /run/api/v1/integration/pair/redeem { code, app: 'opengym', scopes: ['activities:read'] }`
+- `POST /run/api/v1/integration/pair/redeem { code, app: 'gymos', scopes: ['activities:read'] }`
   → `{ token: 'or_…', scopes }`.
 - On a shared server with a shared login, no pairing: GymOS reads with its own session once the
   user allowed it in openRunning's settings (consent stays explicit and revocable).

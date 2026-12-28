@@ -172,8 +172,8 @@ export const logWorkout = {
     const local = localUid()
     if (local && local !== uid) {
       // The ids go to the operator on stderr, not into the model's context (state.js ambiguousUid).
-      console.error(`[opengym-mcp] OPENGYM_TOKEN is for profile ${uid}, this server reads ${local}`)
-      throw fail('EPROFILE', 'OPENGYM_TOKEN belongs to another profile than the one this server reads: pair again from the right profile, or set OPENGYM_UID to match (the ids are on the server\'s stderr)')
+      console.error(`[gymos-mcp] GYMOS_TOKEN is for profile ${uid}, this server reads ${local}`)
+      throw fail('EPROFILE', 'GYMOS_TOKEN belongs to another profile than the one this server reads: pair again from the right profile, or set GYMOS_UID to match (the ids are on the server\'s stderr)')
     }
 
     let got = await apiFetch(cfg, paths.data, opts)
@@ -224,7 +224,7 @@ export const logWorkout = {
         // The operator's trail (stderr, as the profile guard's): which workout went in, for what
         // day and at which revision. Never the token, and nothing the model sees.
         const sets = added.workout.entries.reduce((n, e) => n + e.sets.length, 0)
-        console.error(`[opengym-mcp] log_workout saved ${added.workout.id} for ${added.workout.d} (${added.workout.entries.length} exercises, ${sets} sets), rev ${put.body?.rev ?? '?'}`)
+        console.error(`[gymos-mcp] log_workout saved ${added.workout.id} for ${added.workout.d} (${added.workout.entries.length} exercises, ${sets} sets), rev ${put.body?.rev ?? '?'}`)
         return { logged: true, ...viewOf(added.workout, S, built, su), revision: put.body?.rev ?? null }
       }
       // Another device wrote in between: the server sent its current document back with the 409,

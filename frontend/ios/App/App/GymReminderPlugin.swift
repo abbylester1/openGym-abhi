@@ -220,7 +220,7 @@ final class GymReminderCenter: NSObject, CLLocationManagerDelegate {
 
     private static func serverQuery() -> [String: Any] {
         return [kSecClass as String: kSecClassGenericPassword,
-                kSecAttrService as String: Bundle.main.bundleIdentifier ?? "ch.opengym.app",
+                kSecAttrService as String: Bundle.main.bundleIdentifier ?? "com.abbylester.gymos",
                 kSecAttrAccount as String: "gym-reminder-server"]
     }
 
@@ -442,7 +442,7 @@ final class GymReminderCenter: NSObject, CLLocationManagerDelegate {
 
     // MARK: leaving (forgotten workouts)
 
-    static let leftNotification = Notification.Name("OpenGymGymLeft")
+    static let leftNotification = Notification.Name("GymOSGymLeft")
     static let leftNotificationId = "3001"
     /// When the phone last walked out of a gym with a workout running (ms), 0 if never.
     var leftAt: Double { (store["leftAt"] as? NSNumber)?.doubleValue ?? 0 }

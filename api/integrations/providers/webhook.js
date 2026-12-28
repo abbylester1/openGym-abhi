@@ -97,9 +97,9 @@ export function webhookProvider({ allowLan = false, transport = null, version = 
         headers: {
           'Content-Type': 'application/json',
           'User-Agent': `GymOS-Webhook/${version}`,
-          'X-OpenGym-Event': envelope.type,
-          'X-OpenGym-Delivery': envelope.id,
-          'X-OpenGym-Signature': signature(secret, body),
+          'X-GymOS-Event': envelope.type,
+          'X-GymOS-Delivery': envelope.id,
+          'X-GymOS-Signature': signature(secret, body),
         },
       });
     } catch (e) { err = e; }

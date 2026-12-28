@@ -16,7 +16,7 @@ it useful for the phone apps without a server (#582).
 |---|---|
 | Folder address, user name, "Back up every day", last result | this device only (`localStorage`, `gym_webdav_v1`), never synced, never in a backup |
 | Password | this device's secure storage: the Keychain on iPhone, the Android Keystore; a browser keeps it in its own site storage |
-| Backups | your folder: `opengym-backup-YYYY-MM-DD.json`, one per day, the newest 14, plus `opengym-backups.json` (the list, so no PROPFIND is needed) |
+| Backups | your folder: `gymos-backup-YYYY-MM-DD.json`, one per day, the newest 14, plus `gymos-backups.json` (the list, so no PROPFIND is needed) |
 
 Photos and videos are not in it (like the plain JSON export). Use "Export with photos & videos
 (.zip)" for those, or a server, which keeps them.
@@ -28,9 +28,9 @@ password), not your main one.
 
 The address of the folder itself, for example:
 
-- Nextcloud: `https://cloud.example.com/remote.php/dav/files/USERNAME/openGym/`
-- ownCloud: `https://cloud.example.com/remote.php/webdav/openGym/`
-- Synology: `https://nas.example.com:5006/home/openGym/`
+- Nextcloud: `https://cloud.example.com/remote.php/dav/files/USERNAME/GymOS/`
+- ownCloud: `https://cloud.example.com/remote.php/webdav/GymOS/`
+- Synology: `https://nas.example.com:5006/home/GymOS/`
 
 GymOS makes the last folder (`MKCOL`) when it is missing. Only `GET`, `PUT`, `DELETE` and that
 one `MKCOL` are used.

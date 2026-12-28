@@ -43,7 +43,7 @@ const CLIENT_IDLE_MS = 90 * 86400000;
 const REFRESH_PREFIX = 'ogr_';
 const rnd = n => crypto.randomBytes(n).toString('base64url');
 const b64sha = v => crypto.createHash('sha256').update(v).digest('base64url');
-const rsha = v => crypto.createHash('sha256').update('opengym-refresh:' + v).digest('hex');
+const rsha = v => crypto.createHash('sha256').update('gymos-refresh:' + v).digest('hex');
 
 /** Scope words for the connector, one per category and level: "workouts:view", "plans:apply". */
 export const SCOPES = TOKEN_CATEGORIES.flatMap(c => (c.max === 'apply' ? [`${c.id}:view`, `${c.id}:apply`] : [`${c.id}:view`]));
@@ -77,12 +77,12 @@ export function authServerMetadata(issuer) {
     scopes_supported: [...SCOPES, 'offline_access'],
     client_id_metadata_document_supported: true,
     authorization_response_iss_parameter_supported: true,
-    service_documentation: 'https://github.com/DuarteSantos8/openGym/blob/main/docs/MCP_REMOTE.md'
+    service_documentation: 'https://github.com/abbylester1/openGym-abhi/blob/main/docs/MCP_REMOTE.md'
   };
 }
 /** `issuer` is ORIGIN plus BASE_PATH; the resource is the address the person pastes. */
 export function protectedResourceMetadata(issuer, mcpPath = '/mcp') {
-  return { resource: issuer + mcpPath, authorization_servers: [issuer], scopes_supported: SCOPES, bearer_methods_supported: ['header'], resource_name: 'GymOS', resource_documentation: 'https://github.com/DuarteSantos8/openGym/blob/main/docs/MCP_REMOTE.md' };
+  return { resource: issuer + mcpPath, authorization_servers: [issuer], scopes_supported: SCOPES, bearer_methods_supported: ['header'], resource_name: 'GymOS', resource_documentation: 'https://github.com/abbylester1/openGym-abhi/blob/main/docs/MCP_REMOTE.md' };
 }
 
 /* A redirect URI a client may register: https anywhere, or http on the loopback (Claude Code,

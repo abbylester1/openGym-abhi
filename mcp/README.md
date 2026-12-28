@@ -37,7 +37,7 @@ to answer for — its user id is in `./data/db.json` under `users[].id`:
 node src/index.js
 
 # multi-user instance, or just to be explicit:
-OPENGYM_UID=<your-uid> OPENGYM_DATA=/path/to/openGym/data node src/index.js
+GYMOS_UID=<your-uid> GYMOS_DATA=/path/to/GymOS/data node src/index.js
 ```
 
 ### 3. Register with your LLM client
@@ -48,12 +48,12 @@ Add the server to your LLM client's MCP config. For Claude Desktop, edit
 ```jsonc
 {
   "mcpServers": {
-    "opengym": {
+    "gymos": {
       "command": "node",
-      "args": ["/absolute/path/to/openGym/mcp/src/index.js"],
+      "args": ["/absolute/path/to/GymOS/mcp/src/index.js"],
       "env": {
-        "OPENGYM_DATA": "/absolute/path/to/openGym/data",
-        "OPENGYM_UID": "<your-uid>"   // optional — auto-detected if you have one profile
+        "GYMOS_DATA": "/absolute/path/to/GymOS/data",
+        "GYMOS_UID": "<your-uid>"   // optional — auto-detected if you have one profile
       }
     }
   }
@@ -143,9 +143,9 @@ address and a sign-in:
 
    ```jsonc
    "env": {
-     "OPENGYM_DATA": "/absolute/path/to/openGym/data",
-     "OPENGYM_URL": "https://gym.example.com",
-     "OPENGYM_TOKEN": "<the token pair.mjs printed>"
+     "GYMOS_DATA": "/absolute/path/to/GymOS/data",
+     "GYMOS_URL": "https://gym.example.com",
+     "GYMOS_TOKEN": "<the token pair.mjs printed>"
    }
    ```
 
@@ -153,15 +153,15 @@ Things to know about that token:
 
 - It is a **full sign-in to your profile**, the same kind the paired phone app holds, not a
   workout-only key. Your client's config file holds it in plain text; treat it like a password.
-- `OPENGYM_URL` has to be `https://` (plain `http://` only to `localhost`), so it never crosses a
+- `GYMOS_URL` has to be `https://` (plain `http://` only to `localhost`), so it never crosses a
   network in the clear.
 - It lasts `SESSION_DAYS` (90 days by default). **Sign out everywhere** in Settings ends it at
   once. Either way `log_workout` then says the token was not accepted: pair again.
 - Pairing again gets you a new token but does **not** end the old one. To retire a token you
   think has leaked, use Sign out everywhere (which also disconnects paired phones).
 - If the MCP server also reads a `./data` directory, the token has to belong to the same profile
-  (`OPENGYM_UID`); a token for another one is refused. The server can be remote: without
-  `OPENGYM_DATA` the read tools have nothing to read, but `log_workout` still works.
+  (`GYMOS_UID`); a token for another one is refused. The server can be remote: without
+  `GYMOS_DATA` the read tools have nothing to read, but `log_workout` still works.
 
 ### What it does not do (yet)
 
@@ -173,10 +173,10 @@ Things to know about that token:
 
 ## Without the data folder: through your server (#880)
 
-With `OPENGYM_URL` and `OPENGYM_TOKEN` set and no `OPENGYM_DATA`, every tool reads through the api
+With `GYMOS_URL` and `GYMOS_TOKEN` set and no `GYMOS_DATA`, every tool reads through the api
 the way a device does (the document once, then only the revision before each tool call), so the
 MCP server needs no access to `./data`, which holds every profile on the instance, and can run on
-another machine. `OPENGYM_SOURCE=api` or `=data` forces one or the other.
+another machine. `GYMOS_SOURCE=api` or `=data` forces one or the other.
 
 The best token for that is a **scoped token** (`ogt_…`, Settings → Integrations → API tokens,
 [docs/API_TOKENS.md](../docs/API_TOKENS.md)): it sees only the categories you tick, only the tools

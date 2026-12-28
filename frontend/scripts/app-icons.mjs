@@ -120,7 +120,11 @@ export function scene(svg) {
     if (!self) throw new Error(`app icon art: <${name}> must close itself`)
     if (name === 'rect') {
       const x = num(a, 'x'), y = num(a, 'y'), w = num(a, 'width'), h = num(a, 'height')
-      shapes.push({ box: [x, y, x + w, y + h], hit: (px, py) => px >= x && px < x + w && py >= y && py < y + h, color: paint(a.fill) })
+      const rx = num(a, 'rx')
+      // inside the box, and within rx of the rectangle shrunk by rx (the rounded corners)
+      const hit = (px, py) => px >= x && px < x + w && py >= y && py < y + h &&
+        (px - Math.min(Math.max(px, x + rx), x + w - rx)) ** 2 + (py - Math.min(Math.max(py, y + rx), y + h - rx)) ** 2 <= rx * rx
+      shapes.push({ box: [x, y, x + w, y + h], hit, color: paint(a.fill) })
     } else if (name === 'circle') {
       const cx = num(a, 'cx'), cy = num(a, 'cy'), r = num(a, 'r')
       shapes.push({ box: [cx - r, cy - r, cx + r, cy + r], hit: (px, py) => (px - cx) ** 2 + (py - cy) ** 2 <= r * r, color: paint(a.fill) })

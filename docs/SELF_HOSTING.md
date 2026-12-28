@@ -178,7 +178,7 @@ pairing fails while the GymOS containers log nothing. In Traefik's access log th
 looks like this:
 
 ```
-"OPTIONS /api/pair/redeem HTTP/2.0" 200 0 "https://localhost/" "Mozilla/5.0 (Linux; Android 10; K; wv) ..." 16011 "websecure-opengym_rtr@file" "-" 0ms
+"OPTIONS /api/pair/redeem HTTP/2.0" 200 0 "https://localhost/" "Mozilla/5.0 (Linux; Android 10; K; wv) ..." 16011 "websecure-gymos_rtr@file" "-" 0ms
 ```
 
 The signature is status `200` with backend `"-"` and `0ms`: the router matched, but no service
@@ -483,8 +483,8 @@ homelab? GymOS can sign people in through it, next to passkeys (not instead of t
 until you set an issuer and a client:
 
 ```bash
-OIDC_ISSUER=https://auth.example.com/application/o/opengym   # whatever the provider calls its issuer
-OIDC_CLIENT_ID=opengym
+OIDC_ISSUER=https://auth.example.com/application/o/gymos   # whatever the provider calls its issuer
+OIDC_CLIENT_ID=gymos
 OIDC_CLIENT_SECRET=...            # leave out for a public client (PKCE only)
 OIDC_LABEL=Authentik              # the name on the button: "Sign in with Authentik"
 ```
@@ -502,7 +502,7 @@ What it does:
   passkey sign-up: the very first profile on an empty instance becomes its admin and owner.
 - The phone app finds the button on its "Connect to my server" sheet as soon as the address is
   typed. It opens the provider in the system browser (Safari's sign-in sheet on iPhone, a Custom Tab
-  on Android) and comes back on `opengym://oidc`. Nothing to register for that: the app's way back
+  on Android) and comes back on `gymos://oidc`. Nothing to register for that: the app's way back
   is a one-time code the server hands out itself, and it only works with a secret that never
   leaves the phone.
 - A passkey profile can link the provider in Settings → Account → **Sign in with {label}**
@@ -519,7 +519,7 @@ in only a group (the "being in the GymOS group is the invite" setup):
 ```bash
 OIDC_SCOPES=openid profile email groups     # add whatever scope makes your provider send groups
 OIDC_GROUPS_CLAIM=groups                    # the claim name; a dotted path works (realm_access.roles)
-OIDC_ALLOWED_GROUPS=opengym                 # comma separated; one of them is enough
+OIDC_ALLOWED_GROUPS=gymos                 # comma separated; one of them is enough
 ```
 
 Groups are read from the ID token, or from userinfo when the ID token has none. Someone taken out of
@@ -532,7 +532,7 @@ separated. `access` lets a group in, `admin` makes its members admins, `trainer`
 and with `TRAINERS=on` a studio role names its gym id:
 
 ```bash
-OIDC_ROLE_MAP="access=opengym, admin=opengym-admins, trainer=pt-freelance, lead@g_x1=fitbox-leads, trainer@g_x1=fitbox-staff, member@g_x1=fitbox"
+OIDC_ROLE_MAP="access=gymos, admin=gymos-admins, trainer=pt-freelance, lead@g_x1=fitbox-leads, trainer@g_x1=fitbox-staff, member@g_x1=fitbox"
 ```
 
 A role the map gave is taken away again when the group goes; a role an admin gave by hand never is,
@@ -575,17 +575,17 @@ confidential, redirect URI as above, signing key set (any certificate; without o
 with HS256, which GymOS refuses). The default `profile` scope mapping sends `groups`.
 
 ```bash
-OIDC_ISSUER=https://authentik.example.com/application/o/opengym/
+OIDC_ISSUER=https://authentik.example.com/application/o/gymos/
 OIDC_CLIENT_ID=<client id>
 OIDC_CLIENT_SECRET=<client secret>
 OIDC_LABEL=Authentik
-OIDC_ALLOWED_GROUPS=opengym
+OIDC_ALLOWED_GROUPS=gymos
 ```
 
 **Authelia.** In `configuration.yml`, under `identity_providers.oidc.clients`:
 
 ```yaml
-- client_id: opengym
+- client_id: gymos
   client_name: GymOS
   client_secret: '$pbkdf2-sha512$...'   # authelia crypto hash generate
   authorization_policy: one_factor
@@ -598,11 +598,11 @@ OIDC_ALLOWED_GROUPS=opengym
 
 ```bash
 OIDC_ISSUER=https://auth.example.com
-OIDC_CLIENT_ID=opengym
+OIDC_CLIENT_ID=gymos
 OIDC_CLIENT_SECRET=<the secret before hashing>
 OIDC_SCOPES=openid profile email groups
 OIDC_LABEL=Authelia
-OIDC_ALLOWED_GROUPS=opengym
+OIDC_ALLOWED_GROUPS=gymos
 ```
 
 Authelia sends groups from userinfo, which GymOS reads by itself.
@@ -614,10 +614,10 @@ group path off), or use realm roles:
 
 ```bash
 OIDC_ISSUER=https://keycloak.example.com/realms/home
-OIDC_CLIENT_ID=opengym
+OIDC_CLIENT_ID=gymos
 OIDC_CLIENT_SECRET=<credentials tab>
 OIDC_LABEL=Keycloak
-OIDC_ALLOWED_GROUPS=opengym          # with the group mapper
+OIDC_ALLOWED_GROUPS=gymos          # with the group mapper
 # or: OIDC_GROUPS_CLAIM=realm_access.roles and a realm role
 OIDC_LOGOUT=1                        # Keycloak has an end_session_endpoint
 ```
@@ -628,11 +628,11 @@ from the discovery address voidAuth shows for the app (the part before `/.well-k
 
 ```bash
 OIDC_ISSUER=https://voidauth.example.com/oidc
-OIDC_CLIENT_ID=opengym
+OIDC_CLIENT_ID=gymos
 OIDC_CLIENT_SECRET=<client secret>
 OIDC_SCOPES=openid profile email groups
 OIDC_LABEL=voidAuth
-OIDC_ALLOWED_GROUPS=opengym
+OIDC_ALLOWED_GROUPS=gymos
 ```
 
 **Pocket ID.** OIDC Clients → Add, callback URL as above. Pocket ID clients can be public (PKCE
@@ -644,7 +644,7 @@ OIDC_ISSUER=https://id.example.com
 OIDC_CLIENT_ID=<client id>
 OIDC_SCOPES=openid profile email groups
 OIDC_LABEL=Pocket ID
-OIDC_ALLOWED_GROUPS=opengym
+OIDC_ALLOWED_GROUPS=gymos
 ```
 
 **If it does not work.** Admin → Identity provider says whether the discovery document and the
@@ -726,20 +726,20 @@ in a folder of their own, so `./data` and `env_file: .env` resolve somewhere you
 them. Spell them out (here for QNAP; use your share's path):
 
 ```yaml
-name: opengym
+name: gymos
 services:
   api:
-    image: ghcr.io/duartesantos8/opengym-api:latest
+    image: ghcr.io/abbylester1/gymos-api:latest
     restart: unless-stopped
-    env_file: /share/Container/opengym/.env
+    env_file: /share/Container/gymos/.env
     environment:
       - PORT=3000
       - DATA_DIR=/data
       - TRUST_PROXY=1
     volumes:
-      - /share/Container/opengym/data:/data
+      - /share/Container/gymos/data:/data
   web:
-    image: ghcr.io/duartesantos8/opengym-web:latest
+    image: ghcr.io/abbylester1/gymos-web:latest
     restart: unless-stopped
     depends_on: [api]
     ports:
@@ -749,8 +749,8 @@ services:
       - PORT=3000
 ```
 
-Typical roots: Synology `/volume1/docker/opengym`, QNAP `/share/Container/opengym`, Unraid
-`/mnt/user/appdata/opengym`, TrueNAS SCALE a dataset such as `/mnt/tank/apps/opengym`. Create the
+Typical roots: Synology `/volume1/docker/gymos`, QNAP `/share/Container/gymos`, Unraid
+`/mnt/user/appdata/gymos`, TrueNAS SCALE a dataset such as `/mnt/tank/apps/gymos`. Create the
 `data` folder and the `.env` file there first. On TrueNAS SCALE 24.10 and later this file goes in
 **Apps → Discover Apps → ⋮ → Install via YAML**; on Synology in **Container Manager →
 Project → Create**; on Unraid in the Compose Manager plugin. Unraid's single-container templates
@@ -802,7 +802,7 @@ and it asks its own address for the API, so everything stays inside the prefix o
 ```caddy
 example.com {
     handle_path /gym/* {
-        reverse_proxy opengym-web:80
+        reverse_proxy gymos-web:80
     }
 }
 ```
@@ -956,7 +956,7 @@ are not encrypted at rest — whoever can read that folder can see them.
 Everything is in `./data`:
 
 ```bash
-tar czf opengym-backup-$(date +%F).tar.gz data/
+tar czf gymos-backup-$(date +%F).tar.gz data/
 ```
 
 That archive contains all profiles, passkeys and workout history — and, if the activity log is
@@ -968,7 +968,7 @@ The photos and videos of custom exercises are in `data/uploads/`, and they are m
 the archive large. To leave them out:
 
 ```bash
-tar czf opengym-backup-$(date +%F).tar.gz --exclude=data/uploads data/
+tar czf gymos-backup-$(date +%F).tar.gz --exclude=data/uploads data/
 ```
 
 Restored without them, every profile is intact, and an exercise whose file is gone shows a

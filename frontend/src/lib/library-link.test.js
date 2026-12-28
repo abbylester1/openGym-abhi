@@ -5,7 +5,7 @@ import { libraryLinkFromUrl, libraryBase, fetchLibraryRoutine, authorFromEntries
 
 const BENCH = '0025', CURL = '0463'
 const plan = (over = {}) => ({
-  opengym_plan: 1, exported: '2026-11-08', name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'], 4: ['r1'] },
+  gymos_plan: 1, exported: '2026-11-08', name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'], 4: ['r1'] },
   routines: [
     { id: 'r0', name: 'Day A', emoji: 'barbell', ex: [{ id: BENCH, sets: 3, reps: 8, restSec: 90 }] },
     { id: 'r1', name: 'Day B', emoji: 'dumbbell', ex: [{ id: CURL, sets: 3, reps: 12 }] },
@@ -45,7 +45,7 @@ describe('library links', () => {
 
   it('leaves everything else alone', () => {
     for (const url of ['https://opengym.ch/r#1.j.e30', 'https://opengym.ch/', 'https://opengym.ch/routinesx/a/', 'https://evil.example/routines/a/',
-      'https://opengym.ch.evil.example/routines/a/', 'opengym://routines/a', 'ftp://opengym.ch/routines/a/', 'not a url', '', null, 'https://opengym.ch/routines/' + 'a'.repeat(2000)]) {
+      'https://opengym.ch.evil.example/routines/a/', 'gymos://routines/a', 'ftp://opengym.ch/routines/a/', 'not a url', '', null, 'https://opengym.ch/routines/' + 'a'.repeat(2000)]) {
       expect(libraryLinkFromUrl(url), String(url).slice(0, 60)).toBe(null)
     }
   })
@@ -54,7 +54,7 @@ describe('library links', () => {
     const at = 'https://lib.example.org/gym/routines/index.json'
     expect(libraryBase(at)).toBe('https://lib.example.org/gym/routines/')
     expect(libraryLinkFromUrl('https://lib.example.org/gym/routines/hotel-hiit/', at)).toMatchObject({
-      kind: 'routine', slug: 'hotel-hiit', planUrl: 'https://lib.example.org/gym/routines/plans/hotel-hiit.opengym-plan.json',
+      kind: 'routine', slug: 'hotel-hiit', planUrl: 'https://lib.example.org/gym/routines/plans/hotel-hiit.gymos-plan.json',
     })
     expect(libraryLinkFromUrl('https://lib.example.org/gym/routines/hotel-hiit/')).toBe(null)
     expect(libraryLinkFromUrl('https://opengym.ch/routines/x/', at)?.slug).toBe('x')
