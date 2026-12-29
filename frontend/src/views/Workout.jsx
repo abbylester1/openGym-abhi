@@ -2708,10 +2708,10 @@ function ActiveWorkout() {
   }, [])
 
   return <WorkoutScrollAnchor enabled={collapseOn} collapsed={[...collapsed].join(',')}>
-    {/* In list mode the whole session scrolls under the header, so the header (name, clock,
-        set counter, discard/finish, progress) stays pinned — the one thing you want in view
-        while you are somewhere in the middle of a long stack. Cards mode never scrolls far. */}
-    <div className={'whdr' + (listMode ? ' stick' : '')} ref={hdrRef}>
+    {/* The session scrolls under the header (name, clock, set counter, Finish, progress), which
+        stays pinned in every view. In cards view too: an iPhone leaves the page scrolled a little
+        after its keyboard closes, which put Finish under the status bar, where taps go to iOS. */}
+    <div className="whdr stick" ref={hdrRef}>
     {/* In season, a corner web under the header's own buttons (components/Seasonal.jsx). */}
     <SeasonDeco spot="workout-hdr" workout />
     {/* ⌄ leaves the screen and keeps the session running (the tab bar's Resume brings it back);

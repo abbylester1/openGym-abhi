@@ -54,13 +54,13 @@
   /* accent (default = Electric Cobalt) */
   --acc:           #1D63ED;
   --acc-2:         #1554D4;   /* pressed / darker cobalt */
-  --acc-ink:       #1D63ED;
+  --acc-ink:       #1554D4;   /* cobalt as text: also reads on its own tint */
   --on-acc:        #FFFFFF;   /* white text on cobalt buttons */
   --knob-ring:     rgba(22,36,54,.12);
 
   /* status */
-  --green-ink:     #0E9A58;
-  --win-ink:       #0E9A58;
+  --green-ink:     #0A7040;   /* emerald as text: 4.8:1 even on its own tint */
+  --win-ink:       #0A7040;
 
   /* radius — friendlier cards */
   --r-card:        14px;
@@ -81,6 +81,9 @@
   --label:         #F6F8FA;
   --label-2:       #A8B4C8;
   --label-3:       #6B7A90;
+  --label-dim:     #A8B4C8;
+  --green-ink:     #3DD68C;
+  --win-ink:       #3DD68C;
   --sep:           rgba(255,255,255,.10);
   --acc:           #4C8DFF;   /* lighter cobalt for dark */
   --acc-ink:       #7AA8FF;
@@ -92,11 +95,11 @@
 /* ---- accent variants (Settings → Accent) mapped to the new system ------- */
 :root[data-accent="brand"],
 :root[data-accent="sky"] {
-  --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1D63ED;
+  --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1554D4;
 }
 :root[data-theme="light"][data-accent="brand"],
 :root[data-theme="light"][data-accent="sky"] {
-  --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1D63ED;
+  --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1554D4;
 }
 /* on dark, cobalt itself is too dim to read: the lighter step the dark block above asks for */
 :root[data-theme="dark"][data-accent="brand"],
@@ -162,9 +165,7 @@ h1, h2, h3, .title, .nav-title, .page-title {
 }
 
 /* success / PR / streak chips */
-.success, .check, .done, .pr, .streak {
-  color: var(--green);
-}
+/* the app's own rules colour these, with --green-ink and --gold-ink, which read as text */
 .energy, .milestone, .hiit, .coral {
   color: var(--red);
 }

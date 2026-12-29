@@ -36,6 +36,8 @@ class MainViewController: CAPBridgeViewController {
         return event ? set + "window.dispatchEvent(new Event('gymos:text-scale'));" : set
     }
 
+    private var pageLoaded: NSKeyValueObservation?
+
     @objc private func textSizeChanged() {
         webView?.evaluateJavaScript(MainViewController.textScaleScript(event: true), completionHandler: nil)
     }
@@ -61,6 +63,11 @@ class MainViewController: CAPBridgeViewController {
         WidgetPreview.runIfAsked()
         NotificationCenter.default.addObserver(self, selector: #selector(textSizeChanged),
                                                name: UIContentSizeCategory.didChangeNotification, object: nil)
+        // On a cold start the web view is set up before iOS has told the app its text size, so the
+        // document-start script above still says the default. Said again once the page has loaded.
+        pageLoaded = webView?.observe(\.isLoading) { [weak self] web, _ in
+            if !web.isLoading { self?.textSizeChanged() }
+        }
         // After loadView has finished: the view is the web view only once it has.
         if ProcessInfo.processInfo.arguments.contains(MainViewController.pendingProbeArgument) {
             DispatchQueue.main.async { [weak self] in self?.showPendingProbe() }

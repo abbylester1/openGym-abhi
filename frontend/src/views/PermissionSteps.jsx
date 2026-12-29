@@ -52,7 +52,7 @@ export default function PermissionSteps() {
     <h1 className="t-large" style={{ fontWeight: 700, margin: '6px 0 10px' }}>{c.title}</h1>
     <div className="muted" style={{ lineHeight: 1.5, marginBottom: 18 }}>{c.body}</div>
     <div style={{ display: 'grid', gap: 8, marginBottom: 28, textAlign: 'start' }}>
-      {c.lines.map(l => <div key={l} className="row" style={{ gap: 10 }}><span style={{ color: 'var(--green)' }}><Icon name="check" /></span><span className="small">{l}</span></div>)}
+      {c.lines.map(l => <div key={l} className="row" style={{ gap: 10 }}><span style={{ color: 'var(--green-ink)' }}><Icon name="check" /></span><span className="small">{l}</span></div>)}
     </div>
     <Button variant="primary" disabled={busy} onClick={next}>{t('Continue')}</Button>
     <div className="dim small" style={{ marginTop: 18, lineHeight: 1.5 }}>{c.foot || t('You can change it anytime in your phone’s settings.')}</div>
