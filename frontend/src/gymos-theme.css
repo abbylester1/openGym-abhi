@@ -45,6 +45,7 @@
   --blue:          #1D63ED;   /* Electric Cobalt — primary accent */
   --green:         #12B76A;   /* Fresh Emerald — success / check-in */
   --coral:         #FF5E3A;   /* Vibrant Coral: effort only (a live workout, a set under way, hard sets) */
+  --coral-ink:     #C73E1D;   /* coral as text */
   --red:           #D92D20;   /* delete, stop and errors; warnings keep index.css's --orange */
   --red-ink:       #B42318;   /* red as text: also reads on its own tint */
   --purple:        #6B5CFF;
@@ -90,10 +91,11 @@
   --label-4:       #45546B;
   --blue:          #4C8DFF;   /* the light theme's blue and purple are under 3:1 on these surfaces */
   --purple:        #9B8CFF;
-  --acc:           #4C8DFF;   /* lighter cobalt for dark */
+  --acc:           #2F6FED;   /* cobalt for dark: white reads on it (4.5:1) and it still shows on cards (3:1) */
   --acc-ink:       #7AA8FF;
   --on-acc:        #FFFFFF;
   --green:         #12B76A;
+  --coral-ink:     #FF5E3A;
   --red:           #F04438;
   --red-ink:       #FF8A80;
 }
@@ -110,7 +112,7 @@
 /* on dark, cobalt itself is too dim to read: the lighter step the dark block above asks for */
 :root[data-theme="dark"][data-accent="brand"],
 :root[data-theme="dark"][data-accent="sky"] {
-  --acc:#4C8DFF; --acc-2:#1D63ED; --on-acc:#FFFFFF; --acc-ink:#7AA8FF;
+  --acc:#2F6FED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#7AA8FF;
 }
 
 :root[data-accent="lime"] {

@@ -737,7 +737,7 @@ h4.sec{
    The disc is orange in either theme, so its glyph is black, not `--on-acc`. */
 #tabbar button.start .cir{color:var(--on-acc)}
 #tabbar button.start.rec .cir{background:var(--coral);color:#000;box-shadow:0 6px 18px -4px var(--coral);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--coral) 55%,transparent)}
-#tabbar button.start.rec span{color:var(--orange-ink)}   /* the running clock is read: #ff9500 was 2.1:1 on the light bar */
+#tabbar button.start.rec span{color:var(--coral-ink)}   /* the running clock is read, so it takes the text step of coral */
 #tabbar button.start.rec .cir::after{
   content:'';position:absolute;inset:0;border-radius:50%;
   border:2px solid var(--coral);animation:ping 1.9s var(--ease) infinite;

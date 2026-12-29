@@ -31,4 +31,17 @@ describe('GymOS theme text', () => {
       expect(red).not.toBe(token(light, '--coral'))
     }
   })
+  it('white reads on the accent in both themes, and the accent still shows on cards', () => {
+    for (const b of [light, dark]) {
+      expect(contrast(token(b, '--on-acc'), token(b, '--acc'))).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(token(b, '--acc'), token(b, '--surface'))).toBeGreaterThanOrEqual(3)
+    }
+    // the brand and sky presets restate the accent for dark
+    const preset = css.match(/data-theme="dark"\]\[data-accent="sky"\] \{\s*--acc:(#\w{6})/)[1]
+    expect(preset).toBe(token(dark, '--acc'))
+  })
+  it('the running clock under the coral button reads on the tab bar', () => {
+    expect(contrast(token(light, '--coral-ink'), '#f9f9fb')).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(token(dark, '--coral-ink'), token(dark, '--bg-el'))).toBeGreaterThanOrEqual(4.5)
+  })
 })
