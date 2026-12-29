@@ -7,7 +7,7 @@
 // hand-made SVG the script renders instead of the glyph; `bg`/`fg` are then just its main colours.
 export const APP_ICON_VARIANTS = [
   { id: 'default', name: 'Original', bg: '#1d63ed', fg: '#ffffff', art: 'resources/icon.svg', ios: null, android: 'IconDefault' },
-  { id: 'light', name: 'Light', bg: '#ffffff', fg: '#65a30d', ios: 'AppIcon-Light', android: 'IconLight' },
+  { id: 'light', name: 'Light', bg: '#ffffff', fg: '#1d63ed', ios: 'AppIcon-Light', android: 'IconLight' },
   { id: 'mono', name: 'Mono', bg: '#0c0e12', fg: '#f2f2f7', ios: 'AppIcon-Mono', android: 'IconMono' },
   { id: 'neon', name: 'Green', bg: '#a3e635', fg: '#0c0e12', ios: 'AppIcon-Neon', android: 'IconNeon' },
   { id: 'sky', name: 'Blue', bg: '#0a84ff', fg: '#ffffff', ios: 'AppIcon-Sky', android: 'IconSky' },

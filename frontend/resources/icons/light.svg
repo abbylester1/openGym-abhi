@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
   <!-- GymOS app icon "light", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
   <rect width="512" height="512" fill="#ffffff"/>
-  <g fill="#65a30d">
+  <g fill="#1d63ed">
     <rect x="117" y="277" width="75" height="128"/>
     <rect x="219" y="203" width="74" height="202"/>
     <rect x="320" y="107" width="75" height="298"/>

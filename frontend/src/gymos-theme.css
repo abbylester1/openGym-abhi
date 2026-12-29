@@ -98,6 +98,11 @@
 :root[data-theme="light"][data-accent="sky"] {
   --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1D63ED;
 }
+/* index.css gives the brand accent its own lime as the success green: back to emerald here */
+:root[data-theme="light"][data-accent="brand"] { --green:#12B76A; --green-ink:#0E9A58; --win-ink:#0E9A58; }
+@media (prefers-contrast: more) {
+  :root[data-theme="light"][data-accent="brand"] { --green-ink:#0B6B3E; --win-ink:#0B6B3E; }
+}
 
 :root[data-accent="lime"] {
   --acc:#12B76A; --acc-2:#0E9A58; --on-acc:#FFFFFF; --acc-ink:#0E9A58;

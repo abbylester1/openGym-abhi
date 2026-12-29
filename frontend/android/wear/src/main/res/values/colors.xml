@@ -4,5 +4,5 @@
     <color name="accent">#FFA3E635</color>
     <!-- The logo's own colours (assets/logo): brand green on the brand's dark, for the launcher icon. -->
     <color name="brand">#FFA3E635</color>
-    <color name="launcher_bg">#FF0C0E12</color>
+    <color name="launcher_bg">#FF1D63ED</color>
 </resources>

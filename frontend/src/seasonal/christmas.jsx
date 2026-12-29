@@ -568,7 +568,7 @@ function IconSuggest() {
       <img src="app-icons/christmas.png" alt="" width="48" height="48" className="xm-ask-img" draggable="false" />
       <div style={{ minWidth: 0 }}>
         <div className="ttl">{t('Fancy a festive icon?')}</div>
-        <div className="muted small">{t('The barbell has put on its Santa hat. Just for this phone, and you can switch back in Settings any time.')}</div>
+        <div className="muted small">{t('GymOS has put on its Santa hat. Just for this phone, and you can switch back in Settings any time.')}</div>
       </div>
     </div>
     <div className="row" style={{ gap: 8, marginTop: 12 }}>
@@ -1058,7 +1058,7 @@ function SpecialDoor({ S, year, close, did }) {
       {st && isOn(S, 'motivation') && <Button variant="ghost" icon="sparkles" onClick={() => { close(); openWrapped(year) }}>{t('Show me my year')}</Button>}
     </div>
     {canIcon && <>
-      <p className="xm-reveal-text muted small">{t('One more surprise: the barbell has a festive outfit for your home screen.')}</p>
+      <p className="xm-reveal-text muted small">{t('One more surprise: GymOS has a festive outfit for your home screen.')}</p>
       <Button variant="ghost" icon="gift" onClick={async () => { markAsked(); if (await wearFestiveIcon()) setCanIcon(false) }}>{t('Try the Christmas icon')}</Button>
     </>}
   </>
