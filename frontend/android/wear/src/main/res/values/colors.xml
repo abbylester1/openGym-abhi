@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The app's default accent for a new profile, the brand's green (frontend/src/index.css, data-accent brand). -->
-    <color name="accent">#FFA3E635</color>
-    <!-- The logo's own colours (assets/logo): brand green on the brand's dark, for the launcher icon. -->
-    <color name="brand">#FFA3E635</color>
+    <!-- The app's default accent for a new profile, the brand's cobalt as it reads on black. -->
+    <color name="accent">#FF4C8DFF</color>
+    <!-- The logo's tile, behind the launcher icon. -->
     <color name="launcher_bg">#FF1D63ED</color>
 </resources>

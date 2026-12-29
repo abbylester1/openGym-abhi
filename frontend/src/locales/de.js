@@ -5737,7 +5737,7 @@ export default {
   "White": "Weiß",
   "Your own code for this set": "Dein eigener Code für diesen Satz",
   "GymOS dark": "GymOS-Dunkel",
-  "GymOS green": "GymOS-Grün",
+  "GymOS blue": "GymOS-Blau",
   // --- sub-connect-146: Use your subscription (Claude, ChatGPT, Gemini connectors) ---
   "A model on your network": "Ein Modell in deinem Netzwerk",
   "A paid ChatGPT plan, on the web. Business and Enterprise workspaces decide whether members may add their own.": "Ein bezahlter ChatGPT-Plan, im Web. Bei Business- und Enterprise-Workspaces entscheidet der Workspace, ob Mitglieder eigene hinzufügen dürfen.",

@@ -130,7 +130,7 @@ struct WidgetView: View {
             } else {
                 ZStack {
                     AccessoryWidgetBackground()
-                    GymOSLogo().fill(GymOSLogo.green).padding(10)
+                    GymOSLogo().fill(GymOSLogo.blue).padding(10)
                 }
             }
         case .accessoryInline:
@@ -187,7 +187,7 @@ struct WidgetView: View {
                     }
                 } else {
                     HStack(spacing: 6) {
-                        GymOSLogo().fill(GymOSLogo.green).frame(width: 26, height: 13)
+                        GymOSLogo().fill(GymOSLogo.blue).frame(width: 18, height: 19)
                         BrandWord().font(.headline)
                     }
                 }
@@ -242,18 +242,18 @@ struct LauncherView: View {
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
-                GymOSLogo().fill(GymOSLogo.green).padding(9)
+                GymOSLogo().fill(GymOSLogo.blue).padding(9)
             }
         case .accessoryCorner:
             GymOSLogo()
-                .fill(GymOSLogo.green)
+                .fill(GymOSLogo.blue)
                 .padding(4)
                 .widgetLabel { Text(verbatim: "GymOS") }
         case .accessoryInline:
             Text(verbatim: "GymOS")
         default:
             HStack(spacing: 8) {
-                GymOSLogo().fill(GymOSLogo.green).frame(width: 30, height: 15)
+                GymOSLogo().fill(GymOSLogo.blue).frame(width: 20, height: 22)
                 VStack(alignment: .leading, spacing: 0) {
                     BrandWord().font(.headline)
                     if entry.state.mode == "today" {
@@ -281,9 +281,9 @@ struct GymOSLauncher: Widget {
 }
 
 
-/// "open" plus "Gym" in brand green, the wordmark of the logo (assets/logo).
+/// "Gym" plus "OS" in the brand's cobalt, the wordmark of the logo (assets/logo).
 struct BrandWord: View {
     var body: some View {
-        Text(verbatim: "open") + Text(verbatim: "Gym").foregroundColor(GymOSLogo.green)
+        Text(verbatim: "Gym") + Text(verbatim: "OS").foregroundColor(GymOSLogo.blue)
     }
 }

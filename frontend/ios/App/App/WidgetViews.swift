@@ -110,7 +110,7 @@ struct WidgetModel {
     }
     var weekPlanned: Int { snap?.week?.planned ?? 0 }
     var streak: Int { snap?.streak ?? 0 }
-    var accent: Color { Color(hex: snap?.accent) ?? .GymOSGreen }
+    var accent: Color { Color(hex: snap?.accent) ?? .GymOSBlue }
     var ink: Color { Color(hex: snap?.ink) ?? .GymOSInk }
     /// The set to log from the widget while a workout runs today (v1.4.5, WidgetLogger), or nil.
     var logger: WidgetLogger.Shown? { active != nil ? WidgetLogger.shown() : nil }
@@ -130,11 +130,11 @@ extension Color {
     }
 }
 
-/// The brand's colours: the green (#a3e635), what every surface falls back on until the app has
-/// said which accent it wears (1.4.5), and the near-black (#0c0e12) that reads on it.
+/// The brand's cobalt as it reads on dark (#4c8dff), what every surface falls back on until the app
+/// has said which accent it wears, and the white that reads on it.
 extension Color {
-    static let GymOSGreen = Color(red: 0xa3 / 255, green: 0xe6 / 255, blue: 0x35 / 255)
-    static let GymOSInk = Color(red: 0x0c / 255, green: 0x0e / 255, blue: 0x12 / 255)
+    static let GymOSBlue = Color(red: 0x4c / 255, green: 0x8d / 255, blue: 0xff / 255)
+    static let GymOSInk = Color.white
 }
 
 @available(iOS 17.0, *)
@@ -778,7 +778,7 @@ struct LiveRest: View {
     var align: TextAlignment = .trailing
 
     var body: some View {
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         // A hold (or its count-in) comes first: it is what is happening now.
         if let range = state.holdRange {
             Text(timerInterval: range, countsDown: true)
@@ -841,7 +841,7 @@ struct LiveDoneButton: View {
             }
         }
         .buttonStyle(.borderedProminent)
-        .tint(Color(hex: attributes.accent) ?? .GymOSGreen)
+        .tint(Color(hex: attributes.accent) ?? .GymOSBlue)
         .accessibilityLabel(Text(attributes.labels.done))
         .accessibilityHint(Text([cur.exName, cur.setLine].filter { !$0.isEmpty }.joined(separator: ", ")))
     }
@@ -855,7 +855,7 @@ struct LiveSecondaryButton: View {
     let state: WorkoutActivityAttributes.ContentState
 
     var body: some View {
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         if state.holding && state.auto == true {
             Button(intent: StopAutoIntent(wid: attributes.wid)) {
                 Image(systemName: "stop.fill").font(.subheadline.weight(.semibold))
@@ -888,7 +888,7 @@ struct LiveLockView: View {
     let state: WorkoutActivityAttributes.ContentState
 
     var body: some View {
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -930,7 +930,7 @@ struct LiveCompactTrailing: View {
             LiveRest(attributes: attributes, state: state, font: .caption).frame(width: 46)
         } else {
             Text("\(state.done)/\(state.total)").font(.caption.weight(.bold)).monospacedDigit()
-                .foregroundStyle(Color(hex: attributes.accent) ?? .GymOSGreen)
+                .foregroundStyle(Color(hex: attributes.accent) ?? .GymOSBlue)
         }
     }
 }
@@ -945,7 +945,7 @@ struct LiveMinimal: View {
             Text(timerInterval: range, countsDown: true, showsHours: false)
                 .font(.caption2.weight(.bold)).monospacedDigit()
                 .multilineTextAlignment(.center)
-                .foregroundStyle(Color(hex: attributes.accent) ?? .GymOSGreen)
+                .foregroundStyle(Color(hex: attributes.accent) ?? .GymOSBlue)
                 .frame(width: 34)
         } else {
             GymOSMark()
@@ -1035,7 +1035,7 @@ struct LiveButtonsView: View {
     var logWords: Bool = true
 
     var body: some View {
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         HStack(spacing: 8) {
             if state.holding && state.auto == true {
                 Button(intent: StopAutoIntent(wid: attributes.wid)) { Image(systemName: "stop.fill") }
@@ -1331,7 +1331,7 @@ struct GlanceSteps: View {
     }
 
     private func row(withSub: Bool) -> some View {
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         return HStack(spacing: 6) {
             ForEach(steps, id: \.self) { s in
                 if s.f == "r" && steps.count > 1 {
@@ -1379,7 +1379,7 @@ struct GlanceLockView: View {
 
     var body: some View {
         let g = GlanceModel(attributes, state, room: 4)
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         VStack(alignment: .leading, spacing: 6) {
             if g.timed {
                 HStack(alignment: .center, spacing: 14) {
@@ -1479,7 +1479,7 @@ struct GlanceCompactTrailing: View {
     let state: WorkoutActivityAttributes.ContentState
 
     var body: some View {
-        let accent = Color(hex: attributes.accent) ?? .GymOSGreen
+        let accent = Color(hex: attributes.accent) ?? .GymOSBlue
         if state.holding || state.resting {
             LiveRest(attributes: attributes, state: state, font: .caption).frame(maxWidth: 52)
         } else if let c = state.cur, !c.short.isEmpty {
@@ -1565,29 +1565,30 @@ struct GlanceIslandBottom: View {
 
 // MARK: - the logo
 
-/// GymOS's logo mark (assets/logo/gymos-mark.svg): five plain rectangles on a 352 x 174 grid,
-/// square corners. Where the app shows who it is (the Dynamic Island, an empty widget), not an SF Symbol.
+/// GymOS's logo mark, the three rising bars. Where the app shows who it is (the Dynamic Island, an
+/// empty widget), not an SF Symbol.
 struct GymOSMarkShape: Shape {
     func path(in rect: CGRect) -> Path {
-        let boxes: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [
-            (0, 73, 352, 28), (0, 30, 36, 114), (51, 0, 47, 174), (254, 0, 47, 174), (316, 30, 36, 114),
-        ]
-        let scale = min(rect.width / 352, rect.height / 174)
-        let ox = rect.midX - 176 * scale, oy = rect.midY - 87 * scale
+        let boxes: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(0, 32, 14, 24), (19, 18, 14, 38), (38, 0, 14, 56)]
+        let scale = min(rect.width / 52, rect.height / 56)
+        let ox = rect.midX - 26 * scale, oy = rect.midY - 28 * scale
         var p = Path()
-        for (x, y, w, h) in boxes { p.addRect(CGRect(x: ox + x * scale, y: oy + y * scale, width: w * scale, height: h * scale)) }
+        for (x, y, w, h) in boxes {
+            p.addRoundedRect(in: CGRect(x: ox + x * scale, y: oy + y * scale, width: w * scale, height: h * scale),
+                             cornerSize: CGSize(width: 4 * scale, height: 4 * scale))
+        }
         return p
     }
 }
 
-/// The mark in brand green (#A3E635), `width` points wide. The logo's colour, never the accent.
+/// The mark in the brand's cobalt, in the room `width` points gave the old, wider one.
 struct GymOSMark: View {
     var width: CGFloat = 20
 
     var body: some View {
         GymOSMarkShape()
-            .fill(Color(red: 163 / 255, green: 230 / 255, blue: 53 / 255))
-            .frame(width: width, height: width * 174 / 352)
+            .fill(Color.GymOSBlue)
+            .frame(width: width * 0.65, height: width * 0.7)
             .accessibilityHidden(true)
     }
 }

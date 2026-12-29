@@ -98,10 +98,10 @@ struct WorkoutRow: View {
 struct WorkoutBadge: View {
     let size: CGFloat
     var body: some View {
-        GymOSLogo().fill(GymOSLogo.green)
+        GymOSLogo().fill(GymOSLogo.blue)
             .frame(width: size * 0.62, height: size * 0.31)
             .frame(width: size, height: size)
-            .background(Circle().fill(GymOSLogo.green.opacity(0.22)))
+            .background(Circle().fill(GymOSLogo.blue.opacity(0.22)))
             .accessibilityHidden(true)
     }
 }

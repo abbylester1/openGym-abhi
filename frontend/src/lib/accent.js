@@ -209,12 +209,15 @@ export function customAccentVars(hex, theme) {
   }
 }
 
-/** The colour and its text colour for a preset key or a '#rrggbb' value (native notification). */
+// The brand's cobalt is 3.9:1 on black: the watches, widgets and the lock screen draw on dark, so they
+// get the lighter one the dark theme wears. On a light widget they darken it themselves.
+export const BRAND_ON_DARK = '#4c8dff'
+/** The colour and its text colour for a preset key or a '#rrggbb' value, for the native surfaces. */
 export function accentPair(v) {
   const hex = cleanHex(v)
   if (hex) return { accent: hex, ink: inkOn(hex) }
   const k = typeof v === 'string' && Object.hasOwn(ACCENTS, v) ? v : DEFAULT_ACCENT
-  return { accent: ACCENTS[k], ink: ACCENT_INK[k] }
+  return { accent: k === 'brand' ? BRAND_ON_DARK : ACCENTS[k], ink: ACCENT_INK[k] }
 }
 
 const CUSTOM_VARS = ['--acc', '--acc-2', '--on-acc', '--acc-ink', '--knob-ring']

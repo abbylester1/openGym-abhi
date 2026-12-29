@@ -22,9 +22,9 @@ struct WorkoutLiveActivity: Widget {
                     LiveLockView(attributes: context.attributes, state: context.state)
                 }
             }
-            .activitySystemActionForegroundColor(Color(hex: context.attributes.accent) ?? .GymOSGreen)
+            .activitySystemActionForegroundColor(Color(hex: context.attributes.accent) ?? .GymOSBlue)
         } dynamicIsland: { context in
-            let accent = Color(hex: context.attributes.accent) ?? .GymOSGreen
+            let accent = Color(hex: context.attributes.accent) ?? .GymOSBlue
             if context.state.g != nil {
                 return glanceIsland(context: context, accent: accent)
             }
