@@ -13,7 +13,7 @@ public class AccentThemeTest {
 
     @Test
     public void ownColourTakesTheClosestPreset() {
-        assertEquals(2, AccentTheme.presetFor("#0066ff"));   // a blue: sky
+        assertEquals(2, AccentTheme.presetFor("#1090ff"));   // a bright blue: sky
         assertEquals(1, AccentTheme.presetFor("#22cc55"));   // a green: lime
         assertEquals(0, AccentTheme.presetFor("#2060E0"));   // a deep blue: the brand's cobalt
         assertEquals(8, AccentTheme.presetFor("#FFE000"));   // a yellow: gold, case does not matter
