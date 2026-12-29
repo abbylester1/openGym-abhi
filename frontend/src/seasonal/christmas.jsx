@@ -219,12 +219,12 @@ if (typeof document !== 'undefined') {
   })
 }
 
-/* Santa's flight: an occasional pass of the whole team across the screen, over the page but under
-   every bar and sheet, letting taps through and fading away at the first touch. At
+/* Santa's flight: an occasional pass of the whole team across the screen, behind the cards and
+   the words like the snow, letting taps through and fading away at the first touch. At
    most one per screen visit, a few seconds after it opens, and never again within FLIGHT_GAP_MS,
    so it stays a treat and not a screensaver. Never on the workout screen, never with reduced
    motion, never while the app is in the background. */
-export const FLIGHT_GAP_MS = 90 * 1000
+export const FLIGHT_GAP_MS = 30 * 60 * 1000
 export const FLIGHT_PAUSE_MS = 6000
 let lastFlight = 0
 export const _resetFlightForTests = () => { lastFlight = 0 }
@@ -358,8 +358,7 @@ function art(spot) {
     case 'header-bats': return <Lights />
     // Home: holly in the hero's corner, a gingerbread house peeking over its top edge.
     case 'home-hero': return <><Holly className="xm-holly-br" />
-      <span className="xm-peek xm-peek-house" aria-hidden="true"><span className="xm-pk"><GingerHouse /></span></span>
-      <span className="xm-peek xm-peek-snowman xm-peek-home" aria-hidden="true" data-snowman><span className="xm-pk"><Snowman wave /></span></span></>
+      <span className="xm-peek xm-peek-house" aria-hidden="true"><span className="xm-pk"><GingerHouse /></span></span></>
     case 'home-streak': return <><PeekPresent /><span className="xm-peek xm-peek-mini" aria-hidden="true"><span className="xm-pk"><DecoTree /></span></span></>
     case 'streak-flame': return <FlameHat />
     case 'home-advent': return <><IconSuggest /><AdventCard /></>

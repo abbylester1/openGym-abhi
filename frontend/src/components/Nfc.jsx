@@ -65,7 +65,7 @@ export function WriteSticker({ url, close }) {
   </>
   return <>
     {step === 'waiting' && !ios && <div className="row" style={{ gap: 8, margin: '14px 0 6px' }}><Icon name="nfc" /><span>{t('Hold the back of your phone to the sticker.')}</span></div>}
-    {step === 'error' && <div className="small" role="alert" style={{ color: 'var(--red)', margin: '12px 0 4px' }}>{err}</div>}
+    {step === 'error' && <div className="small" role="alert" style={{ color: 'var(--red-ink)', margin: '12px 0 4px' }}>{err}</div>}
     {step === 'waiting' && !ios
       ? <Button onClick={() => { cancelWrite(); setStep('idle') }}>{t('Cancel')}</Button>
       : <Button variant="primary" icon="nfc" style={{ marginTop: 10 }} disabled={step === 'waiting'} onClick={go}>{step === 'error' ? t('Try again') : t('Write sticker')}</Button>}

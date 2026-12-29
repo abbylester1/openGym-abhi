@@ -235,7 +235,7 @@ describe('effortColor', () => {
   it('gives each preset value its own band colour', () => {
     // hardest to easiest — the colours the picker shows on its buttons
     expect(effortColor(0)).toBe('var(--purple)')
-    expect(effortColor(0.5)).toBe('var(--red)')
+    expect(effortColor(0.5)).toBe('var(--coral)')
     expect(effortColor(1)).toBe('var(--orange)')
     expect(effortColor(2)).toBe('var(--yellow)')
     expect(effortColor(3)).toBe('var(--green)')

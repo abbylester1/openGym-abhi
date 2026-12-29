@@ -19,7 +19,7 @@ import { deviceLock, confirmDeviceOwner } from '../lib/device-auth.js'
 import { passwordError, ProveOwner } from './PasswordAuth.jsx'
 import { Row, Button } from './ui.jsx'
 
-const errStyle = { color: 'var(--red)', marginTop: 10 }
+const errStyle = { color: 'var(--red-ink)', marginTop: 10 }
 
 // The server's answer in the UI language, by its `code` (api/openapi.yaml, /api/account/delete).
 // The proof's refusals (a wrong password, a passkey that did not verify, a pause) are worded the

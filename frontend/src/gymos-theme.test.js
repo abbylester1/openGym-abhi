@@ -23,4 +23,12 @@ describe('GymOS theme text', () => {
       expect(contrast(token(b, '--label-2'), token(b, '--surface-3'))).toBeGreaterThanOrEqual(4.5)
     }
   })
+  it('red words read on cards and on their own tint in both themes, and coral is not the delete colour', () => {
+    for (const b of [light, dark]) {
+      const ground = token(b, '--surface'), ink = token(b, '--red-ink'), red = token(b, '--red')
+      expect(contrast(ink, ground)).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(ink, mix(ground, red, 0.16))).toBeGreaterThanOrEqual(4.5)
+      expect(red).not.toBe(token(light, '--coral'))
+    }
+  })
 })

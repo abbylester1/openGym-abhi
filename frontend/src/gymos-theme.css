@@ -44,8 +44,9 @@
   /* system palette remapped */
   --blue:          #1D63ED;   /* Electric Cobalt — primary accent */
   --green:         #12B76A;   /* Fresh Emerald — success / check-in */
-  --red:           #FF5E3A;   /* Vibrant Coral — energy / milestones / PRs */
-  --orange:        #FF5E3A;   /* coral also drives high-intensity tags */
+  --coral:         #FF5E3A;   /* Vibrant Coral: effort only (a live workout, a set under way, hard sets) */
+  --red:           #D92D20;   /* delete, stop and errors; warnings keep index.css's --orange */
+  --red-ink:       #B42318;   /* red as text: also reads on its own tint */
   --purple:        #6B5CFF;
   --pink:          #FF5E8A;
   --teal:          #12B76A;
@@ -85,11 +86,16 @@
   --green-ink:     #3DD68C;
   --win-ink:       #3DD68C;
   --sep:           rgba(255,255,255,.10);
+  --sep-op:        rgba(255,255,255,.10);
+  --label-4:       #45546B;
+  --blue:          #4C8DFF;   /* the light theme's blue and purple are under 3:1 on these surfaces */
+  --purple:        #9B8CFF;
   --acc:           #4C8DFF;   /* lighter cobalt for dark */
   --acc-ink:       #7AA8FF;
   --on-acc:        #FFFFFF;
   --green:         #12B76A;
-  --red:           #FF5E3A;
+  --red:           #F04438;
+  --red-ink:       #FF8A80;
 }
 
 /* ---- accent variants (Settings → Accent) mapped to the new system ------- */
@@ -109,10 +115,6 @@
 
 :root[data-accent="lime"] {
   --acc:#12B76A; --acc-2:#0E9A58; --on-acc:#FFFFFF; --acc-ink:#0E9A58;
-}
-:root[data-accent="orange"],
-:root[data-accent="red"] {
-  --acc:#FF5E3A; --acc-2:#E04A28; --on-acc:#FFFFFF; --acc-ink:#E04A28;
 }
 
 /* ---- typography: Inter / Plus Jakarta Sans + tabular numbers ------------- */
@@ -167,7 +169,7 @@ h1, h2, h3, .title, .nav-title, .page-title {
 /* success / PR / streak chips */
 /* the app's own rules colour these, with --green-ink and --gold-ink, which read as text */
 .energy, .milestone, .hiit, .coral {
-  color: var(--red);
+  color: var(--coral);
 }
 
 /* ---- charts & exercise demos: keep them on the light surface ------------- */
@@ -187,7 +189,7 @@ h1, h2, h3, .title, .nav-title, .page-title {
   fill: var(--acc);
 }
 .body-map .pr, .muscle-pr {
-  fill: var(--red);
+  fill: var(--coral);
 }
 
 /* ---- rebrand: title & wordmark ------------------------------------------- */

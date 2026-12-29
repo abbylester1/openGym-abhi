@@ -84,7 +84,7 @@ export const activitySheet = ({ id = null, day = null } = {}) =>
 export function ActivityRow({ a, showDate = true }) {
   const S = useStore(s => s.S)
   return <div className="item act-row" data-activity={a.id} {...tappable(() => activitySheet({ id: a.id }))}>
-    <span className="lrow-i act-i" aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 8, fontSize: 19 }}><Icon name={SPORT_ICON[a.sport] || 'flag'} /></span>
+    <span className="lrow-i act-i" aria-hidden="true" style={{ width: 34, height: 34, borderRadius: 'var(--r-sm)', fontSize: 19 }}><Icon name={SPORT_ICON[a.sport] || 'flag'} /></span>
     <div className="grow"><div className="tt">{activityName(a, t)}</div>
       <div className="ss">{[showDate ? fmtDate(a.d, true) : null, t('{0} min', a.min), a.km ? distText(S, a.km) : null, a.note].filter(Boolean).join(' · ')}</div></div>
     <Icon name="chevronRight" className="chev" />

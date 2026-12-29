@@ -47,7 +47,7 @@ describe('design review 1.4.5: shared rules', () => {
   it('raises the chosen segment in the dark theme (lighter than its track)', () => {
     const track = rule(':root:not([data-theme="light"]) .seg'), thumb = rule(':root:not([data-theme="light"]) .seg-sel')
     expect(track).toMatch(/background:rgba\(118,118,128,\.24\)/)
-    expect(thumb).toMatch(/background:#636366/)
+    expect(thumb).toMatch(/background:#465B7C/)
   })
   it('styles a subtitle and the small line over a title wherever they sit', () => {
     expect(rule('.ss')).toMatch(/color:var\(--label-2\)/)

@@ -220,7 +220,7 @@ function shaped(stored) {
 function defaultsShape() {
   return {
     unit: 'kg', restSec: 90, sound: true, lang: 'en',
-    theme: 'dark', accent: 'lime', body: 'male', targetW: null,
+    theme: 'system', accent: 'lime', body: 'male', targetW: null,
     bodyweight: [], routines: [], week: {}, dayPlan: {},
     exWeights: {}, workouts: [], customEx: [], gifSize: 'full',
     reminder: { on: false, time: '08:00', tz: null }

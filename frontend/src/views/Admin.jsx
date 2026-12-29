@@ -336,7 +336,7 @@ function InvitesCard({ invites, reload, inviteOnly }) {
         <button className="adm-code" onClick={() => copy(i.code)} aria-label={'copy ' + i.code}>{i.code}</button>
         <div className="row" style={{ gap: 4 }}>
           <button className="iconbtn adm-iconbtn" onClick={() => copy(i.code)} aria-label="copy"><Icon name="copy" /></button>
-          <button className="iconbtn adm-iconbtn" style={{ color: 'var(--red)' }} onClick={() => revoke(i.code)} aria-label="revoke"><Icon name="trash" /></button>
+          <button className="iconbtn adm-iconbtn" style={{ color: 'var(--red-ink)' }} onClick={() => revoke(i.code)} aria-label="revoke"><Icon name="trash" /></button>
         </div>
       </div>)}
     </> : null}
@@ -380,7 +380,7 @@ function AuditCard({ tick, owner }) {
   return <div className="card">
     <div className="row between"><h2 style={{ margin: 0 }}>Activity log</h2>
       {/* Clearing is the owner's alone: an admin could otherwise erase what they did. */}
-      {owner && <button className="iconbtn adm-iconbtn" style={{ color: 'var(--red)' }} onClick={clear} aria-label="clear log"><Icon name="trash" /></button>}</div>
+      {owner && <button className="iconbtn adm-iconbtn" style={{ color: 'var(--red-ink)' }} onClick={clear} aria-label="clear log"><Icon name="trash" /></button>}</div>
     <div className="adm-lead">
       Who signed in, what failed, and what an admin changed.
       {meta ? ' ' + fmtNum(meta.total) + ' events'

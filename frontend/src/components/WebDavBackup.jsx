@@ -103,14 +103,14 @@ export function WebDavSetup({ close, cfg = null }) {
     <label className="intg-label" htmlFor="dav-url">{t('Folder address')}</label>
     <TextField id="dav-url" type="url" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false}
       placeholder="https://cloud.example.com/remote.php/dav/files/me/GymOS/" value={url} onChange={e => setUrl(e.target.value)} />
-    {problem && <div className="small" style={{ color: 'var(--red)', marginTop: 4 }}>{t(problem)}</div>}
+    {problem && <div className="small" style={{ color: 'var(--red-ink)', marginTop: 4 }}>{t(problem)}</div>}
     <label className="intg-label" htmlFor="dav-user">{t('User name')}</label>
     <TextField id="dav-user" autoCapitalize="off" autoCorrect="off" spellCheck={false} autoComplete="username" value={user} onChange={e => setUser(e.target.value)} />
     <label className="intg-label" htmlFor="dav-pass">{t('Password')}</label>
     <TextField id="dav-pass" type="password" autoComplete="current-password" value={pass} onChange={e => setPass(e.target.value)}
       placeholder={cfg ? t('Leave empty to keep the one saved') : t('An app password is best')} />
     <p className="sect-f" style={{ marginTop: 6 }}>{t('The password stays on this device, in its secure storage. It is never synced or put in a backup.')}</p>
-    {err && <div className="small" role="alert" style={{ color: 'var(--red)', margin: '4px 0 10px' }}>{err}</div>}
+    {err && <div className="small" role="alert" style={{ color: 'var(--red-ink)', margin: '4px 0 10px' }}>{err}</div>}
     <Button variant="primary" disabled={busy || !url || !!problem} onClick={save}>{busy ? t('Checking…') : t('Connect')}</Button>
     <div style={{ height: 8 }} />
     <Button variant="tinted" onClick={() => window.open(WEBDAV_DOCS, '_blank', 'noopener')}>{t('How to set it up')}</Button>
