@@ -127,9 +127,9 @@ describe('1.4.5 features pass', () => {
       if (!/settrend|recap-v/.test(sel)) expect(decls, sel).not.toMatch(/font-size:\d+px/)
     }
   })
-  it('a ticked set fades its parts, not the number that carries the arrow', () => {
-    expect(rule('.setrow.done')).not.toMatch(/opacity/)
-    expect(rule('.setrow.done>*:not(.n):not(.chk)')).toMatch(/opacity:\.85\b/)
+  it('nothing on a set row fades: the Android WebView misdraws the card around a see-through part', () => {
+    for (const [r] of css.matchAll(/\.(?:setrow\.done|plateline|setrec-hint)[^{}]*\{[^}]*\}/g)) expect(r).not.toMatch(/opacity/)
+    expect(rule('.workout-swipe-card')).toMatch(/will-change:transform/)
     expect(rule('.setrow.done .n,.setrow.done .chk.on')).toMatch(/background:var\(--green-ink\);color:var\(--bg\)/)
   })
 })
