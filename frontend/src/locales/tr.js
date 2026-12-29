@@ -2582,11 +2582,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'Telefonun sen olduğunu kontrol eder (yüz, parmak izi ya da kod), sonra hesap silinir.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Dinlenmenin bittiğini asla kaçırma',
-  'One quick thing': 'Kısa bir şey daha',
   'Rest timer, right on the lock screen': 'Dinlenme sayacı, doğrudan kilit ekranında',
   'Training reminders, only if you switch them on': 'Antrenman hatırlatıcıları, sadece açarsan',
   'You can change it anytime in your phone’s settings.': 'Bunu istediğin zaman telefonunun ayarlarından değiştirebilirsin.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'Telefon kilitli halde cebinde olsa bile, dinlenme bitince GymOS omzuna dokunabilir.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'Bu ekran için iyi bir boyut.',
   'Animation quality': 'Animasyon kalitesi',
@@ -2683,11 +2681,9 @@ export default {
   'Stop writing to Apple Health?': 'Apple Sağlık’a kaydetme durdurulsun mu?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'GymOS’in kaydettikleri senin verin olarak Apple Sağlık’ta kalabilir ya da kaldırılabilir.',
   'Your workouts in Apple Health': 'Antrenmanların Apple Sağlık’ta',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS her antrenmanı ve tartıyı Apple Sağlık’a kaydedebilir, Apple Watch’un da sen kaldırırken nabzını gösterebilir.',
   'Workouts and weigh-ins saved to Apple Health': 'Antrenmanlar ve tartılar Apple Sağlık’ta',
   'Heart rate per set on your Apple Watch': 'Apple Watch’ta set başına nabız',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'Kulağında AirPods Pro 3 ya da Powerbeats Pro 2 mi var? Apple Watch zaten ölçmüyorsa iPhone her setin nabzını ölçer.',
-  'Switch it off anytime in Settings': 'Ayarlar’dan istediğin zaman kapatabilirsin',
   'You can change it anytime in Settings.': 'Bunu istediğin zaman Ayarlar’dan değiştirebilirsin.',
   'Last PR': 'Son rekor',
   'Workout running': 'Antrenman sürüyor',

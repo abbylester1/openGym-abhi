@@ -1,7 +1,8 @@
-// The phone app's first-start permission steps: right after "Use on this device" or a finished
-// pairing, one short screen per thing the OS has to be asked about, each with one Continue that
-// leads to the OS dialog (views/PermissionSteps.jsx renders them). The OS dialog alone says
-// nothing about why; asked cold, mid-rest, people tap "Don't allow" and the rest timer never reaches the lock screen.
+// The phone app's permission steps: after the first finished workout (store askPermSteps), one
+// short screen per thing the OS still has to be asked about, each with one Continue that leads to
+// the OS dialog (views/PermissionSteps.jsx renders them). Nothing is asked on first start: the
+// first rest asks for notifications itself (rest-alert.js), when a rest is there to be told about,
+// so that step only shows to someone who trained without one.
 //
 // A step is { id, state(), request() }. state() answers 'prompt' when there is something to
 // ask, anything else ('granted', 'denied', 'unsupported') skips the step: never a screen for a

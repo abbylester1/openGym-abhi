@@ -616,20 +616,28 @@ describe('the first-start permission steps (views/PermissionSteps.jsx)', () => {
     return useStore
   }
 
-  it('are due once "Use on this device" is picked', async () => {
+  it('are not due when "Use on this device" is picked, nor after a workout with nothing left to ask', async () => {
     const useStore = await firstLaunch()
     await useStore.getState().chooseLocalMode()
     expect(useStore.getState().needsMobileOnboarding).toBe(false)
+    expect(useStore.getState().permSteps).toBe(false)
+    vi.doMock('../lib/onboarding-perms.js', () => ({ pendingSteps: async () => h.steps }))
+    h.steps = []
+    await useStore.getState().askPermSteps()
+    expect(useStore.getState().permSteps).toBe(false)
+    h.steps = [{ id: 'appleHealth' }]
+    await useStore.getState().askPermSteps()
     expect(useStore.getState().permSteps).toBe(true)
     useStore.getState().finishPermSteps()
     expect(useStore.getState().permSteps).toBe(false)
+    vi.doUnmock('../lib/onboarding-perms.js')
   })
 
-  it('are due once pairing from the first-launch screen has finished', async () => {
+  it('are not due when pairing from the first-launch screen has finished', async () => {
     const useStore = await firstLaunch()
     serverWith(SERVER_STATE)
     await useStore.getState().connectToServer('gym.example.com', 'ABCD2345', vi.fn(async () => false))
     expect(useStore.getState().needsMobileOnboarding).toBe(false)
-    expect(useStore.getState().permSteps).toBe(true)
+    expect(useStore.getState().permSteps).toBe(false)
   })
 })

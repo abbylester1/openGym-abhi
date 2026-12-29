@@ -2582,11 +2582,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'Telefon sprawdzi, czy to Ty (twarz, odcisk palca lub kod), a potem konto zostanie usunięte.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Nigdy nie przegap końca przerwy',
-  'One quick thing': 'Jeszcze jedna szybka sprawa',
   'Rest timer, right on the lock screen': 'Minutnik przerwy prosto na ekranie blokady',
   'Training reminders, only if you switch them on': 'Przypomnienia o treningu, tylko jeśli je włączysz',
   'You can change it anytime in your phone’s settings.': 'Możesz to zmienić w każdej chwili w ustawieniach telefonu.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'GymOS może klepnąć cię w ramię, gdy przerwa się skończy, nawet gdy zablokowany telefon leży w kieszeni.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'Dobry rozmiar dla tego ekranu.',
   'Animation quality': 'Jakość animacji',
@@ -2683,11 +2681,9 @@ export default {
   'Stop writing to Apple Health?': 'Przestać zapisywać w Apple Zdrowie?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'To, co GymOS już zapisał, może zostać w Apple Zdrowie jako twoje dane albo zostać usunięte.',
   'Your workouts in Apple Health': 'Twoje treningi w Apple Zdrowie',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS może zapisywać każdy trening i pomiar wagi w Apple Zdrowie, a twój Apple Watch pokaże tętno, gdy dźwigasz.',
   'Workouts and weigh-ins saved to Apple Health': 'Treningi i pomiary wagi w Apple Zdrowie',
   'Heart rate per set on your Apple Watch': 'Tętno w każdej serii na Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3 albo Powerbeats Pro 2 w uszach? iPhone zmierzy tętno w każdej serii, chyba że Apple Watch już się tym zajmuje.',
-  'Switch it off anytime in Settings': 'Wyłączysz to w każdej chwili w Ustawieniach',
   'You can change it anytime in Settings.': 'Możesz to zmienić w każdej chwili w Ustawieniach.',
   'Last PR': 'Ostatni rekord',
   'Workout running': 'Trening trwa',

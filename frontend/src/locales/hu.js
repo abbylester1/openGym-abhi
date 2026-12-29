@@ -2585,11 +2585,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'A telefonod ellenőrzi, hogy te vagy-e (arc, ujjlenyomat vagy kód), aztán törlődik a fiók.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Ne maradj le a pihenő végéről',
-  'One quick thing': 'Még egy gyors dolog',
   'Rest timer, right on the lock screen': 'Pihenőidőzítő, egyenesen a lezárási képernyőn',
   'Training reminders, only if you switch them on': 'Edzésemlékeztetők, csak ha bekapcsolod',
   'You can change it anytime in your phone’s settings.': 'Ezt bármikor megváltoztathatod a telefonod beállításaiban.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'Az GymOS megkoppintja a vállad, amikor letelt a pihenő, akkor is, ha a lezárt telefon a zsebedben van.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'Jó méret ehhez a képernyőhöz.',
   'Animation quality': 'Animációk minősége',
@@ -2686,11 +2684,9 @@ export default {
   'Stop writing to Apple Health?': 'Leállítod a mentést az Apple Egészségbe?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'Amit az GymOS már elmentett, maradhat az Apple Egészségben a te adataidként, vagy törölhető.',
   'Your workouts in Apple Health': 'Az edzéseid az Apple Egészségben',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'Az GymOS minden edzést és mérést elmenthet az Apple Egészségbe, az Apple Watch pedig emelés közben mutatja a pulzusodat.',
   'Workouts and weigh-ins saved to Apple Health': 'Edzések és mérések az Apple Egészségben',
   'Heart rate per set on your Apple Watch': 'Pulzus sorozatonként az Apple Watch-on',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3 vagy Powerbeats Pro 2 a füledben? Az iPhone minden sorozatnál méri a pulzusod, hacsak az Apple Watch nem intézi már.',
-  'Switch it off anytime in Settings': 'Bármikor kikapcsolhatod a Beállításokban',
   'You can change it anytime in Settings.': 'Bármikor módosíthatod a Beállításokban.',
   'Last PR': 'Legutóbbi rekord',
   'Workout running': 'Edzés folyamatban',

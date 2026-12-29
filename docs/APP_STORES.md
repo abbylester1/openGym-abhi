@@ -203,7 +203,7 @@ on the phone (Settings → Reset, or uninstall).
    user's own AI provider key; give the reviewer a key with a small spending limit, or say so.
 6. What review sent back on v1.4.2, so it doesn't happen twice: no "free" in the subtitle (price
    words belong to the price field), and no "Not now" on a screen in front of a system permission
-   dialog. The first-start permission screens have a single Continue that opens the iOS dialog,
+   dialog. The permission screens after the first workout have a single Continue that opens the iOS dialog,
    where the no belongs (Guideline 5.1.1(iv), `views/PermissionSteps.jsx`).
 
 ## Licensing

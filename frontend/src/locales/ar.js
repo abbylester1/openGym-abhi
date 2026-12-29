@@ -2637,11 +2637,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'سيتحقق هاتفك من أنك أنت (الوجه أو البصمة أو رمز المرور)، ثم يُحذف الحساب.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'لا تفوّت نهاية الراحة أبدًا',
-  'One quick thing': 'شيء سريع واحد',
   'Rest timer, right on the lock screen': 'مؤقت الراحة مباشرة على شاشة القفل',
   'Training reminders, only if you switch them on': 'تذكيرات التمرين، فقط إذا فعّلتها',
   'You can change it anytime in your phone’s settings.': 'يمكنك تغيير ذلك في أي وقت من إعدادات هاتفك.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'يمكن لـ GymOS أن ينقر على كتفك عند انتهاء الراحة، حتى والهاتف مقفل في جيبك.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'حجم مناسب لهذه الشاشة.',
   'Animation quality': 'جودة الرسوم المتحركة',
@@ -2738,11 +2736,9 @@ export default {
   'Stop writing to Apple Health?': 'إيقاف الحفظ في Apple صحتي؟',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'ما حفظه GymOS بالفعل يمكن أن يبقى في Apple صحتي كبياناتك، أو أن يُزال منه.',
   'Your workouts in Apple Health': 'تمارينك في Apple صحتي',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'يمكن لـ GymOS حفظ كل تمرين وكل وزن في Apple صحتي، ويمكن لساعة Apple Watch أن تعرض نبضك أثناء الرفع.',
   'Workouts and weigh-ins saved to Apple Health': 'التمارين والأوزان في Apple صحتي',
   'Heart rate per set on your Apple Watch': 'النبض لكل مجموعة على Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'تضع AirPods Pro 3 أو Powerbeats Pro 2؟ يقيس iPhone النبض في كل مجموعة، إلا إذا كانت Apple Watch تتولى ذلك.',
-  'Switch it off anytime in Settings': 'أوقفه متى شئت من الإعدادات',
   'You can change it anytime in Settings.': 'يمكنك تغييره متى شئت من الإعدادات.',
   'Last PR': 'آخر رقم قياسي',
   'Workout running': 'تمرين جارٍ',

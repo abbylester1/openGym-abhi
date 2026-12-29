@@ -80,22 +80,27 @@ export function setTrend(cur, prev, { mode = 'reps', assisted = false, formula }
  * row has none (a warm-up, a set not done, a set with no counterpart).
  */
 export function setTrendsFor(entry, last, { formula, mode, assisted } = {}) {
-  const rows = Array.isArray(entry?.sets) ? entry.sets : []
-  const prev = Array.isArray(last?.sets) ? last.sets.filter(s => s && !isWarmupRow(s)) : []
-  if (!prev.length) return rows.map(() => null)
-  const cfg = { ...(entry.target || {}), id: entry.id }
-  const m = mode || modeOf(cfg)
-  // A hold today against reps last time (or the other way round) compares nothing.
-  const lastMode = last?.target ? modeOf({ ...last.target, id: entry.id }) : m
-  if (lastMode !== m) return rows.map(() => null)
+  const m = mode || modeOf({ ...(entry?.target || {}), id: entry?.id })
   const helped = assisted ?? isAssisted(entry)
-  let n = -1
-  return rows.map(s => {
-    if (!s || isWarmupRow(s)) return null
-    n++
-    if (!doneOf(s) || !hasCompletedWork(s)) return null
-    return setTrend(s, prev[n], { mode: m, assisted: helped, formula })
+  const prev = prevSetsFor(entry, last, m)
+  return prev.map((p, i) => {
+    const s = entry.sets[i]
+    return p && doneOf(s) && hasCompletedWork(s) ? setTrend(s, p, { mode: m, assisted: helped, formula }) : null
   })
+}
+
+/**
+ * The set each row is held against, one per row: work set N last time for work set N today, null
+ * for a warm-up, a row last time did not have, or a last time logged another way (a hold today
+ * against reps then compares nothing).
+ */
+export function prevSetsFor(entry, last, mode) {
+  const rows = Array.isArray(entry?.sets) ? entry.sets : []
+  const m = mode || modeOf({ ...(entry?.target || {}), id: entry?.id })
+  const lastMode = last?.target ? modeOf({ ...last.target, id: entry.id }) : m
+  const prev = lastMode === m && Array.isArray(last?.sets) ? last.sets.filter(s => s && !isWarmupRow(s)) : []
+  let n = -1
+  return rows.map(s => (!s || isWarmupRow(s) ? null : prev[++n] || null))
 }
 
 /**

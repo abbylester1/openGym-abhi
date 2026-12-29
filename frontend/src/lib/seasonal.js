@@ -8,7 +8,7 @@
 // The choice is a Look setting like Theme and Accent color, so it syncs with the profile:
 // S.seasonal = { halloween: 'auto' | 'on' | 'off', halloweenColors: true, halloweenWorkout: false,
 //               christmas: 'auto', christmasColors: false, christmasWorkout: true }.
-// Absent reads as Auto, without the colours, and with the workout screen decorated.
+// Absent reads as Auto, without the colours, and with the workout screen left plain.
 // What happens once a day (the pumpkin's surprise) is per device, in localStorage below.
 
 /* One entry per theme. `from` and `to` are [month, day], 1-based and inclusive, in local time:
@@ -97,10 +97,10 @@ export function seasonAccent(S, now = seasonNow()) {
   return th?.colors && S?.seasonal?.[id + 'Colors'] === true ? th.colors : null
 }
 
-/** Whether the showing theme also decorates the workout screen: on unless switched off. */
+/** Whether the showing theme also decorates the workout screen: only once switched on. */
 export function seasonInWorkout(S, now = seasonNow()) {
   const id = activeSeason(S, now)
-  return !!id && S?.seasonal?.[id + 'Workout'] !== false
+  return !!id && S?.seasonal?.[id + 'Workout'] === true
 }
 
 /* Once a day per device: true the first time it is asked on a local date, false after. Storage

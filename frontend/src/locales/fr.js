@@ -2582,11 +2582,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'Ton téléphone vérifie que c’est bien toi (visage, empreinte ou code), puis le compte est supprimé.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Ne rate plus jamais la fin d’un repos',
-  'One quick thing': 'Juste un petit truc',
   'Rest timer, right on the lock screen': 'Le minuteur de repos, directement sur l’écran verrouillé',
   'Training reminders, only if you switch them on': 'Des rappels d’entraînement, seulement si tu les actives',
   'You can change it anytime in your phone’s settings.': 'Tu peux changer ça à tout moment dans les réglages de ton téléphone.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'GymOS peut te taper sur l’épaule quand un repos est fini, même avec le téléphone verrouillé dans ta poche.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'La bonne taille pour cet écran.',
   'Animation quality': 'Qualité des animations',
@@ -2683,11 +2681,9 @@ export default {
   'Stop writing to Apple Health?': 'Arrêter d’enregistrer dans Apple Santé ?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'Ce qu’GymOS a déjà enregistré peut rester dans Apple Santé comme tes données, ou en être retiré.',
   'Your workouts in Apple Health': 'Tes séances dans Apple Santé',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS peut enregistrer chaque séance et chaque pesée dans Apple Santé, et ton Apple Watch peut afficher ton pouls pendant que tu soulèves.',
   'Workouts and weigh-ins saved to Apple Health': 'Séances et pesées dans Apple Santé',
   'Heart rate per set on your Apple Watch': 'Le pouls par série sur ton Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'Des AirPods Pro 3 ou des Powerbeats Pro 2 dans les oreilles ? Ton iPhone mesure le pouls de chaque série, sauf si ton Apple Watch s’en occupe déjà.',
-  'Switch it off anytime in Settings': 'Désactivable à tout moment dans les Réglages',
   'You can change it anytime in Settings.': 'Tu peux changer ça à tout moment dans les Réglages.',
   'Last PR': 'Dernier record',
   'Workout running': 'Séance en cours',

@@ -97,9 +97,10 @@ describe('Text that was under 4.5:1 (Liquid Glass pass)', () => {
   })
 
   it('a ticked set keeps its text at 4.5:1 once faded', () => {
-    const k = +rule(css, '.setrow.done>*:not(.n)').match(/opacity:\s*([\d.]+)/)[1]
+    const k = +rule(css, '.setrow.done>*:not(.n):not(.chk)').match(/opacity:\s*([\d.]+)/)[1]
+    const tint = +rule(css, '.setrow.done').match(/background:rgba\(18,183,106,([\d.]+)\)/)[1]
     for (const [theme, t] of [['dark', dark], ['light', light]]) {
-      const card = hex(token(t, '--surface')), label = hex(token(t, '--label'))
+      const card = mix([18, 183, 106], hex(token(t, '--surface')), tint), label = hex(token(t, '--label'))
       expect(ratio(mix(label, card, k), card), theme).toBeGreaterThanOrEqual(4.5)
     }
   })

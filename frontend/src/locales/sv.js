@@ -2606,11 +2606,9 @@ export default {
 
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Missa aldrig när vilan är slut',
-  'One quick thing': 'En snabb grej',
   'Rest timer, right on the lock screen': 'Vilotimer direkt på låsskärmen',
   'Training reminders, only if you switch them on': 'Träningspåminnelser, bara om du slår på dem',
   'You can change it anytime in your phone’s settings.': 'Du kan ändra det när du vill i telefonens inställningar.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'GymOS kan knacka dig på axeln när vilan är slut, även med telefonen låst i fickan.',
 
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'En bra storlek för den här skärmen.',
@@ -2718,11 +2716,9 @@ export default {
   'Stop writing to Apple Health?': 'Sluta skriva till Apple Hälsa?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'Det GymOS redan har skrivit kan stanna i Apple Hälsa som din data, eller tas bort därifrån.',
   'Your workouts in Apple Health': 'Dina pass i Apple Hälsa',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS kan spara varje pass och vägning i Apple Hälsa, och din Apple Watch kan visa pulsen medan du lyfter.',
   'Workouts and weigh-ins saved to Apple Health': 'Pass och vägningar sparas i Apple Hälsa',
   'Heart rate per set on your Apple Watch': 'Puls per set på din Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3 eller Powerbeats Pro 2 i öronen? Din iPhone mäter pulsen för varje set, om inte din Apple Watch redan har koll på det.',
-  'Switch it off anytime in Settings': 'Stäng av det när du vill i Inställningar',
   'You can change it anytime in Settings.': 'Du kan ändra det när du vill i Inställningar.',
   'Last PR': 'Senaste personbästa',
   'Workout running': 'Pass pågår',

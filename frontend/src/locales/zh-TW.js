@@ -2575,11 +2575,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': '手機會先確認是你本人（臉孔、指紋或密碼），然後刪除帳號。',
   // --- first-start permission steps ---
   'Never miss the end of a rest': '不再錯過休息結束',
-  'One quick thing': '還有一件小事',
   'Rest timer, right on the lock screen': '休息計時，直接顯示在鎖定畫面',
   'Training reminders, only if you switch them on': '訓練提醒，只在你開啟時',
   'You can change it anytime in your phone’s settings.': '你隨時可以在手機設定裡更改。',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': '就算手機鎖著放在口袋裡，休息結束時 GymOS 也能拍拍你的肩膀。',
   // --- animation quality (store apps) ---
   'A good size for this screen.': '適合這個螢幕的尺寸。',
   'Animation quality': '動畫畫質',
@@ -2676,11 +2674,9 @@ export default {
   'Stop writing to Apple Health?': '要停止寫入 Apple 健康嗎？',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'GymOS 已寫入的內容可以作為你的資料留在 Apple 健康中，也可以移除。',
   'Your workouts in Apple Health': '你的訓練，同步到 Apple 健康',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS 可以把每次訓練和量體重存入 Apple 健康，你的 Apple Watch 還能在訓練時顯示心率。',
   'Workouts and weigh-ins saved to Apple Health': '訓練和體重存入 Apple 健康',
   'Heart rate per set on your Apple Watch': 'Apple Watch 上每組的心率',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': '戴著 AirPods Pro 3 或 Powerbeats Pro 2？除非 Apple Watch 已經在測，iPhone 會為每組測量心率。',
-  'Switch it off anytime in Settings': '隨時可在設定中關閉',
   'You can change it anytime in Settings.': '隨時可以在設定中更改。',
   'Last PR': '最近紀錄',
   'Workout running': '訓練進行中',

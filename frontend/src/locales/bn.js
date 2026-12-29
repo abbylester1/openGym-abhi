@@ -2661,11 +2661,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'আপনার ফোন চেক করবে যে এটি আপনিই (মুখ, আঙুলের ছাপ বা পাসকোড), তারপর অ্যাকাউন্ট মুছে যাবে।',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'বিশ্রামের শেষ আর কখনো মিস করবেন না',
-  'One quick thing': 'ছোট্ট একটি কথা',
   'Rest timer, right on the lock screen': 'বিশ্রামের টাইমার, সরাসরি লক স্ক্রিনে',
   'Training reminders, only if you switch them on': 'ট্রেনিংয়ের রিমাইন্ডার, শুধু আপনি চালু করলে',
   'You can change it anytime in your phone’s settings.': 'ফোনের সেটিংসে যেকোনো সময় এটি বদলাতে পারেন।',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'ফোন লক করে পকেটে রাখলেও বিশ্রাম শেষ হলে GymOS আপনাকে জানিয়ে দিতে পারে।',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'এই স্ক্রিনের জন্য ঠিকঠাক মাপ।',
   'Animation quality': 'অ্যানিমেশনের মান',
@@ -2762,11 +2760,9 @@ export default {
   'Stop writing to Apple Health?': 'Apple Health-এ সেভ করা বন্ধ করবেন?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'GymOS যা আগে সেভ করেছে তা আপনার ডেটা হিসেবে Apple Health-এ থাকতে পারে, অথবা সরিয়ে ফেলা যায়।',
   'Your workouts in Apple Health': 'আপনার ওয়ার্কআউট Apple Health-এ',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS প্রতিটি ওয়ার্কআউট আর ওজন মাপা Apple Health-এ সেভ করতে পারে, আর ওজন তোলার সময় আপনার Apple Watch হার্ট রেট দেখাতে পারে।',
   'Workouts and weigh-ins saved to Apple Health': 'ওয়ার্কআউট আর ওজন মাপা Apple Health-এ সেভ',
   'Heart rate per set on your Apple Watch': 'Apple Watch-এ প্রতি সেটের হার্ট রেট',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'কানে AirPods Pro ৩ বা Powerbeats Pro ২ আছে? আপনার iPhone প্রতিটি সেটের হার্ট রেট মাপবে, যদি না Apple Watch আগে থেকেই মাপছে।',
-  'Switch it off anytime in Settings': 'সেটিংসে যেকোনো সময় বন্ধ করতে পারবেন',
   'You can change it anytime in Settings.': 'সেটিংসে যেকোনো সময় এটি বদলাতে পারেন।',
   'Last PR': 'সর্বশেষ রেকর্ড',
   'Workout running': 'ওয়ার্কআউট চলছে',

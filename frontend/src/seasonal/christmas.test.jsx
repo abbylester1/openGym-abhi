@@ -101,6 +101,20 @@ describe('Santa and his reindeer', () => {
     expect(host.querySelector('.xm-flight')).toBeNull()           // one pass, then gone
   })
 
+  // Snow and sleigh once shared a React key: copies of the snow piled up and stayed through a workout.
+  it('leaves one snowfall alone, and both go when a workout starts', async () => {
+    timers()
+    const m = await load()
+    m._resetFlightForTests()
+    render(<m.Layer hidden={false} fresh />)
+    act(() => { vi.advanceTimersByTime(11000) })
+    act(() => { window.dispatchEvent(new Event('pointerdown')) })
+    expect(host.querySelector('.xm-flight')).not.toBeNull()
+    expect(host.querySelectorAll('.xm-flake')).toHaveLength(12)
+    render(<m.Layer hidden fresh />)
+    expect(host.innerHTML).toBe('')
+  })
+
   it('a touch anywhere and he steps aside at once', async () => {
     timers()
     const m = await load()

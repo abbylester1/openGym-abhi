@@ -126,11 +126,11 @@ describe('Seasonal themes', () => {
     expect(mocks.S.seasonal).toEqual({ halloweenColors: true })
   })
 
-  it('Also during workouts is on until switched off, and then stored', () => {
+  it('Also during workouts is off until switched on, and then stored', () => {
     mount()
     const sw = rowOf('Also during workouts').querySelector('[role="switch"]')
-    expect(sw.getAttribute('aria-checked')).toBe('true')
+    expect(sw.getAttribute('aria-checked')).toBe('false')
     act(() => sw.click())
-    expect(mocks.S.seasonal).toEqual({ halloweenWorkout: false })
+    expect(mocks.S.seasonal).toEqual({ halloweenWorkout: true })
   })
 })

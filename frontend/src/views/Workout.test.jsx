@@ -2390,7 +2390,9 @@ describe('workout compact view', () => {
 
     expect(container.querySelector('.progline')).toBeNull()
     expect(container.textContent).not.toContain('Best:')
-    expect(container.textContent).not.toContain('Last time')
+    expect(container.querySelector('.refline')).toBeNull()
+    // Last time stays where it is read: beside the set it belongs to.
+    expect(container.querySelector('.setrow .prevcol').textContent).toBe('Last time: 60×5')
     // The sets card and the ⋯ menu button survive — nothing is truly unreachable.
     expect(container.querySelector('.setrow')).toBeTruthy()
     expect(container.querySelector('button[aria-label^="More"]')).toBeTruthy()
@@ -3581,6 +3583,18 @@ describe('the reference line: last time or best set', () => {
     await rerender()
     expect(line().textContent).toMatch(/^Best set \(.+\): 80×5$/)
     expect(container.textContent).toContain('Best: 80 kg')
+  })
+
+  it('puts last time beside each set, or under it when an effort column takes the room', async () => {
+    const two = [{ d: '2026-08-26', start: Date.parse('2026-08-26T18:00:00'), routineIds: ['A'],
+      entries: [{ id: 'plain-bench', rid: 'A', target: { reps: 8, weight: 60 }, sets: [{ w: 60, r: 8, rir: 3, done: true }, { w: 60, r: 7, rir: 2, done: true }] }] }]
+    await mount([exercise('plain-bench', [false, false, false], { rid: 'A' })], 0, { workouts: two })
+    expect([...container.querySelectorAll('.setrow .prevcol')].map(e => e.textContent)).toEqual(['Last time: 60×8', 'Last time: 60×7', '–'])
+    expect(container.querySelector('.prevline')).toBeNull()
+    await act(async () => { root.unmount() })
+    await mount([exercise('plain-bench', [false, false, false], { rid: 'A' })], 0, { workouts: two, effort: 'rir' })
+    expect(container.querySelector('.setrow .prevcol')).toBeNull()
+    expect([...container.querySelectorAll('.prevline')].map(e => e.textContent)).toEqual(['Last time: 60×8 (RIR 3)', 'Last time: 60×7 (RIR 2)'])
   })
 
   // Arabic: a set right after the label took the label's direction and read 8×60, while the

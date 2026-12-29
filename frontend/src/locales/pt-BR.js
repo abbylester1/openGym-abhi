@@ -2336,11 +2336,9 @@ export const PT_BR_OVERRIDES = {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'Seu celular confirma que é você (rosto, digital ou senha) e depois a conta é excluída.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Nunca perca o fim de um descanso',
-  'One quick thing': 'Só uma coisa rápida',
   'Rest timer, right on the lock screen': 'Temporizador de descanso, direto na tela de bloqueio',
   'Training reminders, only if you switch them on': 'Lembretes de treino, só se você ativar',
   'You can change it anytime in your phone’s settings.': 'Você pode mudar isso quando quiser nas configurações do celular.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'O GymOS pode te dar um toque no ombro quando um descanso acaba, mesmo com o celular bloqueado no bolso.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'Um bom tamanho para esta tela.',
   'Download failed. Tap to try again.': 'O download falhou. Toque para tentar de novo.',
@@ -2404,10 +2402,8 @@ export const PT_BR_OVERRIDES = {
   'Stop writing to Apple Health?': 'Parar de salvar no Apple Saúde?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'O que o GymOS já salvou pode ficar no Apple Saúde como seus dados, ou ser removido.',
   'Your workouts in Apple Health': 'Seus treinos no Apple Saúde',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'O GymOS pode salvar cada treino e cada pesagem no Apple Saúde, e seu Apple Watch pode mostrar sua frequência cardíaca enquanto você treina.',
   'Heart rate per set on your Apple Watch': 'Frequência cardíaca por série no seu Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3 ou Powerbeats Pro 2 no ouvido? Seu iPhone mede a frequência cardíaca de cada série, a não ser que o seu Apple Watch já esteja cuidando disso.',
-  'Switch it off anytime in Settings': 'Desligue quando quiser nas Configurações',
   'You can change it anytime in Settings.': 'Você pode mudar isso quando quiser nas Configurações.',
   'Workout running': 'Treino em andamento',
   'On the watch': 'No relógio',

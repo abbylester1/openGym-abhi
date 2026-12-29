@@ -2582,11 +2582,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': '휴대폰이 본인인지 확인한 뒤(얼굴, 지문 또는 암호) 계정을 삭제해요.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': '휴식이 끝나는 순간을 놓치지 마세요',
-  'One quick thing': '잠깐 하나만요',
   'Rest timer, right on the lock screen': '휴식 타이머를 잠금 화면에서 바로',
   'Training reminders, only if you switch them on': '운동 알림은 켰을 때만',
   'You can change it anytime in your phone’s settings.': '언제든 휴대폰 설정에서 바꿀 수 있어요.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': '휴대폰이 잠긴 채 주머니에 있어도 휴식이 끝나면 GymOS이 어깨를 톡 쳐 드려요.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': '이 화면에 딱 맞는 크기예요.',
   'Animation quality': '애니메이션 화질',
@@ -2683,11 +2681,9 @@ export default {
   'Stop writing to Apple Health?': 'Apple 건강 기록을 중단할까요?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'GymOS이 이미 기록한 내용은 내 데이터로 Apple 건강에 남겨 두거나 지울 수 있어요.',
   'Your workouts in Apple Health': 'Apple 건강에 내 운동을',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS이 모든 운동과 체중을 Apple 건강에 저장하고, Apple Watch는 운동 중 심박수를 보여줄 수 있어요.',
   'Workouts and weigh-ins saved to Apple Health': '운동과 체중이 Apple 건강에',
   'Heart rate per set on your Apple Watch': 'Apple Watch에서 세트별 심박수',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3나 Powerbeats Pro 2를 끼고 있나요? Apple Watch가 이미 재고 있지 않다면 iPhone이 세트마다 심박수를 재요.',
-  'Switch it off anytime in Settings': '설정에서 언제든 끌 수 있어요',
   'You can change it anytime in Settings.': '설정에서 언제든 바꿀 수 있어요.',
   'Last PR': '최근 PR',
   'Workout running': '운동 중',

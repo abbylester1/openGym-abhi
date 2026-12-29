@@ -128,9 +128,9 @@ describe('1.4.5 features pass', () => {
     }
   })
   it('a ticked set fades its parts, not the number that carries the arrow', () => {
-    expect(rule('.setrow.done')).toBe('')
-    expect(rule('.setrow.done>*:not(.n)')).toMatch(/opacity:\.6\b/)
-    expect(rule('.setrow.done .n')).toMatch(/background:var\(--acc\);color:var\(--on-acc\)/)
+    expect(rule('.setrow.done')).not.toMatch(/opacity/)
+    expect(rule('.setrow.done>*:not(.n):not(.chk)')).toMatch(/opacity:\.85\b/)
+    expect(rule('.setrow.done .n,.setrow.done .chk.on')).toMatch(/background:var\(--green-ink\);color:var\(--bg\)/)
   })
 })
 

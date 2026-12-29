@@ -123,11 +123,11 @@ describe('fetched only while a theme shows', () => {
     vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true }); vi.setSystemTime(new Date(2026, 11, 5, 12))
     const { SeasonalLayer } = await import('./Seasonal.jsx')
     const settle = async () => { for (let i = 0; i < 4; i++) await act(async () => { await new Promise(r => setTimeout(r, 20)) }) }
-    st.S = {}
+    st.S = { seasonal: { christmasWorkout: true } }
     await act(async () => root.render(<SeasonalLayer hidden />))
     await settle()
     expect(host.querySelector('.xlayer.hidden.workout')).not.toBeNull()
-    st.S = { seasonal: { christmasWorkout: false } }
+    st.S = {}
     await act(async () => root.render(<SeasonalLayer hidden key="b" />))
     await settle()
     expect(host.querySelector('.xlayer.hidden')).not.toBeNull()

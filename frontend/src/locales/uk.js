@@ -2579,11 +2579,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'Телефон перевірить, що це ви (обличчя, відбиток або код), а потім акаунт буде видалено.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Не пропусти кінець відпочинку',
-  'One quick thing': 'Ще одна швидка річ',
   'Rest timer, right on the lock screen': 'Таймер відпочинку просто на екрані блокування',
   'Training reminders, only if you switch them on': 'Нагадування про тренування, лише якщо ти їх увімкнеш',
   'You can change it anytime in your phone’s settings.': 'Це можна змінити будь-коли в налаштуваннях телефона.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'GymOS може поплескати тебе по плечу, коли відпочинок скінчиться, навіть якщо телефон заблокований і лежить у кишені.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'Гарний розмір для цього екрана.',
   'Animation quality': 'Якість анімацій',
@@ -2680,11 +2678,9 @@ export default {
   'Stop writing to Apple Health?': 'Припинити запис до Apple Здоров’я?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'Те, що GymOS уже записав, може лишитися в Apple Здоров’я як твої дані або бути прибране.',
   'Your workouts in Apple Health': 'Твої тренування в Apple Здоров’я',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS може зберігати кожне тренування і зважування в Apple Здоров’я, а Apple Watch покаже пульс просто під час підходів.',
   'Workouts and weigh-ins saved to Apple Health': 'Тренування і зважування в Apple Здоров’я',
   'Heart rate per set on your Apple Watch': 'Пульс для кожного підходу на Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3 чи Powerbeats Pro 2 у вухах? iPhone виміряє пульс у кожному підході, якщо Apple Watch ще не взявся за це.',
-  'Switch it off anytime in Settings': 'Вимкнеш будь-коли в Налаштуваннях',
   'You can change it anytime in Settings.': 'Це можна змінити будь-коли в Налаштуваннях.',
   'Last PR': 'Останній рекорд',
   'Workout running': 'Тренування триває',

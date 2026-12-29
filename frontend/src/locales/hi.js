@@ -2582,11 +2582,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'आपका फ़ोन जाँचेगा कि यह आप हैं (चेहरा, फ़िंगरप्रिंट या पासकोड), फिर खाता हट जाएगा।',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'रेस्ट का खत्म होना कभी न चूकें',
-  'One quick thing': 'बस एक छोटी सी बात',
   'Rest timer, right on the lock screen': 'रेस्ट टाइमर, सीधे लॉक स्क्रीन पर',
   'Training reminders, only if you switch them on': 'ट्रेनिंग रिमाइंडर, सिर्फ़ अगर आप चालू करें',
   'You can change it anytime in your phone’s settings.': 'आप इसे कभी भी अपने फ़ोन की सेटिंग्स में बदल सकते हैं।',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'फ़ोन लॉक होकर जेब में हो तब भी, रेस्ट खत्म होने पर GymOS आपके कंधे पर थपकी दे सकता है।',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'इस स्क्रीन के लिए सही आकार।',
   'Animation quality': 'एनिमेशन की क्वालिटी',
@@ -2683,11 +2681,9 @@ export default {
   'Stop writing to Apple Health?': 'Apple Health में सहेजना बंद करें?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'GymOS ने जो पहले से सहेजा है, वह आपके डेटा के रूप में Apple Health में रह सकता है, या हटाया जा सकता है।',
   'Your workouts in Apple Health': 'आपके वर्कआउट Apple Health में',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS हर वर्कआउट और वज़न Apple Health में सहेज सकता है, और आपकी Apple Watch लिफ्ट करते समय आपकी धड़कन दिखा सकती है।',
   'Workouts and weigh-ins saved to Apple Health': 'वर्कआउट और वज़न Apple Health में',
   'Heart rate per set on your Apple Watch': 'Apple Watch पर हर सेट की धड़कन',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'कानों में AirPods Pro 3 या Powerbeats Pro 2? आपका iPhone हर सेट की धड़कन मापेगा, जब तक आपकी Apple Watch पहले से यह काम न कर रही हो।',
-  'Switch it off anytime in Settings': 'सेटिंग्स में कभी भी बंद करें',
   'You can change it anytime in Settings.': 'आप इसे कभी भी सेटिंग्स में बदल सकते हैं।',
   'Last PR': 'पिछला PR',
   'Workout running': 'वर्कआउट चल रहा है',

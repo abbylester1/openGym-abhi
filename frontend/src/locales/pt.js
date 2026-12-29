@@ -2582,11 +2582,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'O telemóvel confirma que és tu (rosto, impressão digital ou código) e depois a conta é eliminada.',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'Nunca percas o fim de um descanso',
-  'One quick thing': 'Só uma coisa rápida',
   'Rest timer, right on the lock screen': 'Temporizador de descanso, direto no ecrã de bloqueio',
   'Training reminders, only if you switch them on': 'Lembretes de treino, só se os ligares',
   'You can change it anytime in your phone’s settings.': 'Podes mudar isto quando quiseres nas definições do teu telemóvel.',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'O GymOS pode dar-te um toque no ombro quando um descanso acaba, mesmo com o telemóvel bloqueado no bolso.',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'O tamanho certo para este ecrã.',
   'Animation quality': 'Qualidade das animações',
@@ -2683,11 +2681,9 @@ export default {
   'Stop writing to Apple Health?': 'Deixar de guardar no Apple Saúde?',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'O que o GymOS já guardou pode ficar no Apple Saúde como dados teus, ou ser removido.',
   'Your workouts in Apple Health': 'Os teus treinos no Apple Saúde',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'O GymOS pode guardar cada treino e cada pesagem no Apple Saúde, e o teu Apple Watch pode mostrar o teu ritmo cardíaco enquanto treinas.',
   'Workouts and weigh-ins saved to Apple Health': 'Treinos e pesagens no Apple Saúde',
   'Heart rate per set on your Apple Watch': 'Ritmo cardíaco por série no teu Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'AirPods Pro 3 ou Powerbeats Pro 2 nos ouvidos? O teu iPhone mede o ritmo cardíaco de cada série, a não ser que o teu Apple Watch já esteja a tratar disso.',
-  'Switch it off anytime in Settings': 'Desligas quando quiseres nas Definições',
   'You can change it anytime in Settings.': 'Podes mudar isto quando quiseres nas Definições.',
   'Last PR': 'Último recorde',
   'Workout running': 'Treino a decorrer',

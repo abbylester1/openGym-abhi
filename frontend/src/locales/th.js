@@ -2593,11 +2593,9 @@ export default {
   'Your phone checks that it’s you (face, fingerprint or passcode), then the account is deleted.': 'โทรศัพท์จะตรวจสอบว่าเป็นคุณ (ใบหน้า ลายนิ้วมือ หรือรหัสผ่าน) แล้วจึงลบบัญชี',
   // --- first-start permission steps ---
   'Never miss the end of a rest': 'ไม่พลาดตอนพักจบอีกเลย',
-  'One quick thing': 'ขอแป๊บเดียว',
   'Rest timer, right on the lock screen': 'ตัวจับเวลาพัก บนหน้าจอล็อกเลย',
   'Training reminders, only if you switch them on': 'การแจ้งเตือนการฝึก เฉพาะเมื่อคุณเปิดใช้',
   'You can change it anytime in your phone’s settings.': 'เปลี่ยนได้ทุกเมื่อในการตั้งค่าของโทรศัพท์',
-  'GymOS can tap you on the shoulder when a rest is over, even with the phone locked in your pocket.': 'GymOS สะกิดไหล่คุณได้เมื่อหมดเวลาพัก แม้โทรศัพท์จะล็อกอยู่ในกระเป๋า',
   // --- animation quality (store apps) ---
   'A good size for this screen.': 'ขนาดที่เหมาะกับหน้าจอนี้',
   'Animation quality': 'คุณภาพภาพเคลื่อนไหว',
@@ -2694,11 +2692,9 @@ export default {
   'Stop writing to Apple Health?': 'หยุดบันทึกลง Apple Health ไหม',
   'What GymOS already wrote can stay in Apple Health as your data, or be removed from it.': 'สิ่งที่ GymOS บันทึกไว้แล้วจะเก็บไว้ใน Apple Health เป็นข้อมูลของคุณ หรือจะลบออกก็ได้',
   'Your workouts in Apple Health': 'การฝึกของคุณใน Apple Health',
-  'GymOS can save every workout and weigh-in to Apple Health, and your Apple Watch can show your heart rate while you lift.': 'GymOS บันทึกทุกการฝึกและการชั่งน้ำหนักลง Apple Health ได้ และ Apple Watch ของคุณแสดงอัตราการเต้นของหัวใจระหว่างยกได้',
   'Workouts and weigh-ins saved to Apple Health': 'การฝึกและน้ำหนักอยู่ใน Apple Health',
   'Heart rate per set on your Apple Watch': 'อัตราการเต้นของหัวใจแต่ละเซ็ตบน Apple Watch',
   'AirPods Pro 3 or Powerbeats Pro 2 in? Your iPhone measures the heart rate for every set, unless your Apple Watch is already on it.': 'ใส่ AirPods Pro 3 หรือ Powerbeats Pro 2 อยู่ไหม iPhone จะวัดชีพจรให้ทุกเซ็ต เว้นแต่ Apple Watch จะวัดอยู่แล้ว',
-  'Switch it off anytime in Settings': 'ปิดได้ทุกเมื่อในการตั้งค่า',
   'You can change it anytime in Settings.': 'เปลี่ยนได้ทุกเมื่อในการตั้งค่า',
   'Last PR': 'สถิติล่าสุด',
   'Workout running': 'กำลังฝึกอยู่',

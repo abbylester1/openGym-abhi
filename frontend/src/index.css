@@ -1652,6 +1652,14 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .sethead .eff-sp{text-align:center}
 .sethead .ck-sp{width:30px;flex:none}
 .setrow{display:flex;align-items:center;gap:8px;padding:6px 0;position:relative}
+/* Last time's set beside today's (Workout.jsx prevCell). 52px holds "102.5×12"; a longer one
+   ("20 each × 8") takes a second line. Below 375px the row has no room for it, so the line above
+   the card lists the sets there instead. */
+.prevcol{flex:none;width:52px;text-align:center;font-size:min(var(--fs-caption), 13px);line-height:1.2;color:var(--label-2);font-variant-numeric:tabular-nums}
+.prevline{margin:0 0 6px;padding-inline-start:32px;font-size:var(--fs-caption);color:var(--label-2);font-variant-numeric:tabular-nums}
+.refline.has-under .refsets{display:none}
+@media (min-width:375px){.refline.has-col .refsets{display:none}}
+@media (max-width:374px){.prevcol{display:none}}
 .setrow+.setrow::before{
   content:'';position:absolute;inset-inline-start:32px;inset-inline-end:0;top:0;height:var(--hair);background:var(--sep);
 }
@@ -1776,14 +1784,15 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .effpick .effpick-free .stp{flex:none;width:148px}
 .effpick .effpick-free .stp .num{font-size:var(--fs-body);font-weight:600}
 .effpick .effpick-free .stp .num::placeholder{color:var(--label-3);font-weight:500}
-/* A ticked set fades back. Its parts fade, not the row: the number keeps full opacity and is drawn
-   in the faded colours instead, so the set-vs-last arrow and the failure mark on it stay readable
-   (at .45 the light theme's arrow was 2:1). The look is the same as the old row opacity. */
-.setrow.done>*:not(.n){opacity:.6}
-/* .45 left the text at 1.8 to 3.1:1. At .6 the --label text holds 5.7:1 (light) and the units and
-   empty cells, which are --label-2 and would fade to ~2.5:1, take --label so they land the same. */
-.setrow.done .stp .val i,.setrow.done .effcell.is-empty{color:var(--label)}
-.setrow.done .n{background:var(--acc);color:var(--on-acc)}
+/* A ticked set turns green, the way a finished thing does everywhere else in the app, and steps
+   back a little. The tint bleeds to the card's edge without moving the columns. Its parts fade, not
+   the row, so the number keeps full opacity and the set-vs-last arrow and failure mark on it stay
+   readable. */
+.setrow.done{background:rgba(18,183,106,.13);box-shadow:-6px 0 0 rgba(18,183,106,.13),6px 0 0 rgba(18,183,106,.13)}
+.setrow.done>*:not(.n):not(.chk){opacity:.85}
+/* The units, empty cells and last time are --label-2, too faint once faded: --label holds. */
+.setrow.done .stp .val i,.setrow.done .effcell.is-empty,.setrow.done .prevcol{color:var(--label)}
+.setrow.done .n,.setrow.done .chk.on{background:var(--green-ink);color:var(--bg)}
 
 /* Swipe on sets (v1.3.11, components/SwipeRow.jsx). The row slides over two panes: Copy at the
    start of the line, Delete at its end, each as wide as the swipe has gone and zero wide at rest.
@@ -1792,6 +1801,9 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 .swrow.dragging{-webkit-user-select:none;user-select:none}
 /* Plan's lists (v1.3.11): the row is a whole .item card, so the swipe clips to the card's corners */
 .swrow.swrow-item{border-radius:var(--r-card)}
+/* A set row reaches 6px further out each side, so a finished one's green has room around its circles */
+.swrow:has(.setrow,.setrow-side){margin-inline:-6px}
+.swrow:has(.setrow,.setrow-side)>.swfront{padding-inline:6px}
 .swfront{position:relative;z-index:1;background:var(--surface)}
 /* Its own layer only while it moves: on every row it was a layer per set (#431). */
 .swrow.dragging .swfront,.swrow.go-del .swfront,.swrow.go-cp .swfront{will-change:transform}
@@ -3273,6 +3285,11 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 }
 
 /* --- home: today's session row --- */
+/* One extra notice at a time (Home.jsx): putting the first away brings up the next. */
+.home-notes>.card~.card{display:none}
+.today-go{margin-top:10px}
+.today-row.first{margin-top:0}
+.today-week{margin-top:14px}
 .today-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin-top:12px;padding:12px 14px;border-radius:var(--r);background:var(--surface-2);
