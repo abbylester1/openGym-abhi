@@ -3796,13 +3796,21 @@ function WorkoutDetail({ w, close }) {
   }
   const groups = sessionSections(w.entries)
   const grouped = groups.length > 1 || (groups[0] && groups[0].rid && (w.routineIds || []).length > 1)
+  const load = loadOfWorkouts([w])
   return <>
     <h3>{w.name}</h3>
-    <div className="muted small" style={{ marginBottom: 12 }}>{[fmtDate(w.d, true), ...durPart(w.end - w.start), fmtVol(sessionVolume(w, st), st.unit), ...(w.bw ? [fmtWeight(w.bw, st.unit)] : [])].join(' · ')}</div>
+    <div className="muted small" style={{ marginBottom: 12 }}>{fmtDate(w.d, true)}</div>
     {/* Ended by itself (lib/forgotten-workout.js): said so, with Reopen for 24 hours. */}
     <AutoEndedNote w={w} close={close} />
     {/* Circuits, AMRAPs, EMOMs and intervals: the score and the round times (lib/circuit.js). */}
     <CircuitResults w={w} />
+    {/* The finish sheet's numbers and muscle map, kept with the workout. */}
+    <div className="tiles wd-sum">
+      {[[t('Duration'), durPart(w.end - w.start)[0]], [t('Volume'), fmtVol(sessionVolume(w, st), st.unit)],
+        [t('Sets'), setsDone(w)], [t('Body weight'), w.bw && fmtWeight(w.bw, st.unit)]]
+        .filter(([, v]) => v).map(([l, v]) => <div key={l} className="tile"><div className="l">{l}</div><div className="v v-sm">{v}</div></div>)}
+    </div>
+    {Object.keys(load).length > 0 && <div style={{ marginBottom: 14 }}><BodyMap load={load} body={st.body} /></div>}
     {grouped ? groups.map(g => {
       const r = g.rid ? st.routines.find(x => x.id === g.rid) : null
       const items = g.items.map(i => w.entries[i])

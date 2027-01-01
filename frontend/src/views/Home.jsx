@@ -17,8 +17,8 @@ import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
 import QueueRow from '../components/QueueRow.jsx'
 import MiniBodyMap from '../components/MiniBodyMap.jsx'
-import { queueOf, queueView, weekTally, pinState } from '../lib/queue.js'
-import { workoutsLeft } from '../lib/week-left.js'
+import { queueOf, queueView, pinState } from '../lib/queue.js'
+import { weekPlan, workoutsLeft } from '../lib/week-left.js'
 import { WeeklySetsHomeLine } from '../components/WeeklySets.jsx'
 import { RecapHomeCard } from '../components/Recap.jsx'
 import { scheduleModeOf } from '../lib/rotation.js'
@@ -112,8 +112,8 @@ export default function Home() {
   // On a rest day, saying when you train next beats leaving the row as a full stop.
   const next = !S.active && !todayRoutines.length && !(rotating && !plannerQueue) ? nextTrainingDay(S, todayISO()) : null
   // The streak card's fraction: this calendar week's workouts over the weekdays with a plan, or,
-  // in a coach week, the queue's sessions and your own days together (lib/queue.js weekTally).
-  const tally = weekTally(S, todayISO())
+  // in a coach week, the queue's sessions and your own days together (lib/week-left.js weekPlan).
+  const tally = weekPlan(S, todayISO())
   const { done: doneThisWeek, planned: plannedPerWeek } = tally
   const left = workoutsLeft(S, todayISO())
   // The streak with its best run and freezes (lib/streak.js), read back from the workouts.

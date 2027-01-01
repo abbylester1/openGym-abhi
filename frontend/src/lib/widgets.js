@@ -32,8 +32,8 @@ import { levelOf } from './levels.js'
 import { challengesOn, monthChallenges, progressOf } from './challenges.js'
 import { challengeTitle, challengeCount, doneLine } from './challenge-copy.js'
 import { deriveSessionName } from './session-merge.js'
-import { queueOf, weekTally } from './queue.js'
-import { workoutsLeft } from './week-left.js'
+import { queueOf } from './queue.js'
+import { weekPlan, workoutsLeft } from './week-left.js'
 import { todayISO, isoOf, fmtNum, weekStartOf, startOfWeek, weekKey, exerciseNameText } from './format.js'
 import { accentPair, accentValue } from './accent.js'
 import { speedUnitOf } from './speed.js'
@@ -217,7 +217,7 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
   const days = []
   for (let i = 0; i < WIDGET_DAYS; i++) days.push(dayOf(st, shift(today, i), today))
   let week = { done: 0, planned: 0 }
-  try { week = weekTally(st, today) } catch { /* the widget shows no fraction then */ }
+  try { week = weekPlan(st, today) } catch { /* the widget shows no fraction then */ }
   const streakX = streakOf(st, today)
   const streak = streakX.current
   const ws = weekStartOf(st)

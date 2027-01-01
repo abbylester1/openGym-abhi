@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { workoutsLeft, weekTargetOf } from './week-left.js'
+import { weekPlan, workoutsLeft, weekTargetOf } from './week-left.js'
 
 // 2026-10-28 is a Wednesday; the week (Monday start) runs 26 Oct to 1 Nov.
 const TODAY = '2026-10-28'
@@ -19,7 +19,9 @@ describe('workouts left this week (#753)', () => {
   test('today’s planned routine still open is never "all done", however many came before (QA2 1.4.5)', () => {
     // Mon A, Tue B and Wed C planned; Mon, Tue and an extra on Mon already reach the count of 3.
     const S = base({ week: { 1: ['A'], 2: ['B'], 3: ['C'] }, workouts: [wk('2026-10-26'), wk('2026-10-26', 'B'), wk('2026-10-27', 'B')] })
-    expect(workoutsLeft(S, TODAY)).toEqual({ left: 1, of: 3, done: 3 })
+    expect(workoutsLeft(S, TODAY)).toEqual({ left: 1, of: 4, done: 3 })
+    // The streak card's fraction says the same: 3 of 4 done, not 3 of 3.
+    expect(weekPlan(S, TODAY)).toEqual({ done: 3, planned: 4 })
     // Today's Legs logged: done for real.
     expect(workoutsLeft({ ...S, workouts: [...S.workouts, wk(TODAY, 'C')] }, TODAY).left).toBe(0)
     // Today moved to rest: nothing open.

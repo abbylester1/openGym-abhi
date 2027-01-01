@@ -38,6 +38,15 @@ describe('workouts left this week on Home (#753)', () => {
     mountWith({ week: { 1: ['A'] }, workouts: [{ id: 'w', d: todayISO(), start: Date.now(), name: 'Push', routineIds: ['A'], entries: [] }] })
     expect(line()).toBe('All done this week. Nice.')
   })
+  it('a workout added to a free day after the plan is done: both cards agree', () => {
+    const planned = (new Date(todayISO() + 'T12:00:00').getDay() + 1) % 7
+    mountWith({
+      week: { [planned]: ['A'] }, dayPlan: { [todayISO()]: 'B' },
+      workouts: [{ id: 'w', d: todayISO(), start: Date.now(), name: 'Push', routineIds: ['A'], entries: [] }],
+    })
+    expect(line()).toBe('1 of 2 left this week')
+    expect(host.querySelector('.streak-card').textContent).toContain('1 / 2 this week')
+  })
   it('says nothing without a plan', () => {
     mountWith({})
     expect(line()).toBeUndefined()
