@@ -10,14 +10,14 @@
 
 /* status pill: a word and a colour, never a paragraph */
 .adm-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;
   font-size:.7812rem;font-weight:600;letter-spacing:-.004em;line-height:1.5;white-space:nowrap;
   background:var(--surface-2);color:var(--label-2)
 }
 .adm-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
-.adm-pill.ok{background:rgba(48,209,88,0.16);background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.adm-pill.ok{background:rgba(48,209,88,0.16);background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green-ink)}
 .adm-pill.warn{background:rgba(255,214,10,0.18);background:color-mix(in srgb,var(--yellow) 18%,transparent);color:var(--yellow)}
-.adm-pill.bad{background:rgba(255,69,58,0.16);background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.adm-pill.bad{background:rgba(255,69,58,0.16);background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red-ink)}
 .adm-pill.acc{background:var(--acc-soft);color:var(--acc-ink)}
 
 /* the one-line "what state is this in" under the card title */
@@ -56,7 +56,7 @@
 .adm-chips{display:flex;flex-wrap:wrap;gap:8px}
 .adm-chips .chip{min-height:38px;display:inline-flex;align-items:center;gap:7px}
 .adm-chip-key{
-  font-size:.6562rem;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:999px;
+  font-size:.6562rem;font-weight:700;letter-spacing:.02em;padding:1px 6px;border-radius:99px;
   background:var(--acc-soft);color:var(--acc-ink)
 }
 .chip.on .adm-chip-key{background:rgba(0,0,0,.18);color:inherit}
@@ -104,7 +104,7 @@
 /* the two daily-limit numbers: a real field, not the browser's white default box */
 .adm-kv .v input{
   width:84px;min-height:40px;padding:6px 10px;text-align:right;font-size:var(--fs-callout);font-weight:600;
-  border:0;border-radius:10px;background:var(--surface-2);color:var(--label);outline:none;
+  border:0;border-radius:var(--r);background:var(--surface-2);color:var(--label);outline:none;
   -moz-appearance:textfield;appearance:textfield
 }
 .adm-kv .v input::-webkit-outer-spin-button,.adm-kv .v input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -118,15 +118,15 @@
 /* users list rows with a copy affordance for invite codes */
 .adm-code{
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;letter-spacing:.08em;
-  background:var(--surface-2);padding:4px 9px;border-radius:8px;font-size:.875rem
+  background:var(--surface-2);padding:4px 9px;border-radius:var(--r-sm);font-size:.875rem
 }
-.adm-iconbtn{width:44px;height:44px;border-radius:12px;font-size:var(--fs-body)}
+.adm-iconbtn{width:44px;height:44px;border-radius:var(--r);font-size:var(--fs-body)}
 .adm-empty{color:var(--label-3);font-size:.8438rem;padding:10px 2px}
 
 /* ---------- the Coach before setup: a pitch, not a form ---------- */
 .adm-hero{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 2px 2px}
 .adm-hero-av{
-  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.625rem;
+  width:52px;height:52px;border-radius:var(--r-lg);display:grid;place-items:center;font-size:1.625rem;
   background:linear-gradient(135deg,var(--acc),var(--acc));background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,var(--teal)));
   color:var(--on-acc);margin-bottom:8px;box-shadow:0 8px 24px -8px var(--acc);box-shadow:0 8px 24px -8px color-mix(in srgb,var(--acc) 55%,transparent)
 }
@@ -154,8 +154,8 @@
 /* a finished step's summary reads as a receipt, not a control */
 .adm-step.done>summary .adm-step-t span{color:var(--acc-ink)}
 /* The setup token's risk and the cheap-key tips (AdminCoach.jsx, sub-connect-146). */
-.adm-risk{display:flex;gap:8px;align-items:flex-start;margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);background:color-mix(in srgb,var(--orange) 14%,transparent);font-size:var(--fs-footnote);line-height:1.45;color:var(--label)}
-.adm-risk svg{flex:none;color:var(--orange);margin-top:2px}
+.adm-risk{display:flex;gap:8px;align-items:flex-start;margin:6px 0 10px;padding:10px 12px;border-radius:var(--r);background:var(--surface-2);background:color-mix(in srgb,var(--orange) 14%,transparent);font-size:var(--fs-footnote);line-height:1.45;color:var(--label)}
+.adm-risk svg{flex:none;color:var(--orange-ink);margin-top:2px}
 .adm-tip{display:flex;gap:8px;align-items:flex-start}
 .adm-tip svg{flex:none;color:var(--yellow);margin-top:2px}
-.adm-tip a{color:var(--acc)}
+.adm-tip a{color:var(--acc-ink)}

@@ -46,6 +46,16 @@ describe('WorkoutDetail — repeat today', () => {
   })
   afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) }) })
 
+  it('names every number of the workout and draws its muscle map', () => {
+    const saved = { ...workout(), end: 3600001, bw: 78.4 }
+    const host = (workoutDetailSheet(saved), renderTop())
+    const tiles = [...host.querySelectorAll('.wd-sum .tile')].map(x => [...x.children].map(c => c.textContent))
+    expect(tiles.map(x => x[0])).toEqual(['Duration', 'Volume', 'Sets', 'Body weight'])
+    expect(tiles[2][1]).toBe('4')
+    expect(tiles[3][1]).toContain('78.4')
+    expect(host.querySelector('.bodymap')).not.toBe(null)
+  })
+
   it('starts a freestyle session today from this workout and leaves the record alone', () => {
     const saved = workout()
     useStore.setState(s => ({ S: { ...s.S, workouts: [saved] } }))

@@ -69,10 +69,11 @@ describe('the choice', () => {
 describe('during workouts', () => {
   const oct = local(2026, 10, 25), may = local(2026, 5, 3)
   it('on by default while the theme shows, off when switched off, never out of season', () => {
-    expect(seasonInWorkout({}, oct)).toBe(true)
+    expect(seasonInWorkout({}, oct)).toBe(false)
+    expect(seasonInWorkout({ seasonal: { halloweenWorkout: true } }, oct)).toBe(true)
     expect(seasonInWorkout({ seasonal: { halloweenWorkout: false } }, oct)).toBe(false)
     expect(seasonInWorkout({}, may)).toBe(false)
-    expect(seasonInWorkout({ seasonal: { halloween: 'off' } }, oct)).toBe(false)
+    expect(seasonInWorkout({ seasonal: { halloween: 'off', halloweenWorkout: true } }, oct)).toBe(false)
   })
 })
 
@@ -154,7 +155,8 @@ describe('the Christmas window', () => {
     expect(seasonAccent({ seasonal: { christmasColors: true } }, jul)).toBe(null)
     // Halloween's colours chosen in October do not leak into December
     expect(seasonAccent({ seasonal: { halloweenColors: true } }, dec)).toBe(null)
-    expect(seasonInWorkout({}, dec)).toBe(true)
+    expect(seasonInWorkout({}, dec)).toBe(false)
+    expect(seasonInWorkout({ seasonal: { christmasWorkout: true } }, dec)).toBe(true)
     expect(seasonInWorkout({ seasonal: { christmasWorkout: false } }, dec)).toBe(false)
   })
 

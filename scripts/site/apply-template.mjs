@@ -10,7 +10,7 @@ import { applyRef, applyFooter } from './ref-template.mjs'
 
 const web = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'website')
 const check = process.argv.includes('--check')
-const BRAND_DL = `  <div class="ref-toc-dl"><a class="ref-btn" href="brand/kit/opengym-brand-kit.zip" download>Download the kit</a><a class="ref-more" href="brand/kit/opengym-brand-guidelines.pdf">Guidelines as PDF</a></div>\n`
+const BRAND_DL = `  <div class="ref-toc-dl"><a class="ref-btn" href="brand/kit/gymos-brand-kit.zip" download>Download the kit</a><a class="ref-more" href="brand/kit/gymos-brand-guidelines.pdf">Guidelines as PDF</a></div>\n`
 const PAGES = {
   'index.html': html => applyFooter(html),
   'docs.html': html => applyRef(html),

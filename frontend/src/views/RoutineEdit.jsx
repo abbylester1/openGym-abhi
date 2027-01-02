@@ -543,7 +543,7 @@ export default function RoutineEdit() {
 
     {missingCount > 0 && <div className="card" style={{ marginBottom: 16, borderColor: 'var(--orange)' }}>
       <div className="row" style={{ gap: 8, alignItems: 'center' }}>
-        <Icon name="warning" style={{ color: 'var(--orange)' }} />
+        <Icon name="warning" style={{ color: 'var(--orange-ink)' }} />
         <div className="small">{t('{0} of {1} exercises need equipment outside "{2}"', missingCount, r.ex.length, profile.name)}</div>
       </div>
     </div>}
@@ -645,7 +645,7 @@ export default function RoutineEdit() {
         update(s => { s.routines.push(copy) })
         nav('/plan/r/' + copy.id)
       }}><Icon name="copy" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Copy routine')}</span></span></button>
-      {/* A link a friend taps to add this routine to their own openGym (components/RoutineShare.jsx). */}
+      {/* A link a friend taps to add this routine to their own GymOS (components/RoutineShare.jsx). */}
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={() => shareRoutineSheet(r)}><Icon name="share" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Share with a friend')}</span></span></button>
       <button type="button" className="lrow tap" disabled={!r.ex.length} onClick={printRoutine}><Icon name="download" className="re-act-i" /><span className="lrow-m"><span className="lrow-t">{t('Print / Save as PDF')}</span></span></button>
     </div>

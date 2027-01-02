@@ -186,7 +186,7 @@ export const isHardSet = s => { const r = rirOf(s); return r != null && r <= HAR
 // the band it falls in, so the flexibility of a free number is never lost.
 export const EFFORT_BANDS = [
   { rir: 0, max: 0.25, color: 'var(--purple)', feel: 'Nothing left, went to failure', cardioFeel: 'All out, nothing left' },
-  { rir: 0.5, max: 0.75, color: 'var(--red)', feel: 'Maybe half a rep left', cardioFeel: 'Nearly all out' },
+  { rir: 0.5, max: 0.75, color: 'var(--coral)', feel: 'Maybe half a rep left', cardioFeel: 'Nearly all out' },
   { rir: 1, max: 1.5, color: 'var(--orange)', feel: 'One more rep in the tank', cardioFeel: 'Very hard, one word at a time' },
   { rir: 2, max: 2.5, color: 'var(--yellow)', feel: 'Two more reps', cardioFeel: 'Hard, short sentences only' },
   { rir: 3, max: 3.5, color: 'var(--green)', feel: 'Three more reps', cardioFeel: 'Working, but steady' },

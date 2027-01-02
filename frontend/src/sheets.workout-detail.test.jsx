@@ -53,8 +53,14 @@ describe('workout detail', () => {
       { id: lifts[0], target: { mode: 'reps' }, sets: [done(100, 8, { type: 'dropset', drops: [{ w: 80, r: 6 }, { w: 60, r: 5 }] })] },
       { id: lifts[1], target: { mode: 'reps' }, sets: [done(60, 16, { type: 'restpause', clusters: [{ r: 4, restSec: 15 }, { r: 2, restSec: 15 }] })] },
     ]))
-    const rows = [...mountTopSheet().querySelectorAll('.wd-ex .ss')].map(el => el.textContent)
-    expect(rows).toEqual(['100×8 ↘ 80×6 ↘ 60×5', '60×10+4+2'])
+    const host = mountTopSheet()
+    expect([...host.querySelectorAll('.wd-ex .ss')].map(el => el.textContent)).toEqual(['1 set · 8 reps · 100 kg', '1 set · 16 reps · 60 kg'])
+    const open = i => {
+      act(() => host.querySelectorAll('.wd-ex .tap-main')[i].click())
+      return [...mountTopSheet().querySelectorAll('.ex-here tbody td:not(.m)')].map(el => el.textContent)
+    }
+    expect(open(0)).toEqual(['100×8 ↘ 80×6 ↘ 60×5'])
+    expect(open(1)).toEqual(['60', '10+4+2'])
   })
 
   it('keeps a superset together under one label, in a flat and in a combined workout', () => {
@@ -98,7 +104,9 @@ describe('workout detail', () => {
     expect(useUI.getState().sheets).toHaveLength(2)
     const history = mountTopSheet()
     expect(history.textContent).toContain('Exercise history')
-    expect(history.textContent).toContain('60×5')
+    expect([...history.querySelectorAll('.ex-here tbody td:not(.m)')].map(el => el.textContent)).toEqual(['60', '5'])
+    // the same session is not listed a second time below
+    expect(history.querySelectorAll('.settable')).toHaveLength(1)
   })
 
   it('opens the exercise\'s description from its thumbnail, not the history (#805)', () => {
@@ -184,7 +192,7 @@ describe('export as .fit', () => {
     const option = workoutOption(host, 'Export as .fit file')
     await act(async () => { option.click() })
     expect(clicked).toHaveLength(1)
-    expect(clicked[0]).toMatch(/^opengym-2026-09-15-\d{4}\.fit$/)
+    expect(clicked[0]).toMatch(/^gymos-2026-09-15-\d{4}\.fit$/)
     const bytes = new Uint8Array(await blobs[0].arrayBuffer())
     expect(String.fromCharCode(...bytes.slice(8, 12))).toBe('.FIT')
     expect(toast).toHaveBeenCalledWith('Saved. Garmin Connect can take it from here.')

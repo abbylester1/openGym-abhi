@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["234L56UV8V.ch.opengym.app"],
+        "appIDs": ["234L56UV8V.com.abbylester.gymos"],
         "components": [
           { "/": "/nfc", "comment": "NFC stickers" },
           { "/": "/nfc/*" },

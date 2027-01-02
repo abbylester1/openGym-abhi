@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { setTrend, setTrendsFor, lastTimeBefore, trendGlyph, trendLabel, setTrendOn } from './set-trend.js'
+import { setTrend, setTrendsFor, prevSetsFor, lastTimeBefore, trendGlyph, trendLabel, setTrendOn } from './set-trend.js'
 
 const set = (w, r, extra = {}) => ({ w, r, done: true, ...extra })
 
@@ -91,5 +91,20 @@ describe('labels and the switch', () => {
   test('on unless switched off', () => {
     expect(setTrendOn({})).toBe(true)
     expect(setTrendOn({ setTrend: false })).toBe(false)
+  })
+})
+
+describe('prevSetsFor', () => {
+  const S1 = { w: 60, r: 10, done: true }, S2 = { w: 60, r: 8, done: true }
+  const reps = { mode: 'reps' }
+  test('lines work sets up by number, done or not, and leaves warm-ups and extra rows empty', () => {
+    const last = { target: reps, sets: [{ w: 20, r: 10, warmup: true, done: true }, S1, S2] }
+    const entry = { id: 'x', target: reps, sets: [{ w: 30, r: 5, warmup: true }, { w: 60, r: 0 }, S2, { w: 60, r: 0 }] }
+    expect(prevSetsFor(entry, last)).toEqual([null, S1, S2, null])
+  })
+  test('has nothing to say without a last time, or when it was logged another way', () => {
+    const entry = { id: 'x', target: { mode: 'time' }, sets: [{ sec: 30 }] }
+    expect(prevSetsFor(entry, null)).toEqual([null])
+    expect(prevSetsFor(entry, { target: reps, sets: [S1] })).toEqual([null])
   })
 })

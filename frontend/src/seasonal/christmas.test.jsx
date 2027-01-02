@@ -101,6 +101,20 @@ describe('Santa and his reindeer', () => {
     expect(host.querySelector('.xm-flight')).toBeNull()           // one pass, then gone
   })
 
+  // Snow and sleigh once shared a React key: copies of the snow piled up and stayed through a workout.
+  it('leaves one snowfall alone, and both go when a workout starts', async () => {
+    timers()
+    const m = await load()
+    m._resetFlightForTests()
+    render(<m.Layer hidden={false} fresh />)
+    act(() => { vi.advanceTimersByTime(11000) })
+    act(() => { window.dispatchEvent(new Event('pointerdown')) })
+    expect(host.querySelector('.xm-flight')).not.toBeNull()
+    expect(host.querySelectorAll('.xm-flake')).toHaveLength(12)
+    render(<m.Layer hidden fresh />)
+    expect(host.innerHTML).toBe('')
+  })
+
   it('a touch anywhere and he steps aside at once', async () => {
     timers()
     const m = await load()
@@ -114,7 +128,7 @@ describe('Santa and his reindeer', () => {
     expect(host.querySelector('.xm-flight')).toBeNull()
   })
 
-  it('not again within a minute and a half, however many screens; then again on the next one', async () => {
+  it('not again within half an hour, however many screens; then again on the next one', async () => {
     timers()
     const m = await load()
     m._resetFlightForTests()
@@ -124,7 +138,7 @@ describe('Santa and his reindeer', () => {
     visit('#/stats')
     act(() => { vi.advanceTimersByTime(11000) })
     expect(host.querySelector('.xm-flight')).toBeNull()
-    act(() => { vi.advanceTimersByTime(90000) })
+    act(() => { vi.advanceTimersByTime(m.FLIGHT_GAP_MS) })
     visit('#/plan')
     act(() => { vi.advanceTimersByTime(11000) })
     expect(host.querySelector('.xm-flight')).not.toBeNull()
@@ -245,7 +259,7 @@ describe('the spots', () => {
   it('Santa hat, holly, trees, a gingerbread house, baubles, gingerbread and snowman: all decoration, none in the way', async () => {
     const { Deco } = await load()
     render(<>{['streak-flame', 'home-hero', 'home-streak', 'plan-card', 'rest-timer', 'empty', 'stats-hdr', 'stats-tile', 'stats-heatmap', 'stats-web', 'stats-peek', 'workout-hdr', 'finish'].map(s => <Deco key={s} spot={s} />)}</>)
-    for (const sel of ['.xm-hat', '.xm-holly', '.xm-peek-house', '.xm-peek-home [data-snowman], [data-snowman]', '.xm-canesvg', '.xm-wlights', '.xm-reststar', '.xm-plandeco', '.xm-lights', '.xm-baubles', '.xm-ginger-hang', '.xm-peek-snowman', '.xm-wcorner', '.xm-wtree', '.xm-finish']) {
+    for (const sel of ['.xm-hat', '.xm-holly', '.xm-peek-house', '[data-snowman]', '.xm-canesvg', '.xm-wlights', '.xm-reststar', '.xm-plandeco', '.xm-lights', '.xm-baubles', '.xm-ginger-hang', '.xm-peek-snowman', '.xm-wcorner', '.xm-wtree', '.xm-finish']) {
       const el = host.querySelector(sel)
       expect(el, sel).not.toBeNull()
       expect(el.closest('[aria-hidden="true"]'), sel).not.toBeNull()

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* The alternate home-screen icons (Settings → Look & Home → App icon), drawn from
- * src/lib/app-icon-variants.js and the dumbbell in resources/icon.svg.
+ * src/lib/app-icon-variants.js and the three bars in resources/icon.svg.
  *
- * The glyph is five rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
+ * The glyph is three rectangles, so this draws them itself (4x4 to 8x8 samples per pixel for the
  * edges) and writes the PNGs with node:zlib: no sharp or resvg to install, and the same bytes on
  * every machine, which the test checks. A variant with `art` (Halloween) is a hand-made SVG
  * instead, drawn by the small renderer below (rect, circle, line, polyline, polygon, one radial
@@ -16,8 +16,8 @@
  *   android/app/src/main/res/drawable/ic_launcher_monochrome.xml  the glyph alone, for Android 13's
  *                                                             themed icons (Material You, #311); every
  *                                                             adaptive icon names it, the default too
- * The default icon keeps the files @capacitor/assets made for it (docs/MOBILE.md); only its
- * preview comes from here.
+ * The default icon and the native splash screens are drawn from resources/icon.svg too, under the
+ * file names @capacitor/assets gave them, and so are the watch apps' icons.
  *
  * Usage: node scripts/app-icons.mjs            write everything
  *        node scripts/app-icons.mjs --check    exit 1 when a committed file differs from a fresh draw */
@@ -26,6 +26,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { APP_ICON_VARIANTS } from '../src/lib/app-icon-variants.js'
+
+/** The page's own colour in the light theme (src/gymos-theme.css --bg): splash and boot screen. */
+export const SPLASH_BG = '#f6f8fa'
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const RES = 'android/app/src/main/res'
@@ -120,7 +123,11 @@ export function scene(svg) {
     if (!self) throw new Error(`app icon art: <${name}> must close itself`)
     if (name === 'rect') {
       const x = num(a, 'x'), y = num(a, 'y'), w = num(a, 'width'), h = num(a, 'height')
-      shapes.push({ box: [x, y, x + w, y + h], hit: (px, py) => px >= x && px < x + w && py >= y && py < y + h, color: paint(a.fill) })
+      const rx = num(a, 'rx')
+      // inside the box, and within rx of the rectangle shrunk by rx (the rounded corners)
+      const hit = (px, py) => px >= x && px < x + w && py >= y && py < y + h &&
+        (px - Math.min(Math.max(px, x + rx), x + w - rx)) ** 2 + (py - Math.min(Math.max(py, y + rx), y + h - rx)) ** 2 <= rx * rx
+      shapes.push({ box: [x, y, x + w, y + h], hit, color: paint(a.fill) })
     } else if (name === 'circle') {
       const cx = num(a, 'cx'), cy = num(a, 'cy'), r = num(a, 'r')
       shapes.push({ box: [cx - r, cy - r, cx + r, cy + r], hit: (px, py) => (px - cx) ** 2 + (py - cy) ** 2 <= r * r, color: paint(a.fill) })
@@ -161,6 +168,10 @@ export function scene(svg) {
 /** A hand-made icon `size` px square, 4x4 samples per pixel: opaque (iOS, Android square and
  *  adaptive layer), or cut to a circle with alpha at the edge (Android round). */
 export function drawArt(svg, size, { round = false } = {}) {
+  return png(size, size, paintArt(svg, size, { round }), round ? 4 : 3)
+}
+
+function paintArt(svg, size, { round = false } = {}) {
   const shapes = scene(svg)
   const k = 4, scale = 512 / size
   const ch = round ? 4 : 3
@@ -190,7 +201,18 @@ export function drawArt(svg, size, { round = false } = {}) {
       if (round) out[o + 3] = Math.round(255 * inside / (k * k))
     }
   }
-  return png(size, size, out, ch)
+  return out
+}
+
+/** A splash screen: the logo's rounded tile in the middle of a plain page. */
+export function drawSplash(w, h, icon = readFileSync(join(ROOT, 'resources/icon.svg'), 'utf8')) {
+  const bg = rgb(SPLASH_BG), out = Buffer.alloc(w * h * 3)
+  for (let i = 0; i < out.length; i++) out[i] = bg[i % 3]
+  const n = Math.round(Math.min(w, h) * 0.14)
+  const tile = paintArt(icon.replace('<rect width="512" height="512"', `<rect width="512" height="512" fill="${SPLASH_BG}"/><rect width="512" height="512" rx="117"`), n)
+  const x = (w - n) >> 1, y = (h - n) >> 1
+  for (let r = 0; r < n; r++) tile.copy(out, ((y + r) * w + x) * 3, r * n * 3, (r + 1) * n * 3)
+  return png(w, h, out, 3)
 }
 
 // --- PNG, the bare minimum: IHDR, one IDAT, IEND; filter 0 on every row ---
@@ -221,7 +243,7 @@ export function pngInfo(buf) {
 }
 
 const svgOf = (v, rects) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
-  <!-- openGym app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
+  <!-- GymOS app icon "${v.id}", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
   <rect width="512" height="512" fill="${v.bg}"/>
   <g fill="${v.fg}">
 ${rects.map(([x, y, w, h]) => `    <rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('\n')}
@@ -278,13 +300,44 @@ const iosContents = `{
 }
 `
 
+// Android's splash, by folder: portrait and landscape per density, day and night alike (the app
+// starts in its light theme whatever the phone's).
+const SPLASH = { ldpi: [240, 320], mdpi: [320, 480], hdpi: [480, 800], xhdpi: [720, 1280], xxhdpi: [960, 1600], xxxhdpi: [1280, 1920] }
+
+function defaultFiles(v) {
+  const out = []
+  const set = 'ios/App/App/Assets.xcassets'
+  let big = null
+  const icon = () => (big ??= draw(v, IOS_SIZE))
+  out.push([`${set}/AppIcon.appiconset/AppIcon-512@2x.png`, icon])
+  out.push(['ios/App/Watch/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png', icon])
+  for (const [dpi, f] of Object.entries(DENSITIES)) {
+    const dir = `${RES}/mipmap-${dpi}/ic_launcher`
+    out.push([`${dir}.png`, () => draw(v, Math.round(48 * f))])
+    out.push([`${dir}_round.png`, () => draw(v, Math.round(48 * f), { round: true })])
+    out.push([`${dir}_foreground.png`, () => draw(v, Math.round(108 * f))])
+    out.push([`${dir}_background.png`, () => draw({ bg: v.bg, fg: v.fg }, Math.round(108 * f), { rects: [] })])
+  }
+  let ios = null
+  for (const s of [1, 2, 3]) for (const dark of ['', '-dark']) {
+    out.push([`${set}/Splash.imageset/Default@${s}x~universal~anyany${dark}.png`, () => (ios ??= drawSplash(2732, 2732))])
+  }
+  for (const night of ['', 'night-']) for (const [dpi, [w, h]] of Object.entries(SPLASH)) {
+    out.push([`${RES}/drawable-port-${night}${dpi}/splash.png`, () => drawSplash(w, h)])
+    out.push([`${RES}/drawable-land-${night}${dpi}/splash.png`, () => drawSplash(h, w)])
+  }
+  out.push([`${RES}/drawable/splash.png`, () => drawSplash(320, 480)])
+  out.push([`${RES}/drawable-night/splash.png`, () => drawSplash(320, 240)])
+  return out
+}
+
 /** Every file this script owns, as [path relative to frontend/, () => contents]: drawn on demand. */
 export function files(rects = glyph()) {
   const out = []
   const colors = []
   for (const v of APP_ICON_VARIANTS) {
     out.push([`public/app-icons/${v.id}.png`, () => draw(v, PREVIEW, { rects })])
-    if (v.id === 'default') continue
+    if (v.id === 'default') { out.push(...defaultFiles(v)); continue }
     if (!v.art) out.push([`resources/icons/${v.id}.svg`, () => svgOf(v, rects)])
     const set = `ios/App/App/Assets.xcassets/${v.ios}.appiconset`
     out.push([`${set}/Contents.json`, () => iosContents])

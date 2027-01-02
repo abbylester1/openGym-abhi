@@ -133,6 +133,10 @@ function fold(base, set, formula) {
   }
 }
 
+/** `base` with the done sets of `entry` down to row `i`, for the line before that row: a record set earlier today is the one to beat. */
+export const baselineAt = (entry, i, base, formula = DEFAULT_FORMULA) =>
+  (base?.any ? doneSets({ ...entry, sets: entry.sets.slice(0, i + 1) }).reduce((b, s) => fold(b, s, formula), base) : base)
+
 /**
  * The record kinds of every set of `entry`, by row index: an array as long as `entry.sets`, each
  * an array of kinds (empty for none). A per-side row lists the kinds either side set. Rows are
@@ -253,9 +257,9 @@ export function repRecordTable(S, exId, { as = 'as', formula = DEFAULT_FORMULA, 
 export function recordHintText(hint) {
   if (!hint) return null
   const parts = []
-  if (hint.record.includes('weight')) parts.push(t('Heavier than ever. No pressure.'))
+  if (hint.record.includes('weight')) parts.push(t('Heaviest set yet'))
   else if (hint.record.includes('reps')) parts.push(t('These reps would be a record'))
   else if (hint.moreReps != null) parts.push(tn('{0} more rep for a record at this weight', '{0} more reps for a record at this weight', hint.moreReps))
-  if (hint.pct != null) parts.push(hint.pct > 100 ? t('Beats your best e1RM') : t('{0}% of your best e1RM', hint.pct))
+  if (hint.pct != null) parts.push(hint.pct > 100 ? t('Best estimated max') : t('{0}% of your best estimated max', hint.pct))
   return parts.length ? parts.join(' · ') : null
 }

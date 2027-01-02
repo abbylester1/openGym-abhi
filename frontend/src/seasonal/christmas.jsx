@@ -219,12 +219,12 @@ if (typeof document !== 'undefined') {
   })
 }
 
-/* Santa's flight: an occasional pass of the whole team across the screen, over the page but under
-   every bar and sheet, letting taps through and fading away at the first touch. At
+/* Santa's flight: an occasional pass of the whole team across the screen, behind the cards and
+   the words like the snow, letting taps through and fading away at the first touch. At
    most one per screen visit, a few seconds after it opens, and never again within FLIGHT_GAP_MS,
    so it stays a treat and not a screensaver. Never on the workout screen, never with reduced
    motion, never while the app is in the background. */
-export const FLIGHT_GAP_MS = 90 * 1000
+export const FLIGHT_GAP_MS = 30 * 60 * 1000
 export const FLIGHT_PAUSE_MS = 6000
 let lastFlight = 0
 export const _resetFlightForTests = () => { lastFlight = 0 }
@@ -281,9 +281,9 @@ export function Layer({ hidden, fresh, workout }) {
   }, [show, tint])
   const spark = useSetSparkle(hidden && !!workout)
   return <>
-    {spark && <SetSparkle key={spark.n} at={spark} />}
-    {snow > 0 && show && !reducedMotion() && <Snow key={snow} few={hidden} onGone={() => setSnow(0)} />}
-    {flight > 0 && !hidden && <div key={flight} className={'xm-flight' + (leaving ? ' xm-leave' : '')} aria-hidden="true"
+    {spark && <SetSparkle key={'spark' + spark.n} at={spark} />}
+    {snow > 0 && show && !reducedMotion() && <Snow key={'snow' + snow} few={hidden} onGone={() => setSnow(0)} />}
+    {flight > 0 && !hidden && <div key={'flight' + flight} className={'xm-flight' + (leaving ? ' xm-leave' : '')} aria-hidden="true"
       onAnimationEnd={e => { if (e.target === e.currentTarget) setFlight(0) }}
       onTransitionEnd={e => { if (e.target === e.currentTarget && leaving) setFlight(0) }}><SantaTeam /></div>}
   </>
@@ -358,8 +358,7 @@ function art(spot) {
     case 'header-bats': return <Lights />
     // Home: holly in the hero's corner, a gingerbread house peeking over its top edge.
     case 'home-hero': return <><Holly className="xm-holly-br" />
-      <span className="xm-peek xm-peek-house" aria-hidden="true"><span className="xm-pk"><GingerHouse /></span></span>
-      <span className="xm-peek xm-peek-snowman xm-peek-home" aria-hidden="true" data-snowman><span className="xm-pk"><Snowman wave /></span></span></>
+      <span className="xm-peek xm-peek-house" aria-hidden="true"><span className="xm-pk"><GingerHouse /></span></span></>
     case 'home-streak': return <><PeekPresent /><span className="xm-peek xm-peek-mini" aria-hidden="true"><span className="xm-pk"><DecoTree /></span></span></>
     case 'streak-flame': return <FlameHat />
     case 'home-advent': return <><IconSuggest /><AdventCard /></>
@@ -568,7 +567,7 @@ function IconSuggest() {
       <img src="app-icons/christmas.png" alt="" width="48" height="48" className="xm-ask-img" draggable="false" />
       <div style={{ minWidth: 0 }}>
         <div className="ttl">{t('Fancy a festive icon?')}</div>
-        <div className="muted small">{t('The barbell has put on its Santa hat. Just for this phone, and you can switch back in Settings any time.')}</div>
+        <div className="muted small">{t('GymOS has put on its Santa hat. Just for this phone, and you can switch back in Settings any time.')}</div>
       </div>
     </div>
     <div className="row" style={{ gap: 8, marginTop: 12 }}>
@@ -624,7 +623,7 @@ function AdventCard() {
 
 const treeLabel = ({ hung, lit }) => tn('{0} bauble on the tree, {1} lit', '{0} baubles on the tree, {1} lit', hung, lit)
 
-// Each door's picture: openGym's own icon, or the emoji with Settings → Icons on Emoji (Glyph).
+// Each door's picture: GymOS's own icon, or the emoji with Settings → Icons on Emoji (Glyph).
 const KIND = {
   finisher: [['timer', '⏱️'], 'Quick finisher'],
   count: [['target', '🎯'], 'Count it up'],
@@ -1044,7 +1043,7 @@ function SpecialDoor({ S, year, close, did }) {
       <div><b>{fmtVol(Math.round(st.volume), st.unit)}</b><span>{t('Volume')}</span></div>
       <div><b>{tn('{0} week', '{0} weeks', st.streak?.weeks || 0)}</b><span>{t('Longest streak')}</span></div>
     </div>}
-    <p className="xm-reveal-text">{t('Whatever you celebrate, even if it is mostly a day on the sofa: thank you for training with openGym this year. Rest well, eat well, see you in the new year.')}</p>
+    <p className="xm-reveal-text">{t('Whatever you celebrate, even if it is mostly a day on the sofa: thank you for training with GymOS this year. Rest well, eat well, see you in the new year.')}</p>
     <div className="xm-gift">
       <span className="xm-gift-i" aria-hidden="true"><Icon name={FESTIVE_FLAME.v} /></span>
       <div className="xm-gift-t">
@@ -1058,7 +1057,7 @@ function SpecialDoor({ S, year, close, did }) {
       {st && isOn(S, 'motivation') && <Button variant="ghost" icon="sparkles" onClick={() => { close(); openWrapped(year) }}>{t('Show me my year')}</Button>}
     </div>
     {canIcon && <>
-      <p className="xm-reveal-text muted small">{t('One more surprise: the barbell has a festive outfit for your home screen.')}</p>
+      <p className="xm-reveal-text muted small">{t('One more surprise: GymOS has a festive outfit for your home screen.')}</p>
       <Button variant="ghost" icon="gift" onClick={async () => { markAsked(); if (await wearFestiveIcon()) setCanIcon(false) }}>{t('Try the Christmas icon')}</Button>
     </>}
   </>

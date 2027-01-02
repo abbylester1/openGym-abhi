@@ -17,11 +17,11 @@ os.makedirs('website/brand/preview', exist_ok=True)
 for f in glob.glob(K + '/banners/*.png'):
     im = Image.open(f).convert('RGB'); w = 880 if im.width > im.height else 400
     im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save('website/brand/preview/' + os.path.basename(f)[:-4] + '.webp', 'WEBP', quality=80, method=6)
-with zipfile.ZipFile(K + '/opengym-brand-kit.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+with zipfile.ZipFile(K + '/gymos-brand-kit.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in os.walk(K):
         for f in sorted(fs):
             p = os.path.relpath(os.path.join(d, f), K)
             if not p.endswith('.zip') and not p.startswith('.'):
-                z.write(os.path.join(K, p), 'opengym-brand-kit/' + p)
+                z.write(os.path.join(K, p), 'gymos-brand-kit/' + p)
 PY
 echo "brand kit rebuilt in $K"

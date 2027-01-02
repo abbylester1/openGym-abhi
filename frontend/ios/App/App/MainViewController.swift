@@ -33,8 +33,10 @@ class MainViewController: CAPBridgeViewController {
     /// The page's copy of it; `event`: also tell a page that is already running (a change in Settings).
     static func textScaleScript(event: Bool) -> String {
         let set = "window.__ogTextScale=\(textScale());"
-        return event ? set + "window.dispatchEvent(new Event('opengym:text-scale'));" : set
+        return event ? set + "window.dispatchEvent(new Event('gymos:text-scale'));" : set
     }
+
+    private var pageLoaded: NSKeyValueObservation?
 
     @objc private func textSizeChanged() {
         webView?.evaluateJavaScript(MainViewController.textScaleScript(event: true), completionHandler: nil)
@@ -61,6 +63,11 @@ class MainViewController: CAPBridgeViewController {
         WidgetPreview.runIfAsked()
         NotificationCenter.default.addObserver(self, selector: #selector(textSizeChanged),
                                                name: UIContentSizeCategory.didChangeNotification, object: nil)
+        // On a cold start the web view is set up before iOS has told the app its text size, so the
+        // document-start script above still says the default. Said again once the page has loaded.
+        pageLoaded = webView?.observe(\.isLoading) { [weak self] web, _ in
+            if !web.isLoading { self?.textSizeChanged() }
+        }
         // After loadView has finished: the view is the web view only once it has.
         if ProcessInfo.processInfo.arguments.contains(MainViewController.pendingProbeArgument) {
             DispatchQueue.main.async { [weak self] in self?.showPendingProbe() }
@@ -74,7 +81,7 @@ class MainViewController: CAPBridgeViewController {
      * is what iOS really has pending, not what the page meant to schedule. Never shown otherwise:
      * nothing but XCUIApplication.launchArguments passes the argument.
      */
-    static let pendingProbeArgument = "-OpenGymUITestPending"
+    static let pendingProbeArgument = "-GymOSUITestPending"
 
     private func showPendingProbe() {
         // On the window, not inside the web view: what a WKWebView holds is its page as far as

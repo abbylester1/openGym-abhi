@@ -47,7 +47,7 @@ describe('design review 1.4.5: shared rules', () => {
   it('raises the chosen segment in the dark theme (lighter than its track)', () => {
     const track = rule(':root:not([data-theme="light"]) .seg'), thumb = rule(':root:not([data-theme="light"]) .seg-sel')
     expect(track).toMatch(/background:rgba\(118,118,128,\.24\)/)
-    expect(thumb).toMatch(/background:#636366/)
+    expect(thumb).toMatch(/background:#465B7C/)
   })
   it('styles a subtitle and the small line over a title wherever they sit', () => {
     expect(rule('.ss')).toMatch(/color:var\(--label-2\)/)
@@ -127,10 +127,10 @@ describe('1.4.5 features pass', () => {
       if (!/settrend|recap-v/.test(sel)) expect(decls, sel).not.toMatch(/font-size:\d+px/)
     }
   })
-  it('a ticked set fades its parts, not the number that carries the arrow', () => {
-    expect(rule('.setrow.done')).toBe('')
-    expect(rule('.setrow.done>*:not(.n)')).toMatch(/opacity:\.6\b/)
-    expect(rule('.setrow.done .n')).toMatch(/background:var\(--acc\);color:var\(--on-acc\)/)
+  it('nothing on a set row fades: the Android WebView misdraws the card around a see-through part', () => {
+    for (const [r] of css.matchAll(/\.(?:setrow\.done|plateline|setrec-hint)[^{}]*\{[^}]*\}/g)) expect(r).not.toMatch(/opacity/)
+    expect(rule('.workout-swipe-card')).toMatch(/will-change:transform/)
+    expect(rule('.setrow.done .n,.setrow.done .chk.on')).toMatch(/background:var\(--green-ink\);color:var\(--bg\)/)
   })
 })
 

@@ -14,7 +14,7 @@
 .focus-card-header h2{flex:1;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-title3);line-height:1.2}
 .focus-warmup{font-size:var(--fs-callout)}
 /* The set on screen is taken to failure: the same purple "F" the set rows wear. */
-.focus-failure{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--purple);color:#fff;font-size:var(--fs-caption);font-weight:700}
+.focus-failure{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:var(--r);background:var(--purple);color:#fff;font-size:var(--fs-caption);font-weight:700}
 .focus-context{display:grid;gap:5px;margin-top:10px}
 .focus-tags{display:flex;flex-wrap:wrap;gap:5px}
 .focus-note,.focus-last,.focus-guidance{color:var(--label-2);font-size:var(--fs-caption);line-height:1.35}
@@ -28,8 +28,8 @@
 .focus-badge .icn{font-size:var(--fs-footnote);flex:none}
 .focus-progress{padding-inline:12px;background:var(--acc);color:var(--on-acc);font-weight:600}
 .focus-badge.plan{background:var(--acc-soft);color:var(--acc-ink);white-space:normal}
-.focus-badge.warning{background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange);white-space:normal}
-.focus-badge .short{color:var(--orange)}
+.focus-badge.warning{background:rgba(255,159,10,0.14);background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--orange-ink);white-space:normal}
+.focus-badge .short{color:var(--orange-ink)}
 .focus-badge-action{margin-inline-start:2px;color:inherit;font-size:var(--fs-footnote);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .focus-set>.stp-w,.focus-side>.stp-w{margin-top:12px}
 .focus-set.complete .stp .num:disabled,.focus-set.locked .stp .num:disabled,.focus-set.complete .focus-timed strong,.focus-set.locked .focus-timed strong{color:color-mix(in srgb,var(--label) 48%,var(--surface))!important;-webkit-text-fill-color:color-mix(in srgb,var(--label) 48%,var(--surface))!important;opacity:1}
@@ -39,8 +39,8 @@
 .focus-effort{width:100%;margin-top:16px}
 .focus-card>.btn.primary{margin-top:18px;min-height:48px}
 .focus-secondary{display:grid;grid-template-columns:1fr 44px;gap:8px;margin-top:8px}
-.focus-secondary>.iconbtn{width:44px;height:44px;border:1px solid var(--sep);border-radius:8px}
-.focus-skip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--sep);border-radius:8px;color:var(--label)}
+.focus-secondary>.iconbtn{width:44px;height:44px;border:1px solid var(--sep);border-radius:var(--r-sm)}
+.focus-skip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--sep);border-radius:var(--r-sm);color:var(--label)}
 .focus-pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
 .focus-pager>button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--sep);border-radius:50%;color:var(--label)}
 .focus-pager>button:disabled{opacity:.3}

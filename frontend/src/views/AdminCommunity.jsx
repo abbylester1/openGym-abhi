@@ -58,7 +58,7 @@ export default function AdminCommunity({ tick }) {
         {it.status === 'pending' && <button className="btn xs" onClick={() => act(it, 'approve')}>Approve</button>}
         {it.status === 'live' && <button className="btn xs" onClick={() => act(it, 'hide')}>Hide</button>}
         {it.status === 'hidden' && <button className="btn xs" onClick={() => act(it, 'restore')}>Restore</button>}
-        <button className="btn xs" style={{ color: 'var(--red)' }} onClick={() => act(it, 'remove')}>Remove</button>
+        <button className="btn xs" style={{ color: 'var(--red-ink)' }} onClick={() => act(it, 'remove')}>Remove</button>
         {it.owner.id && <button className="btn xs" onClick={() => ban(it)}>{it.owner.banned ? 'Let them share' : 'Pause their sharing'}</button>}
       </div>}
     </div>)}

@@ -1,4 +1,4 @@
-// openGym on a Zepp OS watch: one page that draws one screen at a time, picked from the state
+// GymOS on a Zepp OS watch: one page that draws one screen at a time, picked from the state
 // (lib/session.js, the Wear OS SessionCore's port). The screens mirror the Wear OS app's:
 //
 //   start    today's routine with one tap, Quick start, a few more; the week streak on top
@@ -64,20 +64,19 @@ function button (text, y, onClick, { w = null, h = u(TAP + 16), x = null, primar
   const props = {
     x: x == null ? Math.round((W - ww) / 2) : x, y, w: ww, h,
     text, text_size: u(size), radius: Math.round(h / 2),
-    color: primary ? C.onLime : danger ? C.red : C.text,
-    normal_color: primary ? C.lime : C.tile,
-    press_color: primary ? C.limePress : C.tileHi,
+    color: primary ? C.onAccent : danger ? C.red : C.text,
+    normal_color: primary ? C.accent : C.tile,
+    press_color: primary ? C.accentPress : C.tileHi,
     click_func: () => onClick(),
   }
   if (onLong) props.longpress_func = () => onLong()
   return add(widget.BUTTON, props)
 }
 
-// The openGym lockup (assets/logo/opengym-logo-dark.svg): the official mark as its five plain
-// rectangles (352 x 174 grid, square corners), then "open" in light ink and "Gym" in brand green.
-// The mark is 1.07x the type, 0.2x away from it, as in the SVG and card-draw.js drawBrand. Drawn
+// The GymOS lockup: the mark's three bars on their tile (a 96 x 96 grid), then "Gym" in light ink and
+// "OS" in cobalt. The mark is 1.07x the type, 0.2x away from it, as in card-draw.js drawBrand. Drawn
 // from FILL_RECTs and two TEXTs, so no image asset and next to no memory.
-const MARK = [[0, 73, 352, 28], [0, 30, 36, 114], [51, 0, 47, 174], [254, 0, 47, 174], [316, 30, 36, 114]]
+const MARK = [[0, 0, 96, 96, 22, C.brandTile], [22, 52, 14, 24, 4, C.text], [41, 38, 14, 38, 4, C.text], [60, 20, 14, 56, 4, C.brandTall]]
 function textWidth (text, size) {
   try {
     const l = getTextLayout(text, { text_size: size, text_width: 0, wrapped: 0 })
@@ -89,20 +88,20 @@ function lockup (y, size = T.title) {
   const px = u(size)
   const h = Math.round(px * 1.4)
   const markH = Math.round(px * 1.07)
-  const markW = Math.round(markH * 352 / 174)
+  const markW = markH
   const gap = Math.round(px * 0.2)
-  const openW = textWidth('open', px)
   const gymW = textWidth('Gym', px)
-  const x0 = Math.round((W - (markW + gap + openW + gymW)) / 2)
+  const osW = textWidth('OS', px)
+  const x0 = Math.round((W - (markW + gap + gymW + osW)) / 2)
   const my = y + Math.round((h - markH) / 2)
-  const s = markH / 174
-  for (const [rx, ry, rw, rh] of MARK) {
-    add(widget.FILL_RECT, { x: x0 + Math.round(rx * s), y: my + Math.round(ry * s), w: Math.max(1, Math.round(rw * s)), h: Math.max(1, Math.round(rh * s)), color: C.brand })
+  const s = markH / 96
+  for (const [rx, ry, rw, rh, r, color] of MARK) {
+    add(widget.FILL_RECT, { x: x0 + Math.round(rx * s), y: my + Math.round(ry * s), w: Math.max(1, Math.round(rw * s)), h: Math.max(1, Math.round(rh * s)), radius: Math.round(r * s), color })
   }
   const tx = x0 + markW + gap
   const t1 = { y, h, text_size: px, align_h: align.LEFT, align_v: align.CENTER_V, text_style: text_style.NONE }
-  add(widget.TEXT, { ...t1, x: tx, w: openW + u(8), text: 'open', color: C.brandInk })
-  add(widget.TEXT, { ...t1, x: tx + openW, w: gymW + u(8), text: 'Gym', color: C.brand })
+  add(widget.TEXT, { ...t1, x: tx, w: gymW + u(8), text: 'Gym', color: C.brandInk })
+  add(widget.TEXT, { ...t1, x: tx + gymW, w: osW + u(8), text: 'OS', color: C.brand })
 }
 
 function tap (w, fn) { try { w.addEventListener(event.CLICK_UP, fn) } catch (e) { /* not tappable */ } }
@@ -138,7 +137,7 @@ Page(
       this.store = createStore(new LocalStorage())
       const own = getText('lang')
       setLang((this.store.state.settings && this.store.state.settings.lang) || (own !== 'lang' ? own : 'en'))
-      // Back to openGym when the wrist comes up, not the watch face, while a workout runs.
+      // Back to GymOS when the wrist comes up, not the watch face, while a workout runs.
       try { setWakeUpRelaunch({ relaunch: true }) } catch (e) { /* older firmware */ }
       this.hrSamples = []
       this.hrAll = []
@@ -321,7 +320,7 @@ Page(
       }
       // The streak, big, lime once this week has a workout (the Wear OS Tile's rule).
       const st = s.streak || { weeks: 0, thisWeekDone: false }
-      label(String(st.weeks), cy - u(200), { size: T.number, color: st.thisWeekDone ? C.lime : C.text, h: u(84) })
+      label(String(st.weeks), cy - u(200), { size: T.number, color: st.thisWeekDone ? C.accent : C.text, h: u(84) })
       label(t('week_streak'), cy - u(118))
       const ready = s.ready || { today: null, others: [] }
       const others = (ready.others || []).filter(r => r.entries.length)
@@ -407,7 +406,7 @@ Page(
       tiles.forEach(([key, unitLabel], i) => {
         const x = Math.round((W - total) / 2) + i * (tileW + gap)
         const bg = add(widget.FILL_RECT, { x, y: ty, w: tileW, h: tileH, radius: u(28), color: C.tile })
-        const ring = add(widget.STROKE_RECT, { x, y: ty, w: tileW, h: tileH, radius: u(28), line_width: u(4), color: this.state.focus === key ? C.lime : C.tile })
+        const ring = add(widget.STROKE_RECT, { x, y: ty, w: tileW, h: tileH, radius: u(28), line_width: u(4), color: this.state.focus === key ? C.accent : C.tile })
         const value = add(widget.TEXT, { x, y: ty + u(8), w: tileW, h: u(84), text: '', text_size: u(T.number), color: C.text, align_h: align.CENTER_H, align_v: align.CENTER_V, text_style: text_style.NONE })
         const unitT = add(widget.TEXT, { x, y: ty + u(88), w: tileW, h: u(34), text: unitLabel, text_size: u(T.label - 2), color: C.quiet, align_h: align.CENTER_H, align_v: align.CENTER_V, text_style: text_style.ELLIPSIS })
         const pick = () => { this.state.focus = key; this.refreshTiles() }
@@ -435,7 +434,7 @@ Page(
         const v = key === 'w' ? fmt(d.w) : key === 's' ? clock(d.sec) : fmt(d.r)
         try {
           w.value.setProperty(prop.TEXT, v)
-          w.ring.setProperty(prop.MORE, { color: this.state.focus === key ? C.lime : C.tile })
+          w.ring.setProperty(prop.MORE, { color: this.state.focus === key ? C.accent : C.tile })
         } catch (e) { /* redrawn next time */ }
       }
     },
@@ -483,7 +482,7 @@ Page(
       this.unbindInputs()
       add(widget.FILL_RECT, { x: 0, y: 0, w: W, h: H, color: C.bg })
       label(t('hold'), cy - u(150))
-      const big = label('0:00', cy - u(100), { size: T.hero, color: C.lime, h: u(140) })
+      const big = label('0:00', cy - u(100), { size: T.hero, color: C.accent, h: u(140) })
       button(t('stop'), cy + u(80), () => { clearInterval(this.tickTm); this.done(Math.round((Date.now() - startedAt) / 1000)) }, { primary: true })
       this.tickTm = setInterval(() => { try { big.setProperty(prop.TEXT, clock((Date.now() - startedAt) / 1000)) } catch (e) { /* gone */ } }, 1000)
     },
@@ -498,7 +497,7 @@ Page(
       const x = Math.round((W - ringW) / 2), y = Math.round((H - ringW) / 2)
       const line = u(14)
       add(widget.ARC, { x, y, w: ringW, h: ringW, start_angle: -90, end_angle: 270, color: C.track, line_width: line })
-      const arc = add(widget.ARC, { x, y, w: ringW, h: ringW, start_angle: -90, end_angle: 270, color: C.lime, line_width: line })
+      const arc = add(widget.ARC, { x, y, w: ringW, h: ringW, start_angle: -90, end_angle: 270, color: C.accent, line_width: line })
       label(t('rest'), cy - u(130))
       const big = label('', cy - u(96), { size: T.hero, color: C.text, h: u(130) })
       const e = s.workout.entries[r.ei]
@@ -585,7 +584,7 @@ Page(
     drawSummary () {
       const m = this.state.summary
       if (!m) return this.go('start')
-      label(m.endedOnPhone ? t('ended_on_phone') : t('workout_saved'), cy - u(196), { size: T.label, color: C.lime, h: u(34) })
+      label(m.endedOnPhone ? t('ended_on_phone') : t('workout_saved'), cy - u(196), { size: T.label, color: C.accent, h: u(34) })
       label(m.name || t('workout'), cy - u(160), { size: T.title, color: C.text, h: u(50) })
       // Three numbers in a row: time, sets, volume; the labels small under them.
       const cols = [[m.duration != null ? clock(m.duration) : '0:00', t('time')], [String(m.sets), t('sets')], [short(m.volume), m.unit]]
@@ -597,7 +596,7 @@ Page(
       })
       let y = cy + u(2)
       if (m.hrAvg) { label(t('heart_rate') + ': ' + m.hrAvg + ' / ' + m.hrMax, y, { size: 22, color: C.red, h: u(32) }); y += u(36) }
-      if (m.prs.length) { label(t('prs') + ': ' + m.prs.slice(0, 2).join(', ') + (m.prs.length > 2 ? ' +' + (m.prs.length - 2) : ''), y, { size: 22, color: C.lime, h: u(56), wrap: true }); y += u(60) }
+      if (m.prs.length) { label(t('prs') + ': ' + m.prs.slice(0, 2).join(', ') + (m.prs.length > 2 ? ' +' + (m.prs.length - 2) : ''), y, { size: 22, color: C.accent, h: u(56), wrap: true }); y += u(60) }
       button(t('done'), Math.max(y + u(8), cy + u(110)), () => { this.state.summary = null; this.go('start') }, { primary: true })
     },
   }),

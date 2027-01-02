@@ -1,8 +1,8 @@
 // Workouts left this week (#753, thanks @unabomberlive): "2 of 4 left this week" on Home and in
 // the widget snapshot, so the week's plan reads as a countdown and not only as a tally.
 //
-//  - Fixed week (and a planner's coach week): the streak card's own fraction (queue.js
-//    weekTally), planned minus done, so the two lines never disagree.
+//  - Fixed week (and a planner's coach week): the streak card's own fraction (weekPlan below),
+//    planned minus done, so the two lines never disagree.
 //  - Rotation: a loop runs by order, not by weekday, so it has no week of its own. With a target
 //    set (Settings → Plan & schedule → Workouts per week, S.weekTarget, 1 to 7) it is that target
 //    minus this calendar week's workouts; with none, nothing is said (the loop's own progress row
@@ -11,7 +11,8 @@
 //  - Today's planned routine still open keeps at least one left: extra workouts earlier in the
 //    week can reach the planned count, but "All done this week" over a Friday whose Legs is
 //    still waiting reads wrong (QA2 1.4.5). Open = not named by a workout logged today, the rule
-//    Home's Today row uses.
+//    Home's Today row uses. It raises the week's planned count with it, so "1 of 4 left" stands
+//    beside "3 / 4 this week", never beside "3 / 3".
 //
 // Nothing is stored here; null means "nothing to say" (no plan, or no target).
 import { weekTally, queueOf } from './queue.js'
@@ -27,13 +28,24 @@ export function weekTargetOf(S) {
   return n >= 1 && n <= WEEK_TARGET_MAX ? n : null
 }
 
+/** A loop with no week of its own: its count is the weekly target, not the weekdays. */
+function isRotationWeek(S) {
+  const q = queueOf(S)
+  return scheduleModeOf(S) === 'rotation' && (!q || (!!S.rotation && q.rotationId === S.rotation.id))
+}
+
+/** The week's `{ done, planned }` (queue.js weekTally), with room for today's still open routine. */
+export function weekPlan(S, today = todayISO()) {
+  const tally = weekTally(S, today)
+  if (!(tally.planned > 0) || tally.done < tally.planned || isRotationWeek(S) || !todayOpen(S, today)) return tally
+  return { ...tally, planned: tally.done + 1 }
+}
+
 /** `{ left, of, done }` for the week `today` is in, or null when there is no plan to count down. */
 export function workoutsLeft(S, today = todayISO()) {
   if (!S) return null
   const st = { ...S, routines: S.routines || [], workouts: S.workouts || [], week: S.week || {} }
-  const q = queueOf(st)
-  const managed = !!q && !!st.rotation && q.rotationId === st.rotation.id
-  if (scheduleModeOf(st) === 'rotation' && (managed || !q)) {
+  if (isRotationWeek(st)) {
     const of = weekTargetOf(st)
     if (!of) return null
     const ws = weekStartOf(st)
@@ -42,10 +54,9 @@ export function workoutsLeft(S, today = todayISO()) {
     return { left: Math.max(0, of - done), of, done }
   }
   let tally
-  try { tally = weekTally(st, today) } catch { return null }
+  try { tally = weekPlan(st, today) } catch { return null }
   if (!(tally?.planned > 0)) return null
-  const left = Math.max(0, tally.planned - tally.done, todayOpen(st, today) ? 1 : 0)
-  return { left, of: tally.planned, done: tally.done }
+  return { left: Math.max(0, tally.planned - tally.done), of: tally.planned, done: tally.done }
 }
 
 // Whether today has a planned routine that no workout logged today covers. A coach week's session

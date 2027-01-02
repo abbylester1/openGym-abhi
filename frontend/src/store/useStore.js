@@ -56,7 +56,7 @@ const SYNCED_FP_KEY = 'gym_synced_fp'  // a fingerprint of that copy (lib/sync-c
 // Changes a forced sign-out or disconnect kept on this device, by server and account, until it
 // reaches that server as that account again. On a phone also a file beside the state mirror.
 const STASH_KEY = 'gym_stash'
-const STASH_FILE = 'opengym-stash.json'
+const STASH_FILE = 'gymos-stash.json'
 // A browser sign-out whose request never reached the server. The session cookie is HttpOnly, so
 // only the server's answer to /api/logout takes it out of the browser; until that answer comes,
 // boot sends the logout again instead of asking /api/me, which would sign the browser straight
@@ -77,9 +77,9 @@ function logoutOwed(on) {
   } catch { /* private mode with storage blocked */ }
   return false
 }
-// Mobile build: whose copy the file mirror (lib/mobile.js, opengym-state.json) holds, and which
+// Mobile build: whose copy the file mirror (lib/mobile.js, gymos-state.json) holds, and which
 // one — { owner, ts }, written after it (saveMirror). A device fact, so never inside S.
-const MIRROR_OWNER_FILE = 'opengym-state-owner.json'
+const MIRROR_OWNER_FILE = 'gymos-state-owner.json'
 const CHECK_MIN_MS = 3000    // rev checks closer together than this are the same event (focus + visibility)
 const POLL_MS = 30000        // while the app is open and signed in, ask the server for its revision this often
 const AUTO_BACKUP_SOON_MS = 2000   // several photos picked at once make one backup
@@ -95,7 +95,7 @@ export const DEF = {
   // accent: the old iOS green on purpose. A loaded copy that never picked one (saved before accents,
   // a server document, a backup) keeps the green it always had; a new profile starts on the
   // brand's green instead (freshState, lib/accent.js NEW_ACCENT).
-  theme: 'dark', accent: 'lime', body: 'male', targetW: null,
+  theme: 'system', accent: 'lime', body: 'male', targetW: null,
   // The weekly-rate corridor on the body-weight card (#759, lib/bodyweight.js rateCorridor).
   rateGoal: null,
   bodyweight: [], routines: [], week: {}, dayPlan: {},
@@ -517,7 +517,7 @@ export const useStore = create((set, get) => {
        'local'   no server: a phone in local mode, a guest, nobody signed in
        'auth'    the server refuses this device (a 401), or the phone has lost its pairing
        'offline' the server could not be reached at all (no network, DNS, a timeout)
-       'error'   it answered with a failure: 5xx, 403, 413, a page that is not openGym's
+       'error'   it answered with a failure: 5xx, 403, 413, a page that is not GymOS's
        'held'    signed in, but the question about this device's own entries is still open
        'pending' reachable, and a change is still waiting to reach it
        'ok'      this device holds what the server holds
@@ -1515,10 +1515,16 @@ export const useStore = create((set, get) => {
        always did, and a configured one is the only place any of it appears. */
     config: null,
     needsMobileOnboarding: false,   // mobile build only — set true by boot() on a genuine first launch
-    // Mobile build only: the first-start permission steps (views/PermissionSteps.jsx) are due.
-    // Set when that first launch's choice is made; never persisted, the steps keep their own
-    // once-per-device record (lib/onboarding-perms.js).
+    // Mobile build only: the permission steps (views/PermissionSteps.jsx) are due. Set as a
+    // finished workout's summary closes, when there is something to save to Apple Health; never
+    // persisted, the steps keep their own once-per-device record (lib/onboarding-perms.js).
     permSteps: false,
+    async askPermSteps() {
+      if (!MOBILE) return
+      const { pendingSteps } = await import('../lib/onboarding-perms.js')
+      // Not over a workout started in the meantime.
+      if ((await pendingSteps().catch(() => [])).length && !get().S.active) set({ permSteps: true })
+    },
     finishPermSteps() { set({ permSteps: false }) },
     // The tour's practice workout (see `sandbox` above). `mut` prepares the stand-in copy; what
     // the screens then change in it lasts until leaveTourSandbox, and not a moment longer.
@@ -2031,7 +2037,7 @@ export const useStore = create((set, get) => {
         const r = await get().adoptProfile(ask, { alwaysAsk: !!m.alwaysAsk })
         if (r?.stale) return null
         // A phone whose pairing ended here: what connectToServer does after its own adoption.
-        if (MOBILE) { await nativePersist(true); if (get().needsMobileOnboarding) set({ needsMobileOnboarding: false, permSteps: true }) }
+        if (MOBILE) { await nativePersist(true); if (get().needsMobileOnboarding) set({ needsMobileOnboarding: false }) }
         return r
       } catch { return null }
     },
@@ -2066,7 +2072,7 @@ export const useStore = create((set, get) => {
     // asks again.
     async chooseLocalMode() {
       await chooseLocal()
-      set({ needsMobileOnboarding: false, permSteps: true })
+      set({ needsMobileOnboarding: false })
     },
     // Redeems the pairing code shown in the browser (Settings → "Pair the mobile app") and
     // switches this device over to that account, same as signing in on the web does — the same
@@ -2091,9 +2097,7 @@ export const useStore = create((set, get) => {
       await get().refreshConfig()   // what this server offers (the Coach, guest mode) — see boot()
       await get().adoptProfile(ask)
       await nativePersist(true)   // the file holds this account's copy before anything else can happen
-      // Paired from the first-launch screen: the permission steps come next. From Settings later
-      // on, nothing new is asked here.
-      set(st => ({ needsMobileOnboarding: false, permSteps: st.permSteps || st.needsMobileOnboarding }))
+      set({ needsMobileOnboarding: false })
     },
     // Leaves remote mode and drops back to local-only, the way signOut does: never with changes
     // the server has not seen, unless `force` keeps them aside first. Same result as signOut;

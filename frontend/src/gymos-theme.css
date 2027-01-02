@@ -1,0 +1,206 @@
+/* ============================================================================
+   GymOS — non-black brand & UI system
+   ----------------------------------------------------------------------------
+   Drop this AFTER frontend/src/index.css (or import it at the end of index.css).
+   It remaps the existing GymOS tokens to the Cool Alabaster / Electric Cobalt
+   system and makes light the default. Dark remains available via data-theme="dark"
+   but is no longer the starting point.
+
+   UI Role              Color              Hex
+   App Background       Cool Alabaster     #F6F8FA
+   Card Surface         Pure White         #FFFFFF
+   Primary Text         Deep Slate Navy    #162436
+   Secondary Text       Muted Steel        #5A6B82
+   Primary Accent       Electric Cobalt    #1D63ED
+   Energy / Milestone   Vibrant Coral      #FF5E3A
+   Success / Check-in   Fresh Emerald      #12B76A
+   Borders & Dividers   Soft Ice           #E2E8F0
+   ========================================================================== */
+
+/* ---- light is now the default (remove the dark-first assumption) -------- */
+:root,
+:root[data-theme="light"] {
+  /* surfaces */
+  --bg:            #F6F8FA;   /* Cool Alabaster — main canvas */
+  --bg-el:         #F0F3F7;   /* slightly cooler elevated backdrop */
+  --surface:       #FFFFFF;   /* Pure White — cards, sheets */
+  --surface-2:     #F1F4F8;   /* nested / pressed fill */
+  --surface-3:     #E8EDF3;   /* controls, segmented track */
+  --surface-raised:#FFFFFF;
+  --raised-line:   #E2E8F0;   /* Soft Ice hairline */
+
+  /* text */
+  --label:         #162436;   /* Deep Slate Navy — headings, body, timers */
+  --label-2:       #5A6B82;   /* Muted Steel — subtitles, timestamps */
+  --label-3:       #8A97AB;   /* tertiary */
+  --label-4:       #B8C2D0;   /* quaternary / disabled */
+  --label-dim:     #5A6B82;
+
+  /* lines */
+  --sep:           #E2E8F0;   /* Soft Ice */
+  --sep-op:        rgba(226,232,240,.8);
+  --hair:          1px;       /* 1px borders for depth without heavy shadows */
+
+  /* system palette remapped */
+  --blue:          #1D63ED;   /* Electric Cobalt — primary accent */
+  --green:         #12B76A;   /* Fresh Emerald — success / check-in */
+  --coral:         #FF5E3A;   /* Vibrant Coral: effort only (a live workout, a set under way, hard sets) */
+  --coral-ink:     #C73E1D;   /* coral as text */
+  --red:           #D92D20;   /* delete, stop and errors; warnings keep index.css's --orange */
+  --red-ink:       #B42318;   /* red as text: also reads on its own tint */
+  --purple:        #6B5CFF;
+  --pink:          #FF5E8A;
+  --teal:          #12B76A;
+  --yellow:        #F5A623;
+
+  /* accent (default = Electric Cobalt) */
+  --acc:           #1D63ED;
+  --acc-2:         #1554D4;   /* pressed / darker cobalt */
+  --acc-ink:       #1554D4;   /* cobalt as text: also reads on its own tint */
+  --on-acc:        #FFFFFF;   /* white text on cobalt buttons */
+  --knob-ring:     rgba(22,36,54,.12);
+
+  /* status */
+  --green-ink:     #0A7040;   /* emerald as text: 4.8:1 even on its own tint */
+  --win-ink:       #0A7040;
+
+  /* radius — friendlier cards */
+  --r-card:        14px;
+  --r-btn:         12px;
+  --r-chip:        10px;
+}
+
+/* ---- force light even if the app still sets data-theme="dark" by default */
+:root[data-theme="dark"] {
+  /* soft dark fallback so charts and demos never go pure black */
+  --bg:            #0F1724;
+  --bg-el:         #162033;
+  --surface:       #1C2A3E;
+  --surface-2:     #24344C;
+  --surface-3:     #2E405C;
+  --surface-raised:#1C2A3E;
+  --raised-line:   rgba(255,255,255,.08);
+  --label:         #F6F8FA;
+  --label-2:       #A8B4C8;
+  --label-3:       #6B7A90;
+  --label-dim:     #A8B4C8;
+  --green-ink:     #3DD68C;
+  --win-ink:       #3DD68C;
+  --sep:           rgba(255,255,255,.10);
+  --sep-op:        rgba(255,255,255,.10);
+  --label-4:       #45546B;
+  --blue:          #4C8DFF;   /* the light theme's blue and purple are under 3:1 on these surfaces */
+  --purple:        #9B8CFF;
+  --acc:           #2F6FED;   /* cobalt for dark: white reads on it (4.5:1) and it still shows on cards (3:1) */
+  --acc-ink:       #7AA8FF;
+  --on-acc:        #FFFFFF;
+  --green:         #12B76A;
+  --coral-ink:     #FF5E3A;
+  --red:           #F04438;
+  --red-ink:       #FF8A80;
+}
+
+/* ---- accent variants (Settings → Accent) mapped to the new system ------- */
+:root[data-accent="brand"],
+:root[data-accent="sky"] {
+  --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1554D4;
+}
+:root[data-theme="light"][data-accent="brand"],
+:root[data-theme="light"][data-accent="sky"] {
+  --acc:#1D63ED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#1554D4;
+}
+/* on dark, cobalt itself is too dim to read: the lighter step the dark block above asks for */
+:root[data-theme="dark"][data-accent="brand"],
+:root[data-theme="dark"][data-accent="sky"] {
+  --acc:#2F6FED; --acc-2:#1554D4; --on-acc:#FFFFFF; --acc-ink:#7AA8FF;
+}
+
+:root[data-accent="lime"] {
+  --acc:#12B76A; --acc-2:#0E9A58; --on-acc:#FFFFFF; --acc-ink:#0E9A58;
+}
+
+/* ---- typography: Inter / Plus Jakarta Sans + tabular numbers ------------- */
+/* No web-font download: the CSP blocks it. Inter is used where installed, else the system font. */
+
+:root {
+  --font:      "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-num:  "Inter", ui-monospace, monospace; /* tabular figures */
+}
+
+body, .app {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--label);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .title, .nav-title, .page-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--label);
+}
+
+/* numbers that tick (timers, weights, reps) stay steady */
+.timer, .weight, .reps, .set-num, .stat-value, [data-tabular] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ---- cards & buttons ----------------------------------------------------- */
+.card, .surface, .panel {
+  background: var(--surface);
+  border: 1px solid var(--sep);
+  border-radius: var(--r-card);
+  box-shadow: 0 1px 2px rgba(22,36,54,.04);
+}
+
+.btn-primary, .btn.primary, button.primary, .cta {
+  background: var(--acc);
+  color: var(--on-acc);
+  border-radius: var(--r-btn);
+  font-weight: 600;
+}
+
+.btn-primary:hover, .btn.primary:hover {
+  background: var(--acc-2);
+}
+
+/* success / PR / streak chips */
+/* the app's own rules colour these, with --green-ink and --gold-ink, which read as text */
+.energy, .milestone, .hiit, .coral {
+  color: var(--coral);
+}
+
+/* ---- charts & exercise demos: keep them on the light surface ------------- */
+.chart, .spark, canvas, svg.chart, .demo, .exercise-demo, .body-map {
+  background: transparent;
+}
+.chart-line, .spark line, .progress-bar-fill {
+  stroke: var(--acc);
+  fill: var(--acc);
+}
+.chart-area {
+  fill: rgba(29,99,237,.12);
+}
+
+/* body map / muscle highlight uses cobalt instead of the old green */
+.body-map .active, .muscle-on, .muscle-trained {
+  fill: var(--acc);
+}
+.body-map .pr, .muscle-pr {
+  fill: var(--coral);
+}
+
+/* ---- rebrand: title & wordmark ------------------------------------------- */
+.brand, .logo-text, .app-name, title {
+  /* visual only — the actual <title> and RP_NAME live in index.html / .env */
+}
+
+/* soft focus ring in cobalt */
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}

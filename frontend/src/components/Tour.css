@@ -5,7 +5,7 @@
 .tour-dim{inset:0;background:rgba(0,0,0,.55)}
 /* The spotlight: a hole whose shadow is the dimmed screen. Moves to the next element unless the
    system asks for less motion (Tour.jsx sets transition:none then). */
-.tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 200vmax rgba(0,0,0,.55);outline:2px solid var(--acc);outline-offset:0;
+.tour-hole{position:fixed;border-radius:var(--r-card);box-shadow:0 0 0 200vmax rgba(0,0,0,.55);outline:2px solid var(--acc);outline-offset:0;
   transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease;pointer-events:none}
 .tour-card{position:fixed;pointer-events:auto;width:min(340px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;
   padding:14px 16px 12px;border-radius:var(--r-xl,18px);background:var(--surface-raised,var(--surface));color:var(--label);
@@ -28,7 +28,7 @@
 .tour-card:has(.tour-arrow){overflow:visible}
 /* The closing card's tutorials: rows, like Settings. */
 .tour-list{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
-.tour-tut{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:var(--surface-2);
+.tour-tut{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:var(--r);background:var(--surface-2);
   color:var(--label);font:inherit;text-align:start;cursor:pointer}
 .tour-tut .icon,.tour-tut svg{flex:none;color:var(--label-3,var(--label));font-size:.875rem}
 [dir="rtl"] .tour-tut svg{transform:scaleX(-1)}
@@ -54,7 +54,7 @@
 /* A stop that hands the screen over (a sheet to use): no dimmer, a ring and a slim bar at the
    top, or at the bottom when the sheet reaches that high. */
 .tour-free{pointer-events:none}
-.tour-ring{position:fixed;border-radius:14px;outline:2px solid var(--acc);box-shadow:0 0 0 4px rgba(0,0,0,.18);pointer-events:none;
+.tour-ring{position:fixed;border-radius:var(--r-card);outline:2px solid var(--acc);box-shadow:0 0 0 4px rgba(0,0,0,.18);pointer-events:none;
   transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease}
 .tour-bar{top:calc(var(--sat,0px) + 10px);left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:10px 14px 10px;
   box-shadow:0 10px 32px -8px rgba(0,0,0,.6);border:1px solid var(--sep,transparent)}

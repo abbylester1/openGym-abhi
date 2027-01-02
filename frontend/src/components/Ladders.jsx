@@ -62,7 +62,7 @@ function TrainIt ({ ladder, rung, close }) {
         <Icon name="plus" className="chev" />
       </button>)}
       <button type="button" className="item" onClick={() => put('_new')}>
-        <span className="lrow-i" style={{ background: 'var(--surface-3)' }}><Icon name="plusCircle" /></span>
+        <span className="lrow-i rest"><Icon name="plusCircle" /></span>
         <span className="grow"><span className="tt">{t('New routine')}</span></span><Icon name="plus" className="chev" />
       </button>
     </div>

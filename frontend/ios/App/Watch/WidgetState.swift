@@ -27,8 +27,8 @@ struct WidgetState: Codable, Equatable {
     /// Sets logged on the watch that have not reached the iPhone yet (nil: none).
     var unsent: Int?
 
-    static let idle = WidgetState(mode: "idle", title: "openGym", detail: "", restEndsAt: nil)
-    static let groupId = "group.ch.opengym.app"
+    static let idle = WidgetState(mode: "idle", title: "GymOS", detail: "", restEndsAt: nil)
+    static let groupId = "group.com.abbylester.gymos"
     private static let key = "widgetState"
 
     static func == (a: WidgetState, b: WidgetState) -> Bool {
@@ -72,22 +72,20 @@ extension WidgetState {
     }
 }
 
-/// openGym's mark (assets/logo/opengym-mark.svg): five plain rectangles on a 352 x 174 grid, square
-/// corners. One shape, so it takes the watch face's tint and stays sharp at every complication size.
-struct OpenGymLogo: Shape {
-    /// The brand green (#A3E635): the logo's colour wherever it is not tinted by the face.
-    static let green = Color(red: 163 / 255, green: 230 / 255, blue: 53 / 255)
+/// GymOS's mark, the three rising bars. One shape, so it takes the watch face's tint and stays sharp
+/// at every complication size.
+struct GymOSLogo: Shape {
+    /// The brand's cobalt as it reads on black: the logo's colour wherever it is not tinted by the face.
+    static let blue = Color(red: 0x4c / 255, green: 0x8d / 255, blue: 0xff / 255)
 
     func path(in rect: CGRect) -> Path {
-        let boxes: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [
-            (80, 242, 352, 28), (80, 199, 36, 114), (131, 169, 47, 174), (334, 169, 47, 174), (396, 199, 36, 114),
-        ]
-        let minX: CGFloat = 80, minY: CGFloat = 169, w: CGFloat = 352, h: CGFloat = 174
-        let scale = min(rect.width / w, rect.height / h)
-        let ox = rect.midX - w * scale / 2, oy = rect.midY - h * scale / 2
+        let boxes: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [(0, 32, 14, 24), (19, 18, 14, 38), (38, 0, 14, 56)]
+        let scale = min(rect.width / 52, rect.height / 56)
+        let ox = rect.midX - 26 * scale, oy = rect.midY - 28 * scale
         var p = Path()
-        for (x, y, bw, bh) in boxes {
-            p.addRect(CGRect(x: ox + (x - minX) * scale, y: oy + (y - minY) * scale, width: bw * scale, height: bh * scale))
+        for (x, y, w, h) in boxes {
+            p.addRoundedRect(in: CGRect(x: ox + x * scale, y: oy + y * scale, width: w * scale, height: h * scale),
+                             cornerSize: CGSize(width: 4 * scale, height: 4 * scale))
         }
         return p
     }

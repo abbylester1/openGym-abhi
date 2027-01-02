@@ -60,8 +60,8 @@ describe('tn() — plural forms from the pack', () => {
 
   it('fills every placeholder, not just the count', () => {
     _setLangState('ru', ru, null, null)
-    expect(tn('{0} set · {1} work', '{0} sets · {1} work', 2, 3)).toBe('2 подхода · 3 рабочих')
-    expect(tn('{0} set · {1} work', '{0} sets · {1} work', 5, 4)).toBe('5 подходов · 4 рабочих')
+    expect(tn('', '{0} sets bring an {1} with them.', 1, 'RIR')).toBe('В 1 подходе есть RIR.')
+    expect(tn('', '{0} sets bring an {1} with them.', 5, 'RIR')).toBe('В 5 подходах есть RIR.')
   })
 
   it('reads the forms off the plural key, so a singular-only key needs no entry', () => {

@@ -7,9 +7,9 @@ import { recordHintText } from '../lib/set-records.js'
 
 /** The words for one record kind. On an assistance machine the load is help, so less is more. */
 export function recordKindLabel(kind, assisted = false) {
-  if (kind === 'weight') return assisted ? t('Least help yet') : t('Heaviest yet')
+  if (kind === 'weight') return assisted ? t('Least help yet') : t('Heaviest set yet')
   if (kind === 'reps') return assisted ? t('Most reps with this help') : t('Most reps at this weight')
-  if (kind === 'e1rm') return t('Best e1RM')
+  if (kind === 'e1rm') return t('Best estimated max')
   if (kind === 'volume') return t('Biggest set')
   return ''
 }

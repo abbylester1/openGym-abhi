@@ -1,7 +1,7 @@
 // The phone app's Home Screen and Lock Screen widgets, the page's side. Native: on the iPhone
 // ios/App/App/WidgetBridgePlugin.swift writes what this builds to the App Group, and the widget
-// extension in ios/App/OpenGymWidgets reads it; on Android WidgetBridgePlugin.java keeps it in
-// SharedPreferences and redraws the widgets (OpenGymWidgetProvider.java).
+// extension in ios/App/GymOSWidgets reads it; on Android WidgetBridgePlugin.java keeps it in
+// SharedPreferences and redraws the widgets (GymOSWidgetProvider.java).
 //
 // A widget runs without the app, so the page hands it a small snapshot whenever something it shows
 // changes: the plan for today and the coming week (so the widget can turn the page at midnight on
@@ -32,8 +32,8 @@ import { levelOf } from './levels.js'
 import { challengesOn, monthChallenges, progressOf } from './challenges.js'
 import { challengeTitle, challengeCount, doneLine } from './challenge-copy.js'
 import { deriveSessionName } from './session-merge.js'
-import { queueOf, weekTally } from './queue.js'
-import { workoutsLeft } from './week-left.js'
+import { queueOf } from './queue.js'
+import { weekPlan, workoutsLeft } from './week-left.js'
 import { todayISO, isoOf, fmtNum, weekStartOf, startOfWeek, weekKey, exerciseNameText } from './format.js'
 import { accentPair, accentValue } from './accent.js'
 import { speedUnitOf } from './speed.js'
@@ -217,7 +217,7 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
   const days = []
   for (let i = 0; i < WIDGET_DAYS; i++) days.push(dayOf(st, shift(today, i), today))
   let week = { done: 0, planned: 0 }
-  try { week = weekTally(st, today) } catch { /* the widget shows no fraction then */ }
+  try { week = weekPlan(st, today) } catch { /* the widget shows no fraction then */ }
   const streakX = streakOf(st, today)
   const streak = streakX.current
   const ws = weekStartOf(st)
@@ -229,8 +229,8 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
     weekFrom,
     weekUntil: shift(weekFrom, 7),
     unit: st.unit === 'lb' ? 'lb' : 'kg',
-    accent: pair?.accent || '#a3e635',
-    ink: pair?.ink || '#0c0e12',
+    accent: pair?.accent || '#4c8dff',
+    ink: pair?.ink || '#ffffff',
     days,
     week: { done: week.done || 0, planned: week.planned || 0 },
     // v1.4.5 (#753): what is left of the week's plan, { left, of }, or null with no plan (a
@@ -272,7 +272,7 @@ export function buildWidgetSnapshot (S, { today = todayISO() } = {}) {
       nothingPlanned: t('Nothing planned'),
       noWeighIn: t('No weigh-ins yet'),
       startNow: t('Start'),
-      // Android's "What to show" screen, in the app's language (OpenGymWidgetConfigure.java).
+      // Android's "What to show" screen, in the app's language (GymOSWidgetConfigure.java).
       whatToShow: t('What to show'),
       secondThing: t('And beside it'),
       kinds: { streak: t('Week streak'), weight: t('Weight goal'), week: t('This week'), next: t('Next workout'), records: t('Records'), volume: t('Volume'), challenges: t('Challenges') },

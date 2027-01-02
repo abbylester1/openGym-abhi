@@ -163,7 +163,7 @@ export default function WorkoutCoachSheet({ entryIdx, reason: startReason = null
           </div>
           <TextField className="adapt-text" value={text} maxLength={400} placeholder={reason === 'pain' ? t('Where, and what movement hurts? (optional)') : t('Anything else? (optional)')}
             onChange={e => setText(e.target.value)} />
-          {error && <p className="small" style={{ color: 'var(--red)' }}>{error}</p>}
+          {error && <p className="small" style={{ color: 'var(--red-ink)' }}>{error}</p>}
           <div className="pcard-ft" style={{ paddingInline: 0 }}>
             <Button variant="primary" icon="sparkles" onClick={send} disabled={!reason || busy}>{t('Ask the Coach')}</Button>
             <Button onClick={close}>{t('Cancel')}</Button>

@@ -9,6 +9,7 @@ import Workout from './Workout.jsx'
 import { DEF, useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
 import { beep, vibrate } from '../lib/sound.js'
+import { recordLine } from '../lib/live-tiles.js'
 
 vi.mock('../lib/sound.js', () => ({ beep: vi.fn(), vibrate: vi.fn(), alertBuzz: vi.fn(), unlock: vi.fn(), restOver: vi.fn() }))
 vi.mock('../lib/api.js', () => ({ api: vi.fn(() => Promise.resolve({})) }))
@@ -43,8 +44,8 @@ describe('records on the set in the workout', () => {
     mount()
     expect(container.querySelectorAll('.setrec')).toHaveLength(0)
     const hint = container.querySelector('.setrec-hint')
-    expect(hint.textContent).toContain('Heavier than ever')
-    expect(hint.textContent).toContain('Beats your best e1RM')
+    expect(hint.textContent).toContain('Heaviest set yet')
+    expect(hint.textContent).toContain('Best estimated max')
   })
   it('ticking a record set shows the trophy with its kinds, buzzes and cheers', () => {
     mount()
@@ -52,13 +53,22 @@ describe('records on the set in the workout', () => {
     act(() => { tick.click() })
     const rec = container.querySelector('.setrec')
     expect(rec.textContent).toContain('Record!')
-    expect(rec.textContent).toContain('Heaviest yet')
-    expect(rec.textContent).toContain('Best e1RM')
+    expect(rec.textContent).toContain('Heaviest set yet')
+    expect(rec.textContent).toContain('Best estimated max')
     expect(rec.textContent).toContain('Biggest set')
     expect(vibrate).toHaveBeenCalledWith([40, 60, 40, 60, 120])
     expect(vi.mocked(beep).mock.calls.some(c => c[1] === 1760)).toBe(true)
     // The hint moved to the next open set: 70 × 6, under the 8 reps done at 80.
-    expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best e1RM/)
+    expect(container.querySelector('.setrec-hint').textContent).toMatch(/% of your best estimated max/)
+  })
+  it('the same set again is no longer promised as a record, here or on the lock screen', () => {
+    mount()
+    act(() => useStore.getState().update(s => { Object.assign(s.active.entries[0].sets[2], { w: 82.5, r: 8 }) }))
+    act(() => { container.querySelectorAll('.setrow')[1].querySelector('[role="checkbox"], input[type="checkbox"], button.ck, .ck').click() })
+    const hint = '1 more rep for a record at this weight · 100% of your best estimated max'
+    expect(container.querySelector('.setrec-hint').textContent).toBe(hint)
+    const S = useStore.getState().S, entry = S.active.entries[0]
+    expect(recordLine(S, entry, entry.sets[2])).toBe(hint)
   })
   it('the switches hide the trophy and the hint, and keep the sound out', () => {
     mount({ liveRecords: false, recordHints: false })

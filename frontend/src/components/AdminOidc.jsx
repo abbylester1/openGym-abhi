@@ -46,10 +46,10 @@ export default function AdminOidc() {
         : ok ? 'Sign-in with ' + st.label + ' is working: the provider answered and its signing keys are loaded.'
           : 'The provider has not answered properly yet, so nobody can sign in with ' + st.label + '. The last error says why.'}
     </div>
-    {st && st.lastError && <div className="small" role="alert" style={{ color: 'var(--red)', marginBottom: 10 }}>
+    {st && st.lastError && <div className="small" role="alert" style={{ color: 'var(--red-ink)', marginBottom: 10 }}>
       Last error ({when(st.lastErrorAt)}): {st.lastError}
     </div>}
-    {st && st.plainHttp && <div className="small" style={{ color: 'var(--orange)', marginBottom: 10 }}>
+    {st && st.plainHttp && <div className="small" style={{ color: 'var(--orange-ink)', marginBottom: 10 }}>
       The provider is on plain http. Fine for a test, but tokens cross the network readable.
     </div>}
     {rows.map(([k, v]) => <div key={k} className="row between" style={{ padding: '6px 0', borderBottom: 'var(--hair) solid var(--sep)', gap: 12 }}>

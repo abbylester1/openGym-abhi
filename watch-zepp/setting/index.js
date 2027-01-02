@@ -1,14 +1,14 @@
-// The openGym watch app's settings page, shown inside the Zepp phone app: where the watch is paired
-// with the user's own openGym server. The address and the code from openGym (Settings, Zepp OS
+// The GymOS watch app's settings page, shown inside the Zepp phone app: where the watch is paired
+// with the user's own GymOS server. The address and the code from GymOS (Settings, Zepp OS
 // watch, Pair a watch) go into the Zepp app's settings storage, and the Side Service trades the
 // code for a watch token (app-side/index.js). In the phone's language (setting/i18n).
 import { gettext } from 'i18n'
 
-// The brand's green as a fill (with its near-black on it), and a deeper shade of it as words on the
-// settings page's light background, where #a3e635 itself is 1.5:1 (#4a7a0e is 5.2:1).
-const LIME = '#A3E635'
-const ON_LIME = '#0C0E12'
-const LIME_TEXT = '#4A7A0E'
+// The brand's cobalt as a fill (with white on it), and a deeper shade of it as words on the settings
+// page's light background.
+const ACC = '#1D63ED'
+const ON_ACC = '#FFFFFF'
+const ACC_TEXT = '#1554D4'
 const QUIET = '#6E6E73'
 
 AppSettingsPage({
@@ -21,7 +21,7 @@ AppSettingsPage({
     const paired = !!st.getItem('token') && status.state !== 'failed'
     const line = status.state === 'pairing' ? gettext('pairing')
       : status.state === 'failed' ? gettext('failed')
-      : paired ? gettext('paired').replace('{0}', status.name || 'openGym')
+      : paired ? gettext('paired').replace('{0}', status.name || 'GymOS')
       : gettext('not_paired_yet')
 
     const field = (key, label, extra = {}) => TextInput({
@@ -41,7 +41,7 @@ AppSettingsPage({
       View({ style: { marginTop: '16px' } }, [
         Button({
           label: gettext('pair'),
-          style: { width: '100%', borderRadius: '24px', background: LIME, color: ON_LIME, fontWeight: '700', fontSize: '17px', height: '48px' },
+          style: { width: '100%', borderRadius: '24px', background: ACC, color: ON_ACC, fontWeight: '700', fontSize: '17px', height: '48px' },
           onClick: () => {
             if (this.state.server) st.setItem('server', this.state.server)
             // The Side Service hears the change and redeems it (onSettingsChange).
@@ -49,7 +49,7 @@ AppSettingsPage({
           },
         }),
       ]),
-      Text({ paragraph: true, style: { fontSize: '15px', lineHeight: '22px', marginTop: '16px', color: status.state === 'failed' ? '#FF453A' : paired ? LIME_TEXT : QUIET } }, line),
+      Text({ paragraph: true, style: { fontSize: '15px', lineHeight: '22px', marginTop: '16px', color: status.state === 'failed' ? '#FF453A' : paired ? ACC_TEXT : QUIET } }, line),
       paired ? View({ style: { marginTop: '24px' } }, [
         Button({
           label: gettext('unpair'),

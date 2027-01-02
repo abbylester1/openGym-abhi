@@ -5,7 +5,7 @@
 //   ?code=…; the verifier waits in sessionStorage meanwhile, and the key is filed on the server as
 //   the instance's OpenRouter key.
 //   Phone (bring your own key): the system browser session goes to openrouter.ai and comes back
-//   through https://opengym.ch/openrouter/ to opengym://openrouter, which the session catches; the
+//   through https://opengym.ch/openrouter/ to gymos://openrouter, which the session catches; the
 //   key goes into secure storage like a pasted one. Headless mode (a code to paste) is the
 //   fallback when the way back does not work.
 import { makePkce, authUrl, readCallback, pastedCode, exchangeCode, PHONE_CALLBACK, APP_RETURN } from '../../../api/coach/core/openrouter-oauth.js'
@@ -61,7 +61,7 @@ export async function phoneSession({ fetch: fetchImpl } = {}) {
   return {
     url: authUrl({ callbackUrl: PHONE_CALLBACK, challenge: p.challenge, state: p.state }),
     headlessUrl: authUrl({ challenge: p.challenge }),
-    /** The opengym://openrouter address the browser came back on. */
+    /** The gymos://openrouter address the browser came back on. */
     finish: async back => {
       const cb = readCallback(back, p.state)
       if (cb.error) throw Object.assign(new Error(cb.error), { code: cb.error === 'denied' || cb.error === 'nocode' ? 'cancelled' : cb.error })

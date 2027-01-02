@@ -1,7 +1,7 @@
 // Share a weekly plan.
 //
 // Two jobs:
-//  1. A small, self-contained file a friend can import into THEIR openGym — just the
+//  1. A small, self-contained file a friend can import into THEIR GymOS — just the
 //     routines + the week schedule + the custom exercises those routines use. It never
 //     carries workouts, weigh-ins or settings, and importing MERGES (adds routines with
 //     fresh ids) so nothing the friend already has is touched.
@@ -44,7 +44,7 @@ const PLAN_UNITS = new Set(['kg', 'lb'])
 // A plan's numbers are in the unit that wrote it. Missing unit is deliberately legacy-compatible:
 // old files were read as already being in the recipient's unit, so keep their values unchanged.
 const planUnit = value => value === 'lbs' ? 'lb' : PLAN_UNITS.has(value) ? value : null
-const unitError = () => { throw new Error(t('this isn’t an openGym plan file')) }
+const unitError = () => { throw new Error(t('this isn’t a GymOS plan file')) }
 
 function declaredPlanUnit(data) {
   let declared = null
@@ -286,7 +286,7 @@ export function buildPlanBundle(S, name) {
   // The plan's exercises that are shown in a weight unit of their own (#657), so a shared lb
   // machine arrives as one. The numbers stay in the file's `unit`; an older app skips the map.
   const exUnit = Object.fromEntries([...usedIds].map(id => [id, exUnitPin(S, id)]).filter(([, u]) => u))
-  return { opengym_plan: PLAN_FMT, exported: todayISO(), name: name || '', unit, week, routines, customEx,
+  return { gymos_plan: PLAN_FMT, exported: todayISO(), name: name || '', unit, week, routines, customEx,
     ...(Object.keys(exUnit).length ? { exUnit } : {}),
     ...(programmes.length ? { programme_fmt: PROGRAMME_FMT, programmes } : {}) }
 }
@@ -313,11 +313,12 @@ export function buildProgrammeBundle(S, id) {
  * is trained.
  */
 export function parsePlan(raw, destinationUnit = 'kg') {
-  const notPlan = () => Object.assign(new Error(t('this isn’t an openGym plan file')), { code: 'not-plan' })
+  const notPlan = () => Object.assign(new Error(t('this isn’t a GymOS plan file')), { code: 'not-plan' })
   let data = raw
   if (typeof raw === 'string') { try { data = JSON.parse(raw) } catch { throw notPlan() } }
   const destination = planUnit(destinationUnit)
-  if (!data || typeof data !== 'object' || Array.isArray(data) || !data.opengym_plan || !Array.isArray(data.routines) || !destination) {
+  data = readLegacyPlan(data)
+  if (!data || typeof data !== 'object' || Array.isArray(data) || !data.gymos_plan || !Array.isArray(data.routines) || !destination) {
     throw notPlan()
   }
   const sourceUnit = declaredPlanUnit(data)
@@ -586,8 +587,8 @@ const PLAN_CSS = `
   .ticks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3pt; margin-top: 4pt; }
   .ticks i { display: block; width: 9pt; height: 9pt; border: 1px solid #c4c9d2; border-radius: 2pt; }
 
-  .ss { border-inline-start: 2.5pt solid var(--lime); padding-inline-start: 8pt; margin: 4pt 0; }
-  .ss-tag { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--lime-ink); font-weight: 700; padding-top: 5pt; }
+  .ss { border-inline-start: 2.5pt solid var(--acc); padding-inline-start: 8pt; margin: 4pt 0; }
+  .ss-tag { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-ink); font-weight: 700; padding-top: 5pt; }
   .ss .ex:last-child { border-bottom: 0; }
 
   table.week th { width: 32%; text-transform: none; letter-spacing: 0; font-size: 9pt; color: var(--ink); font-weight: 600; padding: 4pt 8pt 4pt 0; border-bottom: 1px solid var(--rule-soft); }
@@ -737,4 +738,9 @@ export async function printPlan(S, owner, { withPictures = false, name, beforePr
   const html = planPrintHTML(S, owner, { ...opts, pictures })
   if (beforePrint && beforePrint() === false) return
   return printDocument(html, job)
+}
+
+/** A plan written by openGym (opengym.ch's library, older files and links) read as one of ours. */
+export function readLegacyPlan(data) {
+  return data?.opengym_plan && !data.gymos_plan ? { ...data, gymos_plan: data.opengym_plan } : data
 }

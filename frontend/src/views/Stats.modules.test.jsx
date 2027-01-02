@@ -39,7 +39,7 @@ describe('Stats follows the modules', () => {
   it('Everything: Body and Effort in the index, the weight tile, the streak, the links under Body', () => {
     mount(undefined)
     expect(parts()).toEqual(['Overview', 'Body', 'Lifts', 'Effort'])
-    expect(kpis()).toContain('Weight 30d')
+    expect(kpis()).toContain('Body weight, 30 days')
     expect(host.querySelector('#stats-body [data-stats-links]')).toBeTruthy()
     expect(links()).toContain('Body measurements')
     expect(host.querySelector('.kpis.two')).toBeFalsy()
@@ -50,7 +50,7 @@ describe('Stats follows the modules', () => {
     // Effort stays in "Just training": the part is there
     expect(parts()).toEqual(['Overview', 'Lifts', 'Effort'])
     expect(host.querySelector('#stats-body')).toBeFalsy()
-    expect(kpis()).not.toContain('Weight 30d')
+    expect(kpis()).not.toContain('Body weight, 30 days')
     expect(host.querySelector('.kpis.two')).toBeTruthy()
     expect(host.querySelector('#stats-lifts [data-stats-links]')).toBeTruthy()
     expect(links()).toEqual(['Structural balance', 'Journal', 'Tools'])

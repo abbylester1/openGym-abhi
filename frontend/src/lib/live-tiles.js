@@ -21,7 +21,7 @@ import { activeGym, gymLabel, gymsOf } from './gym-inventory.js'
 import { sanitizeHr } from './heart-rate.js'
 import { bodyKgFor, MET } from './active-energy.js'
 import { TILES } from './live-layout.js'
-import { recordBaseline, recordHint, recordHintText, recordHintsOn } from './set-records.js'
+import { recordBaseline, baselineAt, recordHint, recordHintText, recordHintsOn } from './set-records.js'
 import { sessionHistory } from './backfill.js'
 import { entryDbLoad } from './dumbbells.js'
 import { formulaOf } from './onerm.js'
@@ -114,7 +114,7 @@ export function recordLine (S, e, s) {
   const f = formulaOf(S)
   const base = recordBaseline(sessionHistory(S), e.id, { as: entryDbLoad(e), formula: f })
   const row = s.sides ? (!s.sides.L?.done ? s.sides.L : s.sides.R) : s
-  return recordHintText(recordHint({ w: row?.w, r: row?.r }, base, f)) || ''
+  return recordHintText(recordHint({ w: row?.w, r: row?.r }, baselineAt(e, e.sets.indexOf(s), base, f), f)) || ''
 }
 
 /** The effort label for `v` on the profile's scale: "RIR 2", "RPE 8". */

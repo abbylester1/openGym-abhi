@@ -27,7 +27,7 @@ import { handleScannedText, scanQrCode } from './ScanCode.jsx'
 import { openLibraryLink, _resetLibraryLinksForTests } from './LibraryLink.jsx'
 import { libraryLinkFromUrl } from '../lib/library-link.js'
 
-const plan = { opengym_plan: 1, name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'] }, routines: [{ id: 'r0', name: 'Day A', ex: [{ id: '0025', sets: 3, reps: 8 }] }], customEx: [] }
+const plan = { gymos_plan: 1, name: 'Bar and floor', unit: 'kg', week: { 1: ['r0'] }, routines: [{ id: 'r0', name: 'Day A', ex: [{ id: '0025', sets: 3, reps: 8 }] }], customEx: [] }
 const ok = body => async () => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })
 
 beforeEach(() => {
@@ -50,7 +50,7 @@ describe('a scanned code goes to its handler', () => {
 
   it('anything else is shown back, not acted on', async () => {
     await handleScannedText('WIFI:S:gym;T:WPA;P:hunter2;;', { indexAddress: null })
-    expect(m.toasts).toEqual(['That’s not an openGym code: WIFI:S:gym;T:WPA;P:hunter2;;'])
+    expect(m.toasts).toEqual(['That’s not a GymOS code: WIFI:S:gym;T:WPA;P:hunter2;;'])
     expect(m.routine.length + m.tags.length + m.imports.length).toBe(0)
   })
 

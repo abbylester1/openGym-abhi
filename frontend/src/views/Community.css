@@ -33,10 +33,10 @@
 .com-face img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Previews: one 56 px tile per kind. */
-.com-pre{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--surface-2);font-size:1.5rem;overflow:hidden;position:relative}
-.com-pre.sm{width:36px;height:36px;border-radius:10px;font-size:var(--fs-body)}
+.com-pre{flex:none;width:56px;height:56px;border-radius:var(--r-card);display:grid;place-items:center;background:var(--surface-2);font-size:1.5rem;overflow:hidden;position:relative}
+.com-pre.sm{width:36px;height:36px;border-radius:var(--r);font-size:var(--fs-body)}
 .com-pre-pic img{width:100%;height:100%;object-fit:cover}
-.com-pre-pic.big,.com-sheet-top .com-pre{width:84px;height:84px;border-radius:18px}
+.com-pre-pic.big,.com-sheet-top .com-pre{width:84px;height:84px;border-radius:var(--r-lg)}
 .com-pre-look{grid-auto-flow:column;gap:2px;background:color-mix(in srgb,var(--look) 16%,var(--surface-2))}
 .com-pre-look .com-emoji{font-size:var(--fs-title2);line-height:1}
 .com-swatch{width:26px;height:26px;border-radius:50%}

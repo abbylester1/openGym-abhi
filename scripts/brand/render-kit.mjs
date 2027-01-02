@@ -1,8 +1,8 @@
-// openGym brand kit: PNGs of every logo SVG (make-kit.py) and the banners, with headless Chrome.
+// GymOS brand kit: PNGs of every logo SVG (make-kit.py) and the banners, with headless Chrome.
 //
 //   CHROME=/path/to/chrome node scripts/brand/render-kit.mjs website/brand/kit
 //
-// Banners use the official lockup (logo/opengym-logo-for-dark-backgrounds.svg, outlined),
+// Banners use the official lockup (logo/gymos-logo-for-dark-backgrounds.svg, outlined),
 // brand green only, ink #0C0E12, and a real app screenshot from assets/screenshots.
 // Text is Roboto (ROBOTO=path/to/Roboto.ttf), the app's typeface on Android.
 import fs from 'node:fs'
@@ -22,8 +22,8 @@ if (!chrome || !roboto) { console.error('set CHROME and ROBOTO'); process.exit(2
 
 const b64 = f => fs.readFileSync(f).toString('base64')
 const svgOf = f => fs.readFileSync(path.join(out, f), 'utf8').replace(/^<svg[^>]*?width="[^"]*"\s*height="[^"]*"/, m => m.replace(/width="[^"]*"\s*height="[^"]*"/, 'width="100%" height="100%"'))
-const LOCKUP = svgOf('logo/opengym-logo-for-dark-backgrounds.svg')
-const MARK = svgOf('logo/opengym-mark-green.svg')
+const LOCKUP = svgOf('logo/gymos-logo-for-dark-backgrounds.svg')
+const MARK = svgOf('logo/gymos-mark-green.svg')
 const SHOT = 'data:image/png;base64,' + b64(path.join(root, 'assets/screenshots/workout.png'))
 const SHOT2 = 'data:image/png;base64,' + b64(path.join(root, 'assets/screenshots/home.png'))
 
@@ -41,14 +41,14 @@ h1 em{font-style:normal;color:#a3e635}
 
 // x, y, sizes in px of each banner; s = scale unit (1% of the height)
 const BANNERS = [
-  { name: 'opengym-social-1200x630', w: 1200, h: 630, kind: 'split' },
-  { name: 'opengym-github-1280x640', w: 1280, h: 640, kind: 'split' },
-  { name: 'opengym-discord-960x540', w: 960, h: 540, kind: 'split' },
-  { name: 'opengym-x-header-1500x500', w: 1500, h: 500, kind: 'wide' },
-  { name: 'opengym-linkedin-1584x396', w: 1584, h: 396, kind: 'wide' },
-  { name: 'opengym-youtube-2560x1440', w: 2560, h: 1440, kind: 'safe' },
-  { name: 'opengym-wallpaper-desktop-2560x1440', w: 2560, h: 1440, kind: 'wall' },
-  { name: 'opengym-wallpaper-phone-1170x2532', w: 1170, h: 2532, kind: 'wallphone' },
+  { name: 'gymos-social-1200x630', w: 1200, h: 630, kind: 'split' },
+  { name: 'gymos-github-1280x640', w: 1280, h: 640, kind: 'split' },
+  { name: 'gymos-discord-960x540', w: 960, h: 540, kind: 'split' },
+  { name: 'gymos-x-header-1500x500', w: 1500, h: 500, kind: 'wide' },
+  { name: 'gymos-linkedin-1584x396', w: 1584, h: 396, kind: 'wide' },
+  { name: 'gymos-youtube-2560x1440', w: 2560, h: 1440, kind: 'safe' },
+  { name: 'gymos-wallpaper-desktop-2560x1440', w: 2560, h: 1440, kind: 'wall' },
+  { name: 'gymos-wallpaper-phone-1170x2532', w: 1170, h: 2532, kind: 'wallphone' },
 ]
 
 function body(b) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The logo mark (assets/logo/opengym-mark.svg) for the status bar: an alpha mask, so white. -->
+<!-- The logo mark, three rising bars, for the status bar: an alpha mask, so white. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -7,5 +7,5 @@
     android:viewportHeight="24">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M2.00,11.20h20.00v1.59h-20.00zM2.00,8.76h2.05v6.48h-2.05zM4.90,7.06h2.67v9.89h-2.67zM16.43,7.06h2.67v9.89h-2.67zM19.95,8.76h2.05v6.48h-2.05z" />
+        android:pathData="M3,14.7h4.5v6.3h-4.5zM9.75,9.9h4.5v11.1h-4.5zM16.5,3h4.5v18h-4.5z" />
 </vector>

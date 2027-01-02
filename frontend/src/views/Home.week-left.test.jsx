@@ -37,6 +37,17 @@ describe('workouts left this week on Home (#753)', () => {
   it('says so when the week is done', () => {
     mountWith({ week: { 1: ['A'] }, workouts: [{ id: 'w', d: todayISO(), start: Date.now(), name: 'Push', routineIds: ['A'], entries: [] }] })
     expect(line()).toBe('All done this week. Nice.')
+    // said once: today's row leaves it to this line
+    expect(host.querySelector('.today-row').textContent).toBe('TodayPush')
+  })
+  it('a workout added to a free day after the plan is done counts, and only this line says so', () => {
+    const planned = (new Date(todayISO() + 'T12:00:00').getDay() + 1) % 7
+    mountWith({
+      week: { [planned]: ['A'] }, dayPlan: { [todayISO()]: 'B' },
+      workouts: [{ id: 'w', d: todayISO(), start: Date.now(), name: 'Push', routineIds: ['A'], entries: [] }],
+    })
+    expect(line()).toBe('1 of 2 left this week')
+    expect(host.querySelector('.streak-card').textContent).not.toContain('this week')
   })
   it('says nothing without a plan', () => {
     mountWith({})

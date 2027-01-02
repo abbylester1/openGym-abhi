@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { recordBaseline, recordKindsOf, entryRecords, savedEntryRecords, recordHint, repRecordTable, repsRecordAt, repFactor, liveRecordsOn, recordHintsOn, recordSoundOn } from './set-records.js'
+import { recordBaseline, baselineAt, recordKindsOf, entryRecords, savedEntryRecords, recordHint, repRecordTable, repsRecordAt, repFactor, liveRecordsOn, recordHintsOn, recordSoundOn } from './set-records.js'
 import { sessionPrs, isWeightPr } from './finish-workout.js'
 import { estimate1RM } from './onerm.js'
 
@@ -122,6 +122,19 @@ describe('record hint', () => {
   it('is null for the first time and for a row without reps', () => {
     expect(recordHint({ w: 80, r: 6 }, recordBaseline(S0([]), BENCH))).toBeNull()
     expect(recordHint({ w: 80, r: 0 }, b)).toBeNull()
+  })
+  it('holds the next set against the record set earlier today', () => {
+    const entry = { id: BENCH, sets: [set(105, 5), { w: 105, r: 5 }, set(120, 5)] }
+    const h = recordHint({ w: 105, r: 5 }, baselineAt(entry, 1, b))
+    expect(h).toEqual({ pct: 100, moreReps: 1, record: [] })
+    // The same answer the trophy gives once it is ticked.
+    entry.sets[1].done = true
+    expect(entryRecords(entry, b)[1]).toEqual([])
+    expect(b.weight).toBe(100)
+  })
+  it('counts the side of a per-side set already done', () => {
+    const entry = { id: BENCH, sets: [{ sides: { L: set(105, 5), R: { w: 105, r: 5 } } }] }
+    expect(recordHint({ w: 105, r: 5 }, baselineAt(entry, 0, b)).record).toEqual([])
   })
   it('follows the formula the profile chose', () => {
     const e = recordHint({ w: 80, r: 8 }, recordBaseline(S, BENCH, { formula: 'epley' }), 'epley')
