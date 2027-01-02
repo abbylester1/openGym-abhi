@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Issue #632: a weigh-in's `t` is its change stamp, not its day. sync-merge's stampChange
 // re-stamps it on every write, and an import writes a whole history at once, so 236 weigh-ins
-// from 2021-2022 all end up carrying the import moment. The body-weight chart and the Weight 30d
+// from 2021-2022 all end up carrying the import moment. The body-weight chart and the Body weight, 30 days
 // tile read that stamp as the time of the weigh-in: every imported point lands on today and the
 // 30-day window counts them all (a 2021-2022 import shows up as a +13.7 kg month). The readers
 // must place a weigh-in by its own date `d`, which the import leaves intact — verified end to
@@ -51,7 +51,7 @@ function mount(bodyweight) {
 }
 const bwChart = () => mocks.charts.filter(c => c.h === 160).at(-1)   // the only chart drawn at 160
 const bwCard = () => [...host.querySelectorAll('.card')].find(c => c.querySelector('h2')?.textContent === 'Body weight')
-const tile = () => [...host.querySelectorAll('.tile')].find(c => c.textContent.includes('Weight 30d'))
+const tile = () => [...host.querySelectorAll('.tile')].find(c => c.textContent.includes('Body weight, 30 days'))
 const press = label => act(() => [...bwCard().querySelectorAll('.seg button')].find(b => b.textContent === label).click())
 
 describe('Stats: body weight reads the weigh-in\'s own date', () => {
@@ -65,7 +65,7 @@ describe('Stats: body weight reads the weigh-in\'s own date', () => {
     expect(bwChart().points.map(p => p.d)).toEqual(imported.map(b => b.d))
   })
 
-  it('counts nothing in Weight 30d when no weigh-in is dated in the last 30 days', () => {
+  it('counts nothing in Body weight, 30 days when no weigh-in is dated in the last 30 days', () => {
     mount(imported)
     expect(tile().querySelector('.v').textContent).toBe('–')
   })

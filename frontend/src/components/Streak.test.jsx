@@ -133,7 +133,7 @@ describe('Home party', () => {
     useStore.getState().update(s => { s.streakSeen = { badge: 12, wk: null } })
     const el = render(<Party inf={info()} />)
     const party = el.querySelector('.streak-party')
-    expect(party.textContent).toContain('Week done. The flame lives on.')
+    expect(party.textContent).toContain('The flame lives on.')
     expect(party.querySelector('svg.flame')).toBeTruthy()
     expect(party.classList.contains('still')).toBe(true)
     expect(party.querySelector('.burst')).toBeNull()

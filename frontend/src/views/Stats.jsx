@@ -13,6 +13,8 @@ import { t, tn, exerciseNameFor, exerciseNameClass, getLang } from '../lib/i18n.
 import { nameIn } from '../lib/a11y-name.js'
 import { lifetimeTotals, likenessOf } from '../lib/lifetime.js'
 import { LB_KG } from '../lib/units.js'
+import HelpButton from '../components/HelpButton.jsx'
+import VolumeCard from '../components/VolumeCard.jsx'
 import CardioWeekCard from '../components/CardioWeek.jsx'
 import { bwSheet, goalSheet, calendarSheet, dayOverrideSheet, workoutDetailSheet, exerciseHistorySheet, WorkoutRow, bwDeltaColor, weighInsSheet } from '../sheets.jsx'
 import LineChart from '../components/LineChart.jsx'
@@ -454,7 +456,13 @@ function EffortCard({ S }) {
     : { key: b.rir, label: hd + ' ' + binLabel(b), n: b.n, share: b.pct || 0, color: 'var(--label-3)' })
 
   return <div className="card effort-card">
-    <h2>{t('Effort')} <span className="dim">· {t('how close to failure')}{estimated ? ' · ' + t('estimated') : ''}</span></h2>
+    <div className="help-h">
+      <h2>{t('Effort')} <span className="dim">· {t('how close to failure')}{estimated ? ' · ' + t('estimated') : ''}</span></h2>
+      <HelpButton title={t('Effort')} lines={[
+        t('Most working sets belong close to failure, not at it. Half at the floor and half at the top still average out to a healthy-looking middle.'),
+        t('RIR counts the reps you left in the tank; RPE reads the same effort off a 10-point scale, so RPE ≈ 10 − RIR. Pick whichever you already think in.'),
+      ]} />
+    </div>
     <Segmented className="seg-range" of={t('Effort')} value={win} onChange={setWin}
       options={[{ value: 30, label: '30d' }, { value: 90, label: '90d' }, { value: 365, label: '1Y' }, { value: 0, label: t('All') }]} />
     {sum.rated === 0 && sum.est === 0 ? <div className="muted small">{t('No rated sets in this period.')}</div> : <>
@@ -483,9 +491,6 @@ function EffortCard({ S }) {
       <h4 className="sec">{t('Where the sets land')}</h4>
       <StackBar parts={parts} ariaLabel={t('Where the sets land')}
         fmtValue={p => (p.n ? p.n + ' · ' + Math.round(p.share * 100) + '%' : '–')} />
-      <div className="small dim effort-foot">
-        {t('Most working sets belong close to failure, not at it. Half at the floor and half at the top still average out to a healthy-looking middle.')}
-      </div>
     </>}
   </div>
 }
@@ -519,6 +524,12 @@ export function ExerciseTimeCard({ S }) {
 // is rewritten with replaceState, not a router navigation, so the app's own scroll restore for a
 // route change never fights the scroll the tap just started.
 const sectionOfHash = () => (/[?&]section=([a-z]+)/.exec(typeof window === 'undefined' ? '' : window.location.hash || '') || [])[1] || ''
+const setAddress = v => {
+  try {
+    const base = (window.location.hash || '#/stats').split('?')[0]
+    window.history.replaceState(window.history.state, '', base + (v === 'overview' ? '' : '?section=' + v))
+  } catch { /* a sandboxed frame: the scroll is what matters */ }
+}
 export function StatsIndex({ sections }) {
   const asked = sectionOfHash()
   const [cur, setCur] = useState(sections.some(x => x.value === asked) ? asked : 'overview')
@@ -530,10 +541,7 @@ export function StatsIndex({ sections }) {
     // The same way up as the back-to-top button: a glide WebKit drops is finished as a jump.
     if (v === 'overview') { if (smooth) scrollToTop(); else window.scrollTo?.({ top: 0, behavior }) }
     else document.getElementById('stats-' + v)?.scrollIntoView?.({ block: 'start', behavior })
-    try {
-      const base = (window.location.hash || '#/stats').split('?')[0]
-      window.history.replaceState(window.history.state, '', base + (v === 'overview' ? '' : '?section=' + v))
-    } catch { /* a sandboxed frame: the scroll is what matters */ }
+    setAddress(v)
   }
   useEffect(() => {
     if (!asked || asked === 'overview' || !sections.some(x => x.value === asked)) return
@@ -566,6 +574,8 @@ export function StatsIndex({ sections }) {
       // the last part may be too short to reach the line: at the very bottom it is the one read
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) on = sections[sections.length - 1].value
       setCur(c => (c === on ? c : on))
+      // Scrolled away from the part the address names: coming back to Stats restores the place instead.
+      if (sectionOfHash() && sectionOfHash() !== on) setAddress('overview')
     }
     const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(spy) }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -928,7 +938,7 @@ export default function Stats() {
     <div className={'kpis' + (bodyOn ? '' : ' two')} data-tour="stats-tiles">
       <div className="tile"><div className="l">{t('Workouts')}</div><div className="v">{workouts.length}</div></div>
       <div className="tile"><div className="l">{t('This month')}</div><div className="v">{monthW}</div></div>
-      {bodyOn && <div className="tile"><div className="l">{t('Weight 30d')}</div><div className="v" style={{ color: bwDelta30 === null ? 'inherit' : bwDeltaColor(bwDelta30, (lastBW(S) || {}).w || 0) }}>{bwDelta30 === null ? '–' : (bwDelta30 > 0 ? '+' : '') + fmtNum(bwDelta30) + ' ' + S.unit}</div></div>}
+      {bodyOn && <div className="tile"><div className="l">{t('Body weight, 30 days')}</div><div className="v" style={{ color: bwDelta30 === null ? 'inherit' : bwDeltaColor(bwDelta30, (lastBW(S) || {}).w || 0) }}>{bwDelta30 === null ? '–' : (bwDelta30 > 0 ? '+' : '') + fmtNum(bwDelta30) + ' ' + S.unit}</div></div>}
       {/* Everything ever lifted (Discord): imports included, warm-ups only when the profile
           counts them (#719). */}
       {/* With the rest of the all-time sums under it (Discord, 10-22), and a size to picture. */}
@@ -945,6 +955,8 @@ export default function Stats() {
     {on('health') && <DailyFormCard S={S} />}
     {/* Cardio minutes a week, with a goal if you set one (D#84). */}
     {workouts.length > 0 && <CardioWeekCard S={S} />}
+
+    {lifetime > 0 && <VolumeCard S={S} />}
 
     <div className="card">
       <SeasonDeco spot="stats-heatmap" />
@@ -995,7 +1007,13 @@ export default function Stats() {
       <h2 className="stats-sect-h" id="stats-h-lifts">{t('Lifts')}</h2>
     <div className="card" data-tour="stats-records">
       <SeasonDeco spot="stats-peek" />
-      <h2>{t('Exercise progress')}</h2>
+      <div className="help-h">
+        <h2>{t('Exercise progress')}</h2>
+        {showEff && <HelpButton title={t('Exercise progress')} lines={[
+          t('A fuller dot means less left in the tank. The same weight at a lower {0} is progress the line alone doesn’t show.', hd),
+          t('RIR counts the reps you left in the tank; RPE reads the same effort off a 10-point scale, so RPE ≈ 10 − RIR. Pick whichever you already think in.'),
+        ]} />}
+      </div>
       {exHist.length ? <>
         {/* What to chart, as one grouped list: the exercise, then the chart of it. */}
         <div className="sect-b ex-pick">
@@ -1044,9 +1062,6 @@ export default function Stats() {
         </div>}
         {onE1 && <div className="small dim ex-note">
           {t('Best estimate from {0} on {1}. An estimate, not a tested max.', isoRun(fmtNum(e1Best.w) + ' ' + XS.unit + ' × ' + e1Best.r), fmtDate(e1Best.d, true))}
-        </div>}
-        {!onEff && !onE1 && !onMax && !onSets && !onRel && showEff && <div className="small dim ex-note">
-          {t('A fuller dot means less left in the tank. The same weight at a lower {0} is progress the line alone doesn’t show.', hd)}
         </div>}
         <div className="ex-days" data-ex-days>{exList.map((p, i) => {
           const top = topSetOf(p.sets)

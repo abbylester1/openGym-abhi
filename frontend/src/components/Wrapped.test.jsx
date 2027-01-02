@@ -50,7 +50,7 @@ describe('Home: the December card', () => {
     localStorage.setItem(NOW_KEY, '2026-12-01')
     render(<Card key="2" />)
     expect(host.textContent).toContain('Your 2026 in GymOS is ready 🎉')
-    act(() => button('Show me my year').click())
+    act(() => button('Open').click())
     expect(useWrappedUI.getState().year).toBe(2026)
   })
   it('goes for the year once put away, and stays away', () => {

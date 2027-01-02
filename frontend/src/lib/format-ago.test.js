@@ -27,20 +27,17 @@ describe('changeCount', () => {
   })
 })
 
-// The finish summary of a one-set workout read "1 sets · 1 work" (Android QA, v1.3.9).
 describe('setsWorkCount', () => {
   afterEach(() => _setLangState('en', {}, null, null))
 
-  it('has a singular', () => {
-    expect(setsWorkCount(1, 1)).toBe('1 set · 1 work')
-    expect(setsWorkCount(1, 0)).toBe('1 set · 0 work')
-    expect(setsWorkCount(4, 3)).toBe('4 sets · 3 work')
+  it('is a plain number, and names the warm-ups only when there were some', () => {
+    expect(setsWorkCount(4, 4)).toBe('4')
+    expect(setsWorkCount(6, 4)).toBe('4 + 2 warm-up')
   })
 
   it('and the packs carry it', () => {
     _setLangState('uk', uk, null, null)
-    expect(setsWorkCount(1, 1)).toBe(uk['{0} set · {1} work'].replace('{0}', '1').replace('{1}', '1'))
-    expect(uk['{0} set · {1} work']).not.toBe(uk['{0} sets · {1} work'])
+    expect(setsWorkCount(6, 4)).toBe(uk['{0} + {1} warm-up'].replace('{0}', '4').replace('{1}', '2'))
   })
 })
 

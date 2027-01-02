@@ -55,6 +55,20 @@ describe('Stats sections (P5)', () => {
     act(() => index()[0].click())
     expect(window.location.hash).toBe('#/stats')
   })
+  it('drops the part from the address once the page is scrolled to another one', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout', 'clearTimeout'] })
+    try {
+      window.history.replaceState(null, '', '#/stats')
+      mount()
+      act(() => index()[2].click())
+      expect(window.location.hash).toBe('#/stats?section=lifts')
+      Object.defineProperty(document.documentElement, 'scrollHeight', { value: 99999, configurable: true })
+      host.querySelectorAll('.stats-sect').forEach((el, i) => { el.getBoundingClientRect = () => ({ top: i * 2000, bottom: 0 }) })
+      act(() => { vi.advanceTimersByTime(1000); window.dispatchEvent(new Event('scroll')); vi.advanceTimersByTime(50) })
+      expect(index()[0].getAttribute('aria-pressed')).toBe('true')
+      expect(window.location.hash).toBe('#/stats')
+    } finally { delete document.documentElement.scrollHeight; vi.useRealTimers() }
+  })
   it('opens on the part the address names', () => {
     window.history.replaceState(null, '', '#/stats?section=body')
     mount()

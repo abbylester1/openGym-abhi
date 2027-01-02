@@ -56,7 +56,7 @@ const chips = () => [...host.querySelectorAll('.queue .chip')]
 const chipTexts = () => chips().map(c => c.textContent)
 const status = () => host.querySelector('.queue .queue-status')?.textContent
 const todayTitle = () => host.querySelector('.today-row .ttl')?.textContent
-const card = () => [...host.querySelectorAll('.card .card-head-sub')].map(e => e.textContent).find(x => x.includes('this week'))
+const weekLine = () => host.querySelector('.wkleft')?.textContent
 
 describe('Home — coach week progress row', () => {
   it('replaces the weekday dots with one chip per session, in slot order, and lights the first', () => {
@@ -192,21 +192,21 @@ describe('Home — coach week progress row', () => {
     expect(todayTitle()).toBe('Core')
   })
 
-  it('the streak card counts the coach sessions done, wherever in the calendar they fell', () => {
+  it('the week line counts the coach sessions done, wherever in the calendar they fell', () => {
     // Ran long: the queue applied ten days ago and D1 logged the day after — never in this
     // calendar week, whichever weekday today is, so a calendar-week count would show 0 / 3.
     const since = Date.now() - 10 * 86400000, start = since + 3600000
     setS({ queue: queue({ since, startsOn: daysFromToday(-9) }), workouts: [{ ...logged('d1'), d: isoOf(new Date(start)), start, end: start + 3600000 }] })
     mount()
-    expect(card()).toMatch(/^1 \/ 3 this week · 1 workout total$/)
+    expect(weekLine()).toBe('2 of 3 left this week')
   })
 
-  it('the streak card counts your own day beside the coach week, planned and done', () => {
+  it('the week line counts your own day beside the coach week, planned and done', () => {
     const now = Date.now()
     const core = { id: 'w-own', d: todayISO(), start: now - 3600000, end: now, routineIds: ['own'], routineId: 'own', name: 'Core', entries: [] }
     setS({ week: { [new Date().getDay()]: ['own'] }, workouts: [logged('d1'), core] })
     mount()
-    expect(card()).toMatch(/^2 \/ 4 this week · 2 workouts total$/)
+    expect(weekLine()).toBe('2 of 4 left this week')
     expect(host.querySelectorAll('.queue .row .small')[1].textContent).toBe('1 / 3')
   })
 
@@ -219,7 +219,9 @@ describe('Home — coach week progress row', () => {
       week: { [new Date().getDay()]: ['own'] }, workouts: [logged('d1'), core],
     })
     mount()
-    expect(card()).toMatch(/^2 \/ 4 this week · 2 workouts total$/)
+    // a loop with no weekly target has no countdown line, so the streak card keeps the count
+    expect(weekLine()).toBeUndefined()
+    expect(host.querySelector('.streak-card .card-head-sub').textContent).toBe('2 / 4 this week · 2 workouts total')
     expect(host.querySelectorAll('.queue .row .small')[1].textContent).toBe('1 of 3 done this round.')
   })
 
@@ -313,9 +315,9 @@ describe('Home — the today row follows today\'s plan, not just the last sessio
 
   it('the planned routine done today still reads as done', () => {
     const wd = new Date(today + 'T12:00:00').getDay()
-    setS({ queue: null, week: { [wd]: ['own'] }, workouts: [at('own', Date.now() - 3600000)] })
+    setS({ queue: null, week: { [wd]: ['own'], [(wd + 1) % 7]: ['own'] }, workouts: [at('own', Date.now() - 3600000)] })
     mount()
-    expect(todayTitle()).toBe('Core (done)')
+    expect(todayTitle()).toBe('Core')
     expect(tag()).toBe('Done')
   })
 

@@ -112,8 +112,8 @@ export const fmtWeight = (v, unit) => isoRun(fmtNum(v) + ' ' + unit)
 export const exCount = n => tn('{0} exercise', '{0} exercises', n)
 export const routineCount = n => tn('{0} routine', '{0} routines', n)
 export const changeCount = n => tn('{0} change', '{0} changes', n)
-// The Sets tile of the finish summary: all the sets logged, then how many of them were work sets.
-export const setsWorkCount = (n, work) => tn('{0} set · {1} work', '{0} sets · {1} work', n, work)
+// The Sets tile of a finished workout: the work sets, and the warm-ups apart when there were any.
+export const setsWorkCount = (n, work) => (n > work ? t('{0} + {1} warm-up', work, n - work) : String(n))
 
 // "5 minutes ago", "yesterday", "now" — in the UI language, from the platform's own rules
 // (Intl.RelativeTimeFormat), so no pack has to carry a word for every unit and plural. Used for

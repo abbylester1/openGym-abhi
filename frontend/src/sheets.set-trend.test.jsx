@@ -21,6 +21,13 @@ function mountTopSheet() {
   act(() => root.render(sheet.render(() => useUI.getState().closeSheet(sheet.id))))
   return host
 }
+// The arrows sit in the set table, one tap into the exercise.
+function openSets(w) {
+  workoutDetailSheet(w)
+  const row = mountTopSheet().querySelector('.wd-ex .tap-main')
+  act(() => row.click())
+  return mountTopSheet().querySelector('.ex-here')
+}
 const done = (w, r, more = {}) => ({ w, r, done: true, ...more })
 const workout = (id, d, sets) => ({
   id, d, start: new Date(d + 'T17:00:00').getTime(), end: new Date(d + 'T18:00:00').getTime(), name: 'Push',
@@ -42,22 +49,18 @@ afterEach(() => { act(() => { mounted.splice(0).forEach(root => root.unmount()) 
 
 describe('set vs last time in a saved workout (#907)', () => {
   it('marks each work set against the workout before it, never a later one', () => {
-    workoutDetailSheet(today)
-    const host = mountTopSheet()
-    const marks = [...host.querySelectorAll('.wd-ex .settrend')]
+    const marks = [...openSets(today).querySelectorAll('.settrend')]
     expect(marks.map(m => m.textContent)).toEqual(['↑', '=', '↑', '↓'])
     expect(marks.map(m => m.getAttribute('aria-label'))).toEqual([
       '2.5 kg more than last time', 'Same as last time', 'Better estimated 1RM than last time', '1 rep fewer than last time',
     ])
   })
   it('the first workout of an exercise has nothing to compare', () => {
-    workoutDetailSheet(older)
-    expect(mountTopSheet().querySelectorAll('.settrend')).toHaveLength(0)
+    expect(openSets(older).querySelectorAll('.settrend')).toHaveLength(0)
   })
   it('switched off in Settings, no arrows', () => {
     useStore.setState(s => ({ S: { ...s.S, setTrend: false } }))
-    workoutDetailSheet(today)
-    expect(mountTopSheet().querySelectorAll('.settrend')).toHaveLength(0)
+    expect(openSets(today).querySelectorAll('.settrend')).toHaveLength(0)
   })
 })
 
@@ -66,7 +69,7 @@ describe('set notes in a saved workout', () => {
     const noted = { ...today, entries: [{ ...today.entries[0], sets: today.entries[0].sets.map((s, i) => (i === 2 ? { ...s, note: 'grip slipped' } : s)) }] }
     workoutDetailSheet(noted)
     const host = mountTopSheet()
-    expect(host.querySelector('.setnote-mark').getAttribute('aria-label')).toBe('Note: grip slipped')
     expect(host.querySelector('.setnote-hist').textContent).toBe('Set 2: grip slipped')
+    expect(openSets(noted).querySelector('.setnote-mark').getAttribute('aria-label')).toBe('Note: grip slipped')
   })
 })

@@ -15,6 +15,7 @@ import { Button } from './ui.jsx'
 import { formInsights, insightProgress, workoutPerformance } from '../lib/form-insights.js'
 import { displayScale } from '../lib/effort.js'
 import CardHead from './CardHead.jsx'
+import HelpButton from './HelpButton.jsx'
 
 // The good side of each factor, as the row's title.
 const FACTOR_LABEL = {
@@ -87,7 +88,8 @@ export default function DailyFormCard({ S }) {
   const setOn = v => useStore.getState().update(s => { s.dailyForm = v })
   if (offer && !days.length && !anyVital) return <div className="card dform-card" data-daily-form="offer">
     <CardHead icon="moon" tint="var(--indigo)" eyebrow={t('Daily form')} title={t('Check in before workouts?')}
-      sub={t('Four taps on sleep, energy, soreness and stress. On a rough day GymOS offers to go lighter, and after a few weeks you see what your good days have in common.')} />
+      sub={t('Four taps on sleep, energy, soreness and stress.')}
+      action={<HelpButton title={t('Daily form')} lines={[t('Four taps on sleep, energy, soreness and stress. On a rough day GymOS offers to go lighter, and after a few weeks you see what your good days have in common.')]} />} />
     <div className="card-head-indent row" style={{ gap: 8, marginTop: 10 }}>
       <Button size="sm" variant="tinted" icon="check" onClick={() => setOn(true)}>{t('Turn it on')}</Button>
       <Button size="sm" variant="ghost" onClick={() => setOn(false)}>{t('Not for me')}</Button>

@@ -62,8 +62,9 @@ describe('exercise history sheet', () => {
     const rows = [...host.querySelectorAll('.list .item')]
     expect(rows).toHaveLength(3)
     // newest first, oldest last; the warm-up and the unfinished set never show up
-    expect(rows[0].querySelector('.ss').textContent).toBe('70×3')
-    expect(rows[2].querySelector('.ss').textContent).toBe('60×5  ·  60×5')
+    const sets = row => [...row.querySelectorAll('tbody tr')].map(tr => [...tr.querySelectorAll('th, td:not(.m)')].map(c => c.textContent).join(' '))
+    expect(sets(rows[0])).toEqual(['1 70 3'])
+    expect(sets(rows[2])).toEqual(['1 60 5', '2 60 5'])
     expect(rows[2].textContent).toContain('Volume 600 kg')
     // the record was set in the middle session and only that one carries the badge
     expect(rows.map(r => !!r.querySelector('.pr'))).toEqual([false, true, false])
@@ -162,6 +163,6 @@ describe('exercise history sheet', () => {
     // The newer session beat the older one's load: its first set wears the trophy.
     const marks = host.querySelectorAll('.list .setrec-mark')
     expect(marks.length).toBeGreaterThan(0)
-    expect(marks[0].getAttribute('aria-label')).toContain('Heaviest yet')
+    expect(marks[0].getAttribute('aria-label')).toContain('Heaviest set yet')
   })
 })

@@ -423,7 +423,7 @@ button.conn:active{filter:brightness(1.12)}
    button, which left it ~200px on a phone: the catalogue count plus your own exercises stays one
    line in every language. The ellipsis is only the safety net (the strings are kept short), and
    text-overflow follows the text direction, so Arabic clips on its own end. */
-.hdr.lib-hdr{flex-wrap:wrap;align-items:center;row-gap:0}
+.hdr.lib-hdr{flex-wrap:wrap;align-items:center;row-gap:6px}
 .hdr.lib-hdr>.sub.lib-count{flex:1 0 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:360px){.hdr.lib-hdr>.sub.lib-count{white-space:normal;overflow:visible;text-overflow:clip}}
 /* With the Community button (LIBRARY=on) three buttons share the row: at 360 px "By muscle" broke
@@ -652,6 +652,9 @@ h4.sec{
   margin-block:-11px;margin-inline:-4px -2px;padding:11px 4px;
 }
 .helpbtn:active{color:var(--label)}
+/* a card's title with its (i) at the far end */
+.help-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.help-h h2{min-width:0}
 
 /* -------------------------------------------------------------- buttons -- */
 .btn{
@@ -876,6 +879,12 @@ h4.sec{
 .ss{color:var(--label-2);font-size:var(--fs-footnote);margin-top:2px}
 .item .ss{color:var(--label-2);font-size:var(--fs-footnote);margin-top:2px}
 .item .grow{flex:1;min-width:0}
+/* A past workout's numbers, each under its own label. */
+.wstats{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.wstats>div{min-width:2.5rem}
+.wstats>div:first-child{min-width:4rem}
+.wstats .l{color:var(--label-2);font-size:var(--fs-caption)}
+.wstats .v{font-size:var(--fs-subhead);font-weight:600;white-space:nowrap}
 /* A row's opener as a real button (the routine editor's exercise name), so a row holding other
    buttons is no button itself. Reads as the plain text it replaced. */
 .item .item-open{display:flex;flex-direction:column;justify-content:center;align-self:stretch;text-align:start}
@@ -1829,9 +1838,10 @@ button.whdr-gym{color:var(--acc-ink);cursor:pointer}
 @keyframes swflash{0%,35%{background:linear-gradient(var(--acc-line),var(--acc-line)),var(--surface);background:color-mix(in srgb,var(--acc) 28%,var(--surface))}100%{background:var(--surface)}}
 .swrow.flash-red .swfront{animation:swflashr .5s ease}
 @keyframes swflashr{0%,35%{background:linear-gradient(rgba(255,69,58,0.22),rgba(255,69,58,0.22)),var(--surface);background:color-mix(in srgb,var(--red) 22%,var(--surface))}100%{background:var(--surface)}}
-/* The first-use hint under the row it nudged. */
-.swhint{display:flex;justify-content:center;padding:4px 0 6px}
-.swhint button{display:inline-flex;align-items:center;gap:8px;background:var(--acc-soft);color:var(--acc-ink);border-radius:99px;padding:7px 12px;font-size:var(--fs-footnote);font-weight:600;animation:swhintin .3s var(--ease);text-align:start}
+/* The first-use hint under the row it nudged. It lies over the lines below and takes no room:
+   when it left by itself the sets jumped up under the finger. */
+.swhint{display:flex;justify-content:center;align-items:flex-start;height:0;position:relative;z-index:3}
+.swhint button{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:linear-gradient(var(--acc-soft),var(--acc-soft)),var(--surface);color:var(--acc-ink);box-shadow:0 6px 20px -6px rgba(0,0,0,.5);border-radius:99px;padding:7px 12px;font-size:var(--fs-footnote);font-weight:600;animation:swhintin .3s var(--ease);text-align:start}
 .swhint .icn{font-size:var(--fs-subhead);flex:none}
 .swhint .icn:last-child{opacity:.7}
 @keyframes swhintin{from{opacity:0;transform:translateY(-4px)}}
@@ -2333,8 +2343,9 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 :root[data-theme="light"] .center{background:#fff}
 /* a dialog with real content in it (the workout summary) takes the width of the phone */
 .center.wide{width:min(94vw,440px);padding:18px}
-.fin-x{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
-.fin-x .iconbtn{margin:-6px -6px 0 0}
+/* A bar of its own, so what scrolls up goes under it and Share is never half covered. */
+.fin-x{position:sticky;top:-18px;z-index:2;display:flex;justify-content:flex-end;margin:-26px -17px 0;padding:10px 11px 4px;background:var(--surface-raised);box-shadow:inset 0 var(--hair) var(--raised-line)}
+:root[data-theme="light"] .fin-x{background:#fff}
 /* a dialog with a field centres in what the Android 15 keyboard leaves */
 :root[data-native-kb] .center{
   top:calc((100% - var(--native-kb)) / 2);
@@ -2910,12 +2921,6 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .ch-month.gold>.ch-crown{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:2px 5px;border-radius:var(--r-sm);background:var(--surface);font-size:var(--fs-body);box-sizing:content-box;--icon-stroke:2}
 .ch-shelf-empty{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--surface-2)}
 .ch-shelf-empty .ch-medals{font-size:var(--fs-title2);gap:2px}
-/* the workout summary: time and volume share the first row, sets get the wider cell of the second
-   because "15 sets · 15 work" does not fit a half */
-.center .tiles.fin{grid-template-columns:repeat(6,1fr)}
-.tiles.fin .tile{grid-column:span 3;min-width:0}
-.tiles.fin .tile.wide{grid-column:span 4}
-.tiles.fin .tile.narrow{grid-column:span 2}
 
 /* Stats → exercise progress, one row per workout: the date on one line in its own column, the sets
    flush to the end. With both spans free to wrap, "Fri 16 / Oct" broke in two and every set column
@@ -2987,8 +2992,10 @@ body.no-tabbar.resting #toast{bottom:calc(100px + var(--sab))}
 body.resting #totop{bottom:calc(172px + var(--sab))}
 /* While it shows, the page ends a button's height further up, so the last row's controls scroll
    out from under it rather than sitting beneath it. */
-body.totop-on #app{padding-bottom:calc(144px + var(--sab))}
-body.totop-on.resting #app{padding-bottom:calc(232px + var(--sab))}
+/* Stats keeps the room from the start: its last part cannot reach the index bar without it, and
+   room that came mid-jump left the jump 56px short. */
+body.totop-on #app,body:has(.stats-index) #app{padding-bottom:calc(144px + var(--sab))}
+body.totop-on.resting #app,body.resting:has(.stats-index) #app{padding-bottom:calc(232px + var(--sab))}
 
 /* ---------------------------------------------------------------- misc --- */
 .empty{text-align:center;color:var(--label-2);padding:44px 20px;font-size:var(--fs-subhead);line-height:1.45}
@@ -3182,8 +3189,17 @@ button.cal-wk:active{background:var(--press-fill)}
 .wd-ex>.grow{flex:1;min-width:0}
 /* the sets under each exercise name: the second voice. .ss had no rule outside .item, so they came
    out at 17px in full ink, as loud as the name above them (design review 1.4.5). */
-/* A saved set, its arrow and its note mark stay on one line. */
-.wd-set{white-space:nowrap}
+/* Logged sets, one per line (components/SetTable.jsx). */
+.settable{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
+.settable th,.settable td{text-align:start;padding:7px 8px 7px 0;font-weight:600;overflow-wrap:break-word}
+.settable thead th{font-size:var(--fs-caption);font-weight:400;color:var(--label-2);padding-block:2px;vertical-align:bottom}
+.settable tbody th{font-weight:400;color:var(--label-2)}
+.settable tbody tr{border-top:var(--hair) solid var(--sep)}
+.settable .m{white-space:nowrap;text-align:end;padding-inline-end:0}
+/* past sessions under each other: the same columns in every card */
+.list .settable{table-layout:fixed}
+.list .settable thead th:first-child{width:14%}
+.ex-here{margin-bottom:16px}
 .wd-ex .ss{font-size:var(--fs-subhead);line-height:1.35;color:var(--label-2);margin-top:2px}
 .wd-thumb{background:none;border:none;padding:0;cursor:pointer;display:block;flex:none}
 .wd-ex:not(.tap-host):active{background:var(--press-fill)}
@@ -3363,8 +3379,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
   /* Back to top: at the end of the wide column, level with the floating tab bar and clear of it,
      so the page's own 128px at the bottom already keeps the last row out from under it. */
   #totop,body.resting #totop{inset-inline-end:max(16px,calc(50vw - 540px + var(--pad)));bottom:calc(20px + var(--sab))}
-  body.totop-on #app{padding-bottom:calc(128px + var(--sab))}
-  body.totop-on.resting #app{padding-bottom:calc(220px + var(--sab))}
+  body.totop-on #app,body:has(.stats-index) #app{padding-bottom:calc(128px + var(--sab))}
+  body.totop-on.resting #app,body.resting:has(.stats-index) #app{padding-bottom:calc(220px + var(--sab))}
   body.no-tabbar #timer{left:50%;right:auto;bottom:16px;border-radius:var(--r-xl);padding-bottom:10px;box-shadow:0 12px 40px -10px rgba(0,0,0,.5)}
   .exmedia img,.exmedia video{height:380px}
   .hm-wrap{display:flex;flex-direction:column;align-items:center}
@@ -3913,11 +3929,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px;background:var(--surface);border-radius:var(--r-card)}
 /* Two across when the Body module is off (Settings → Modules): no Weight 30d, no empty third. */
 .kpis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.kpis .tile{background:none;border-radius:0;padding:12px 14px;min-width:0;position:relative}
+.kpis .tile{background:none;border-radius:0;padding:12px 14px;min-width:0;position:relative;display:flex;flex-direction:column}
 .kpis .tile+.tile{border-inline-start:var(--hair) solid var(--sep)}
 .kpis .tile.wide{grid-column:1 / -1;border-inline-start:0;border-top:var(--hair) solid var(--sep)}
 .kpis .tile .l{font-size:var(--fs-footnote);line-height:var(--lh-small);color:var(--label-2);overflow-wrap:break-word}
-.kpis .tile .v{font-size:var(--fs-title2);margin-top:2px;overflow-wrap:anywhere}
+.kpis .tile .l{margin-bottom:2px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+/* the values stand on one line, however far a label wraps */
+.kpis .tile .v{font-size:var(--fs-title2);margin-top:auto;overflow-wrap:anywhere}
 /* A card folded to one line (Challenges on Stats): the whole line is the button, 44px or more. */
 .card-fold{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:-4px 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .card-fold-t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -3930,6 +3948,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .ex-pick .lrow-stack-value .lrow-v{white-space:normal;overflow-wrap:break-word}
 .ex-cap{margin-top:8px;line-height:var(--lh-small)}
 .ex-cap b{font-weight:600}
+/* Stats → Volume: this period beside the one before it. */
+.volcmp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;margin:12px 0 8px;font-variant-numeric:tabular-nums}
+.volcmp-v{font-size:var(--fs-title3);font-weight:600}
+.volcmp-p{margin-inline-start:6px;font-size:var(--fs-footnote);color:var(--label-2)}
+.volcmp-p.up{color:var(--green-ink)}
+.volcmp-s i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:5px}
 .ex-note{margin-top:4px;line-height:var(--lh-small)}
 .ex-legend{margin-top:6px}
 .ex-days{margin-top:10px}
@@ -3947,7 +3971,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .effort-sub{margin-top:4px;line-height:var(--lh-small)}
 .effort-sub b{font-weight:600}
 .effort-off{margin-top:4px;color:var(--gold-ink)}
-.effort-foot{margin-top:12px;line-height:var(--lh-small)}
 .card h2 .dim{text-transform:none;letter-spacing:0}
 .stats-list-h{margin-bottom:10px}
 .stats-links{margin-bottom:12px}
@@ -4469,7 +4492,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .bandchips .chip.add{display:inline-flex;align-items:center;gap:4px;color:var(--acc-ink)}
 .bandchips .chip.add svg{width:13px;height:13px}
 .settag{color:var(--tag);font-size:.72em;margin-inline-start:3px;line-height:1;vertical-align:.12em}
-.wd-set .settag{margin-inline-start:6px}
+.settable .settag{margin-inline-start:6px}
 .settag.big{font-size:var(--fs-title3);margin:0;vertical-align:0}
 .chip.band .band-lvl{color:var(--label-2);font-weight:500}
 .chip.band .band-lvl::before{content:'·';margin-inline-end:6px;color:var(--label-3)}

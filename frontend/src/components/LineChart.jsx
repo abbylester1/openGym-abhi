@@ -59,6 +59,8 @@ export default function LineChart({ points, h = 150, unit = '', color = 'var(--a
   let ymin = Math.min(...ys), ymax = Math.max(...ys)
   if (goal != null && isFinite(goal)) { ymin = Math.min(ymin, goal); ymax = Math.max(ymax, goal) }
   if (ymin === ymax) { ymin -= 1; ymax += 1 }
+  // Six figures and up need more room than the axis usually has ("100,000").
+  if (axes) P.l = Math.max(P.l, 9 + 5 * (tickPrefix + fmtNum(Math.round(Math.max(Math.abs(ymin), Math.abs(ymax))))).length)
   const pad = (ymax - ymin) * 0.12; ymin -= pad; ymax += pad
   const t0 = pts[0].t, t1 = pts[pts.length - 1].t || t0 + 1
   const X = t => (t1 === t0 ? (P.l + W - P.r) / 2 : P.l + (t - t0) / (t1 - t0) * (W - P.l - P.r))
